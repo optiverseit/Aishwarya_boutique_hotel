@@ -1,0 +1,57 @@
+import React from 'react';
+import {
+  Armchair,
+  BedDouble,
+  Briefcase,
+  Building2,
+  Coffee,
+  Droplets,
+  Moon,
+  Snowflake,
+  Sparkles,
+  Tv,
+  VolumeX,
+  Wifi,
+} from 'lucide-react';
+
+function getAmenityIcon(label: string) {
+  const lower = label.toLowerCase();
+  if (lower.includes('wi-fi') || lower.includes('wifi')) return Wifi;
+  if (lower.includes('air conditioning')) return Snowflake;
+  if (lower.includes('rain shower') || lower.includes('shower')) return Droplets;
+  if (lower.includes('tv')) return Tv;
+  if (lower.includes('desk')) return Briefcase;
+  if (lower.includes('drapes') || lower.includes('blackout')) return Moon;
+  if (lower.includes('bed')) return BedDouble;
+  if (lower.includes('elevator')) return Building2;
+  if (lower.includes('parlor') || lower.includes('lounge')) return Armchair;
+  if (lower.includes('espresso') || lower.includes('coffee')) return Coffee;
+  if (lower.includes('acoustic') || lower.includes('glazing')) return VolumeX;
+  return Sparkles;
+}
+
+interface AmenityListProps {
+  amenities: string[];
+}
+
+export const RoomAmenitiesList: React.FC<AmenityListProps> = ({ amenities }) => (
+  <div>
+    <div className="text-[10px] uppercase tracking-[0.16em] text-[#9C7228] font-bold mb-2">
+      Amenities
+    </div>
+    <div className="flex flex-wrap gap-2">
+      {amenities.map((amenity) => {
+        const Icon = getAmenityIcon(amenity);
+        return (
+          <span
+            key={amenity}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 border border-[#C89B45]/30 text-[11px] font-medium text-[#2B1317]"
+          >
+            <Icon className="w-3 h-3 text-[#5E1622] shrink-0" />
+            <span>{amenity}</span>
+          </span>
+        );
+      })}
+    </div>
+  </div>
+);

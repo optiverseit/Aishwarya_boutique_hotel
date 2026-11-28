@@ -1,0 +1,127 @@
+import React from 'react';
+import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Currency, SearchQuery } from '../types/hotel';
+import { HOTEL_BRAND, ROOM_CATEGORIES } from '../data/hotelData';
+import { buildSafeWhatsAppUrl } from '../utils/security';
+import { InlineReservationForm } from '../components/InlineReservationForm';
+
+interface ContactInquiryPageProps {
+  currency: Currency;
+  nprToUsdRate: number;
+  searchQuery: SearchQuery;
+}
+
+export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
+  currency,
+  nprToUsdRate,
+  searchQuery,
+}) => {
+  const quickWhatsAppUrl = buildSafeWhatsAppUrl(
+    HOTEL_BRAND.phoneDigits,
+    'Namaste Aishwarya Boutique Hotel, I would like to confirm availability and tariff.'
+  );
+
+  return (
+    <div className="pt-28 pb-20 px-5 sm:px-8 lg:px-10 bg-[#FAF5EE] text-[#2B1317]">
+      <div className="max-w-[1160px] mx-auto">
+        <div className="max-w-2xl mb-10 space-y-3">
+          <h1 className="text-4xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
+            Reservations &{' '}
+            <span className="text-[#9C7228]">Contact</span>
+          </h1>
+          <p className="text-sm sm:text-base text-[#2B1317]/80">
+            Plan your room, family suite, or airport transit stay directly with our 24/7 Pingalasthan reservations team — with instant booking reference and personal care.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-3xl glass-maroon text-[#FAF5EE] p-7 space-y-5">
+              <h2 className="text-2xl font-editorial font-semibold text-[#F2DFB0]">
+                {HOTEL_BRAND.legalName}
+              </h2>
+              <div className="space-y-4 text-sm text-[#EADBC8]/90">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-[#DFBA6E] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-semibold text-white">Location</div>
+                    <p>{HOTEL_BRAND.fullAddress}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-[#DFBA6E] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-semibold text-white">24/7 Reservations Phone</div>
+                    <a href={`tel:+${HOTEL_BRAND.phoneDigits}`} className="hover:text-[#F2DFB0]">
+                      {HOTEL_BRAND.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Clock className="w-5 h-5 text-[#DFBA6E] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-semibold text-white">Check-In / Check-Out</div>
+                    <p>
+                      From {HOTEL_BRAND.checkInTime} / Until {HOTEL_BRAND.checkOutTime} (Flexible transit arrival support available)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 flex flex-wrap gap-3">
+                <a
+                  href={quickWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gold-gradient-btn px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp Concierge
+                </a>
+                <a
+                  href={HOTEL_BRAND.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl border border-[#DFBA6E]/40 text-xs text-[#F2DFB0] inline-flex items-center gap-1.5"
+                >
+                  Facebook Page <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-3xl glass-ivory p-6 space-y-3">
+              <h3 className="font-editorial text-2xl font-bold text-[#5E1622]">
+                Directions from Airport & Temple
+              </h3>
+              <p className="text-xs sm:text-sm text-[#2B1317]/80 leading-relaxed">
+                From Tribhuvan International Airport, head north 1.5 km along Airport–Gaushala Ring Road toward Pingalasthan Chowk. From Pashupatinath Temple West Gate, it is a 4-minute walk south toward Pingalasthan.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Aishwarya+Boutique+Hotel+Pingalasthan+Gaushala+Kathmandu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5E1622] hover:underline"
+              >
+                Launch Google Maps Pin <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 rounded-3xl glass-ivory p-6 sm:p-8 border-2 border-[#C89B45]/45">
+            <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-5">
+              Structured Stay & Group Inquiry Form
+            </h2>
+            <InlineReservationForm
+              searchQuery={searchQuery}
+              selectedRoom={ROOM_CATEGORIES[0]}
+              currency={currency}
+              nprToUsdRate={nprToUsdRate}
+              surface="light"
+              layout="full"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
