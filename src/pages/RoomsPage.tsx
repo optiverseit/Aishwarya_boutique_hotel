@@ -1,0 +1,410 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Check, Compass, Users } from 'lucide-react';
+import { Currency, SearchQuery, StayPurpose } from '../types/hotel';
+import { HOTEL_BRAND, ROOM_CATEGORIES } from '../data/hotelData';
+import { buildQuickRequestWhatsAppUrl, validateDateRange } from '../utils/security';
+import { formatPriceFromNpr } from '../utils/currency';
+import { RoomAmenitiesList } from '../components/AmenityBadge';
+import { PageCtaBanner } from '../components/PageCtaBanner';
+import { StaySearchBar } from '../components/StaySearchBar';
+
+interface RoomsPageProps {
+  currency: Currency;
+  nprToUsdRate: number;
+  searchQuery: SearchQuery;
+  onSearchChange: (updated: SearchQuery) => void;
+  onOpenInquiry?: () => void;
+}
+
+const FILTER_PILLS: { id: StayPurpose; label: string }[] = [
+  { id: 'all', label: 'All Rooms' },
+  { id: 'pilgrimage', label: 'Pashupatinath Pilgrims' },
+  { id: 'airport', label: 'Airport Transit' },
+  { id: 'family', label: 'Family Suites' },
+  { id: 'business', label: 'Executive & Business' },
+];
+
+export const RoomsPage: React.FC<RoomsPageProps> = ({
+  currency,
+  nprToUsdRate,
+  searchQuery,
+  onSearchChange,
+  onOpenInquiry,
+}) => {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [hasSearched, setHasSearched] = useState<boolean>(false);
+
+  // Sync URL query params into state when navigating to /rooms or using browser history
+  useEffect(() => {
+    const qCheckIn = searchParams.get('checkIn');
+    const qCheckOut = searchParams.get('checkOut');
+    const qAdults = Number(searchParams.get('adults'));
+    const qChildren = Number(searchParams.get('children'));
+    const qRooms = Number(searchParams.get('rooms'));
+    const qPurpose = searchParams.get('purpose') as StayPurpose | null;
+
+    if (qCheckIn && qCheckOut) {
+      const check = validateDateRange(qCheckIn, qCheckOut);
+      if (check.valid) {
+        const nextQuery: SearchQuery = {
+          checkIn: qCheckIn,
+          checkOut: qCheckOut,
+          adults: Number.isFinite(qAdults) && qAdults >= 1 && qAdults <= 12 ? qAdults : searchQuery.adults,
+          children: Number.isFinite(qChildren) && qChildren >= 0 && qChildren <= 6 ? qChildren : searchQuery.children,
+          rooms: Number.isFinite(qRooms) && qRooms >= 1 && qRooms <= 8 ? qRooms : searchQuery.rooms,
+          purpose:
+            qPurpose && ['all', 'pilgrimage', 'airport', 'family', 'business'].includes(qPurpose)
+              ? qPurpose
+              : searchQuery.purpose,
+        };
+        if (
+          nextQuery.checkIn !== searchQuery.checkIn ||
+          nextQuery.checkOut !== searchQuery.checkOut ||
+          nextQuery.adults !== searchQuery.adults ||
+          nextQuery.children !== searchQuery.children ||
+          nextQuery.rooms !== searchQuery.rooms ||
+          nextQuery.purpose !== searchQuery.purpose
+        ) {
+          onSearchChange(nextQuery);
+        }
+        setHasSearched(true);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  const syncUrlParams = (q: SearchQuery) => {
+    setSearchParams({
+      checkIn: q.checkIn,
+      checkOut: q.checkOut,
+      adults: String(q.adults),
+      children: String(q.children),
+      rooms: String(q.rooms),
+      purpose: q.purpose,
+    });
+  };
+
+  const handleSearchUpdate = (updated: SearchQuery) => {
+    onSearchChange(updated);
+    syncUrlParams(updated);
+  };
+
+  const dateInfo = validateDateRange(searchQuery.checkIn, searchQuery.checkOut);
+  const nights = dateInfo.valid ? dateInfo.nights : 1;
+
+  const filteredRooms = useMemo(() => {
+    const totalGuests = searchQuery.adults + searchQuery.children;
+    return ROOM_CATEGORIES.filter((room) => {
+      const matchesPurpose =
+        searchQuery.purpose === 'all' ? true : room.bestFor.includes(searchQuery.purpose);
+      const hasInventory = room.roomCount >= searchQuery.rooms;
+      const fitsAdults = room.maxAdults * searchQuery.rooms >= searchQuery.adults;
+      const fitsTotalGuests =
+        (room.maxAdults + room.maxChildren) * searchQuery.rooms >= totalGuests;
+      return matchesPurpose && hasInventory && fitsAdults && fitsTotalGuests;
+    });
+  }, [searchQuery.purpose, searchQuery.adults, searchQuery.children, searchQuery.rooms]);
+
+  const handleExecuteSearch = () => {
+    syncUrlParams(searchQuery);
+    setHasSearched(true);
+    document.getElementById('rooms-results')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
+
+  const minRoomsNeeded = Math.min(
+    8,
+    Math.max(
+      2,
+      Math.ceil(searchQuery.adults / 4),
+      Math.ceil((searchQuery.adults + searchQuery.children) / 6)
+    )
+  );
+
+  const formatRate = (npr: number) =>
+    formatPriceFromNpr(npr, currency, nprToUsdRate);
+
+  return (
+    <div className="bg-[#FAF5EE] text-[#2B1317]">
+      <div className="pt-28 pb-16 px-5 sm:px-8 lg:px-10">
+        <div className="max-w-[1160px] mx-auto space-y-10">
+        {/* Header */}
+        <div className="space-y-4">
+          <h1 className="text-4xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
+            Rooms & <span className="text-[#9C7228]">Sanctuary Suites</span>
+          </h1>
+          <p className="text-sm sm:text-base text-[#2B1317]/80 max-w-2xl">
+            Filter by travel purpose, dates, and guest count, then click any room card to open its dedicated detail & reservation page.
+          </p>
+        </div>
+
+        {/* Light Glass Search Bar */}
+        <StaySearchBar
+          searchQuery={searchQuery}
+          onSearchChange={handleSearchUpdate}
+          onExecuteSearch={handleExecuteSearch}
+          variant="light"
+          ctaLabel="Search Available"
+        />
+
+        {/* Purpose Filter Pills + Live Match Indicator */}
+        <div id="rooms-results" className="scroll-mt-28 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {FILTER_PILLS.map((pill) => (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => handleSearchUpdate({ ...searchQuery, purpose: pill.id })}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition cursor-pointer ${searchQuery.purpose === pill.id
+                    ? 'maroon-gold-btn'
+                    : 'bg-white border border-[#C89B45]/35 text-[#5E1622] hover:border-[#5E1622]'
+                    }`}
+                >
+                  {pill.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-xs font-semibold text-[#5E1622]">
+              {filteredRooms.length} of {ROOM_CATEGORIES.length} Categories Match • {nights}{' '}
+              {nights === 1 ? 'Night' : 'Nights'} • {searchQuery.rooms}{' '}
+              {searchQuery.rooms === 1 ? 'Room' : 'Rooms'}
+            </div>
+          </div>
+
+          {hasSearched && (
+            <div className="px-4 py-2.5 rounded-xl bg-[#5E1622]/6 border border-[#C89B45]/35 text-xs font-semibold text-[#5E1622]">
+              Showing {filteredRooms.length} matching room{' '}
+              {filteredRooms.length === 1 ? 'category' : 'categories'} for {nights}{' '}
+              {nights === 1 ? 'night' : 'nights'} ({searchQuery.checkIn} to {searchQuery.checkOut}) •{' '}
+              {searchQuery.adults} {searchQuery.adults === 1 ? 'Adult' : 'Adults'}
+              {searchQuery.children > 0
+                ? `, ${searchQuery.children} ${searchQuery.children === 1 ? 'Child' : 'Children'}`
+                : ''}{' '}
+              across {searchQuery.rooms} {searchQuery.rooms === 1 ? 'room' : 'rooms'}
+            </div>
+          )}
+        </div>
+
+        {/* Room Cards Grid */}
+        {filteredRooms.length === 0 ? (
+          <div className="rounded-3xl glass-ivory p-8 text-center space-y-4">
+            <h2 className="text-xl sm:text-2xl font-editorial font-bold text-[#5E1622]">
+              No single category has {searchQuery.rooms} {searchQuery.rooms === 1 ? 'room' : 'rooms'} fitting{' '}
+              {searchQuery.adults} Adults
+              {searchQuery.children > 0 ? ` and ${searchQuery.children} Children` : ''}
+            </h2>
+            <p className="text-sm text-[#2B1317]/75 max-w-lg mx-auto">
+              Each suite accommodates up to 4 adults (6 total guests). Increase your room count to fit your group comfortably.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {minRoomsNeeded > searchQuery.rooms && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleSearchUpdate({
+                      ...searchQuery,
+                      rooms: minRoomsNeeded,
+                    })
+                  }
+                  className="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
+                >
+                  Search with {minRoomsNeeded} Rooms
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  handleSearchUpdate({
+                    ...searchQuery,
+                    purpose: 'all',
+                    adults: 2,
+                    children: 0,
+                    rooms: 1,
+                  })
+                }
+                className="maroon-gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
+              >
+                Reset Search Filters
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {filteredRooms.map((room) => {
+              return (
+                <article
+                  key={room.id}
+                  onClick={() => navigate(`/rooms/${room.slug}`)}
+                  className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
+                >
+                  <div className="block">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <img
+                        src={room.images[0].url}
+                        alt={room.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#24090F]/80 via-transparent to-black/20" />
+                      <div className="absolute top-3 inset-x-3 flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
+                          {room.category} • {room.roomCount} Rooms
+                        </span>
+                        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/95 text-[#5E1622] text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1">
+                          <Compass className="w-3 h-3 text-[#9C7228]" />
+                          {room.orientation}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-6 sm:p-7 space-y-4">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <p
+                            className="text-xs text-[#9C7228] font-medium"
+                            style={{ fontFamily: 'var(--font-devanagari)' }}
+                          >
+                            {room.nepaliSubtitle}
+                          </p>
+                          <h2 className="text-lg sm:text-xl font-editorial font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
+                            {room.name}
+                          </h2>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div className="px-3 py-1 rounded-full bg-[#5E1622]/10 text-[#5E1622] text-sm font-extrabold">
+                            {formatRate(room.rateNpr)}
+                          </div>
+                          <div className="text-[11px] uppercase text-[#5E1622]/65 mt-1">per night</div>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-[#2B1317]/80 leading-relaxed">{room.description}</p>
+
+                      <div className="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-[#5E1622]/5 border border-[#C89B45]/25 text-xs">
+                        <div>
+                          <div className="text-[10px] uppercase text-[#9C7228] font-bold">
+                            Space
+                          </div>
+                          <div className="font-semibold text-[#5E1622]">
+                            {room.sizeSqM} m²
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-[10px] uppercase text-[#9C7228] font-bold">
+                            {searchQuery.rooms > 1 ? 'Guests / Rm' : 'Guests'}
+                          </div>
+                          <div className="font-semibold inline-flex items-center gap-1">
+                            <Users className="w-3.5 h-3.5 shrink-0" />
+                            <span>Up to {room.maxAdults + room.maxChildren}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <RoomAmenitiesList amenities={room.keyAmenities} />
+
+                      <ul className="space-y-1.5">
+                        {room.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2 text-xs sm:text-sm text-[#2B1317]/85">
+                            <Check className="w-4 h-4 text-[#5E1622] shrink-0 mt-0.5" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[#C89B45]/25 flex items-center justify-between gap-3">
+                    <Link
+                      to={`/rooms/${room.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="maroon-gold-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold"
+                    >
+                      Open Room Page →
+                    </Link>
+                    <a
+                      href={buildQuickRequestWhatsAppUrl(HOTEL_BRAND.phoneDigits, {
+                        type: 'Room',
+                        title: room.name,
+                        subtitle: `${room.sizeSqM} m² • ${room.bedConfig.split('+')[0].trim()} • ${room.orientation}`,
+                        rateLabel: `${formatRate(room.rateNpr)}/night`,
+                        checkIn: searchQuery.checkIn,
+                        checkOut: searchQuery.checkOut,
+                        adults: searchQuery.adults,
+                        children: searchQuery.children,
+                        rooms: searchQuery.rooms,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="gold-gradient-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center"
+                    >
+                      Quick Request
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Side-by-Side Comparison Matrix */}
+        <div className="rounded-3xl glass-ivory p-6 sm:p-8 border-2 border-[#C89B45]/35">
+          <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-5">
+            At-a-Glance Room Comparison
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[640px] text-sm">
+              <thead>
+                <tr className="border-b-2 border-[#5E1622]/20 text-xs uppercase tracking-wider text-[#5E1622]">
+                  <th className="py-3 pr-4">Category</th>
+                  <th className="py-3 px-4">Space</th>
+                  <th className="py-3 px-4">Beds</th>
+                  <th className="py-3 px-4">Orientation</th>
+                  <th className="py-3 px-4">Direct Rate</th>
+                  <th className="py-3 pl-4">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#C89B45]/25">
+                {ROOM_CATEGORIES.map((r) => (
+                  <tr key={r.id}>
+                    <td className="py-3.5 pr-4 font-bold text-[#5E1622]">{r.name}</td>
+                    <td className="py-3.5 px-4">{r.sizeSqM} m²</td>
+                    <td className="py-3.5 px-4">{r.bedConfig.split('+')[0]}</td>
+                    <td className="py-3.5 px-4">{r.orientation}</td>
+                    <td className="py-3.5 px-4 font-semibold text-[#5E1622]">
+                      {formatRate(r.rateNpr)}
+                    </td>
+                    <td className="py-3.5 pl-4">
+                      <Link
+                        to={`/rooms/${r.slug}`}
+                        className="text-xs font-bold uppercase tracking-wider text-[#9C7228] hover:underline"
+                      >
+                        View Page →
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <PageCtaBanner
+        eyebrow="Need Help Choosing a Room?"
+        title="Find the Right Room for Your Group or Family"
+        description="Whether you need quiet courtyard rooms for early temple visits, twin executive desks, or adjacent family suites, our 24/7 desk can help you reserve the best fit."
+        primaryLabel="Book a Room"
+        onPrimaryClick={onOpenInquiry}
+        secondaryLabel="View Special Offers"
+        secondaryTo="/offers"
+      />
+    </div>
+  );
+};
