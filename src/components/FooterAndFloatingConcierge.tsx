@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarCheck2, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CalendarCheck2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { HOTEL_BRAND } from '../data/hotelData';
 import { buildSafeWhatsAppUrl } from '../utils/security';
 import { BrandCrest } from './BrandCrest';
@@ -64,7 +64,14 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
         <div className="max-w-[1160px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#DFBA6E]/15">
             <div className="md:col-span-5 space-y-4">
-              <BrandCrest variant="dark" size="footer" showNepali />
+              <Link
+                to="/"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                aria-label="Aishwarya Boutique Hotel Home"
+                className="inline-block"
+              >
+                <BrandCrest variant="dark" size="footer" showNepali />
+              </Link>
               <p className="text-sm text-[#EADBC8]/90 max-w-sm leading-relaxed">
                 Warm Nepali hospitality, spotless rooms, fresh Sattvic &amp; international dining, and 24/7 personal service for Nepali &amp; international guests, families, and individual travelers — minutes from Pashupatinath Temple and Kathmandu Airport.
               </p>
@@ -137,14 +144,32 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
                   <MapPin className="w-4 h-4 text-[#DFBA6E] shrink-0 mt-1" />
                   <span>{HOTEL_BRAND.fullAddress}</span>
                 </p>
+                <p className="flex items-start gap-2.5">
+                  <Phone className="w-4 h-4 text-[#DFBA6E] shrink-0 mt-1" />
+                  <span>
+                    <a href={`tel:+${HOTEL_BRAND.phoneDigits}`} className="hover:text-[#F2DFB0]">
+                      {HOTEL_BRAND.phoneDisplay}
+                    </a>{' '}
+                    /{' '}
+                    <a href={`tel:+${HOTEL_BRAND.secondaryPhoneDigits}`} className="hover:text-[#F2DFB0]">
+                      {HOTEL_BRAND.secondaryPhoneDisplay}
+                    </a>
+                    <span className="block text-xs text-[#EADBC8]/70 mt-0.5">
+                      Landline: {HOTEL_BRAND.landlines.join(' / ')}
+                    </span>
+                  </span>
+                </p>
                 <p className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#DFBA6E] shrink-0" />
-                  <a href={`tel:+${HOTEL_BRAND.phoneDigits}`} className="hover:text-[#F2DFB0]">
-                    {HOTEL_BRAND.phoneDisplay}
+                  <Mail className="w-4 h-4 text-[#DFBA6E] shrink-0" />
+                  <a href={`mailto:${HOTEL_BRAND.email}`} className="hover:text-[#F2DFB0] break-all">
+                    {HOTEL_BRAND.email}
                   </a>
                 </p>
                 <p className="text-xs text-[#EADBC8]/70">
-                  Check-In: {HOTEL_BRAND.checkInTime} &nbsp;|&nbsp; Check-Out: {HOTEL_BRAND.checkOutTime}
+                  {HOTEL_BRAND.openingHours} &nbsp;|&nbsp; Check-In: {HOTEL_BRAND.checkInTime} &nbsp;|&nbsp; Check-Out: {HOTEL_BRAND.checkOutTime}
+                </p>
+                <p className="text-xs text-[#DFBA6E]/85">
+                  Registered VAT No.: {HOTEL_BRAND.vatNo}
                 </p>
               </div>
               <button
@@ -176,21 +201,22 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
         </div>
       </footer>
 
-      {/* Desktop Floating Concierge Stack */}
-      <div className="hidden xl:flex fixed bottom-6 right-6 z-30 flex-col items-end gap-2">
+      {/* Floating Concierge Stack (All Devices) */}
+      <div className="flex fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex-col items-end gap-2">
         <a
           href={quickWhatsAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-3 rounded-full glass-maroon text-xs font-medium text-[#F2DFB0] hover:border-[#DFBA6E] inline-flex items-center gap-2 shadow-2xl transition"
+          className="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full glass-maroon text-[11px] sm:text-xs font-medium text-[#F2DFB0] hover:border-[#DFBA6E] inline-flex items-center gap-1.5 sm:gap-2 shadow-2xl transition"
         >
           <MessageCircle className="w-4 h-4 text-emerald-400" />
-          WhatsApp Desk
+          <span className="hidden sm:inline">WhatsApp Desk</span>
+          <span className="sm:hidden">WhatsApp</span>
         </a>
         <button
           type="button"
           onClick={onOpenInquiry}
-          className="gold-gradient-btn px-5 py-3 rounded-full text-xs font-semibold inline-flex items-center gap-2 cursor-pointer shadow-2xl"
+          className="gold-gradient-btn px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center gap-2 cursor-pointer shadow-2xl"
         >
           Inquire Stay
         </button>

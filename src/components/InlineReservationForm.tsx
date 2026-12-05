@@ -35,6 +35,7 @@ interface InlineReservationFormProps {
   nprToUsdRate: number;
   surface?: 'light' | 'dark';
   layout?: 'sidebar' | 'full';
+  variant?: 'booking' | 'contact';
   lockedCategoryLabel?: string;
   lockedCategoryTitle?: string;
 }
@@ -55,9 +56,11 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   nprToUsdRate,
   surface = 'light',
   layout = 'sidebar',
+  variant = 'booking',
   lockedCategoryLabel,
   lockedCategoryTitle,
 }) => {
+  const isContact = variant === 'contact';
   const [roomId, setRoomId] = useState(selectedRoom.id);
   const [checkIn, setCheckIn] = useState(searchQuery.checkIn);
   const [checkOut, setCheckOut] = useState(searchQuery.checkOut);
@@ -68,6 +71,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
   const [countryCode, setCountryCode] = useState('+977');
   const [phone, setPhone] = useState('');
   const [preferences, setPreferences] = useState<string[]>([
@@ -143,6 +147,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
 
     const cleanName = sanitizeText(fullName, 80);
     const cleanEmail = sanitizeText(email, 120);
+    const cleanSubject = sanitizeText(subject, 120);
     const cleanPhone = sanitizeText(phone, 20);
     const cleanNotes = sanitizeText(specialNotes, 500);
 
@@ -194,11 +199,14 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `Booking Confirmation Request (${submission.referenceCode}) — ${submission.roomName}`,
+          _subject: isContact
+            ? `Inquiry (${submission.referenceCode})${cleanSubject ? ` — ${cleanSubject}` : ''}`
+            : `Booking Confirmation Request (${submission.referenceCode}) — ${submission.roomName}`,
           _cc: submission.email,
           _template: 'table',
           _autoresponse: `Namaste ${submission.fullName}, thank you for your booking request (${submission.referenceCode}) at Aishwarya Boutique Hotel Pvt. Ltd., Pingalasthan, Gaushala, Kathmandu. Room: ${submission.roomName} (${submission.checkIn} to ${submission.checkOut}, ${submission.nights} night(s)). Our reservations desk will confirm your stay shortly.`,
           Reference: submission.referenceCode,
+          ...(cleanSubject ? { Subject: cleanSubject } : {}),
           'Guest Name': submission.fullName,
           email: submission.email,
           'Phone / WhatsApp': `${submission.countryCode} ${submission.phone}`,
@@ -373,105 +381,107 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
         aria-hidden="true"
       />
 
-      <div className="rounded-2xl glass-maroon text-[#FAF5EE] p-4 space-y-3">
-        <div>
-          <label className="block text-[11px] uppercase tracking-wider text-[#DFBA6E] mb-1">
-            {lockedCategoryLabel || 'Room / Suite Category'}
-          </label>
-          {lockedCategoryTitle ? (
-            <div className="w-full px-3.5 py-2.5 rounded-xl bg-[#24090F] border border-[#DFBA6E]/35 text-sm font-semibold text-[#F2DFB0]">
-              {lockedCategoryTitle}
+      {!isContact && (
+        <div className="rounded-2xl glass-maroon text-[#FAF5EE] p-4 space-y-3">
+          <div>
+            <label className="block text-[11px] uppercase tracking-wider text-[#DFBA6E] mb-1">
+              {lockedCategoryLabel || 'Room / Suite Category'}
+            </label>
+            {lockedCategoryTitle ? (
+              <div className="w-full px-3.5 py-2.5 rounded-xl bg-[#24090F] border border-[#DFBA6E]/35 text-sm font-semibold text-[#F2DFB0]">
+                {lockedCategoryTitle}
+              </div>
+            ) : (
+              <select
+                value={roomId}
+                onChange={(e) => setRoomId(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl bg-[#24090F] border border-[#DFBA6E]/30 text-sm text-[#FAF5EE]"
+              >
+                {ROOM_CATEGORIES.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.name} — {formatPriceFromNpr(r.rateNpr, currency, nprToUsdRate)}/night
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="min-w-0">
+              <label className="block text-[11px] uppercase tracking-wider text-[#DFBA6E] mb-1">
+                Check-In
+              </label>
+              <input
+                type="date"
+                min={getTodayIsoDate()}
+                value={checkIn}
+                onChange={(e) => setCheckIn(e.target.value)}
+                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE] [color-scheme:dark]"
+              />
             </div>
-          ) : (
-            <select
-              value={roomId}
-              onChange={(e) => setRoomId(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-[#24090F] border border-[#DFBA6E]/30 text-sm text-[#FAF5EE]"
-            >
-              {ROOM_CATEGORIES.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name} — {formatPriceFromNpr(r.rateNpr, currency, nprToUsdRate)}/night
-                </option>
-              ))}
-            </select>
-          )}
-        </div>
+            <div className="min-w-0">
+              <label className="block text-[11px] uppercase tracking-wider text-[#DFBA6E] mb-1">
+                Check-Out
+              </label>
+              <input
+                type="date"
+                min={checkIn}
+                value={checkOut}
+                onChange={(e) => setCheckOut(e.target.value)}
+                className="w-full min-w-0 max-w-full appearance-none px-3 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE] [color-scheme:dark]"
+              />
+            </div>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="min-w-0">
-            <label className="block text-[11px] uppercase tracking-wider text-[#DFBA6E] mb-1">
-              Check-In
-            </label>
-            <input
-              type="date"
-              min={getTodayIsoDate()}
-              value={checkIn}
-              onChange={(e) => setCheckIn(e.target.value)}
-              className="w-full min-w-0 px-3 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE] [color-scheme:dark]"
-            />
+          <div className="grid grid-cols-3 gap-2">
+            <div>
+              <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Adults</label>
+              <select
+                value={adults}
+                onChange={(e) => setAdults(Number(e.target.value))}
+                className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
+              >
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Children</label>
+              <select
+                value={children}
+                onChange={(e) => setChildren(Number(e.target.value))}
+                className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
+              >
+                {[0, 1, 2, 3, 4].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Rooms</label>
+              <select
+                value={rooms}
+                onChange={(e) => setRooms(Number(e.target.value))}
+                className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
+              >
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
+            </div>
           </div>
-          <div className="min-w-0">
-            <label className="block text-[11px] uppercase tracking-wider text-[#DFBA6E] mb-1">
-              Check-Out
-            </label>
-            <input
-              type="date"
-              min={checkIn}
-              value={checkOut}
-              onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full min-w-0 px-3 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE] [color-scheme:dark]"
-            />
-          </div>
-        </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          <div>
-            <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Adults</label>
-            <select
-              value={adults}
-              onChange={(e) => setAdults(Number(e.target.value))}
-              className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
-            >
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <option key={n} value={n}>{n}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Children</label>
-            <select
-              value={children}
-              onChange={(e) => setChildren(Number(e.target.value))}
-              className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
-            >
-              {[0, 1, 2, 3, 4].map((n) => (
-                <option key={n} value={n}>{n}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Rooms</label>
-            <select
-              value={rooms}
-              onChange={(e) => setRooms(Number(e.target.value))}
-              className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
-            >
-              {[1, 2, 3, 4, 5].map((n) => (
-                <option key={n} value={n}>{n}</option>
-              ))}
-            </select>
+          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+            <span className="text-[#EADBC8]/85">
+              {nights} Night{nights > 1 ? 's' : ''} • {rooms} Room{rooms > 1 ? 's' : ''}
+            </span>
+            <span className="font-bold text-[#F2DFB0]">
+              Est. {currency === 'USD' ? `$${estTotalUsd.toLocaleString()} USD` : `NPR ${estTotalNpr.toLocaleString()}`}
+            </span>
           </div>
         </div>
-
-        <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-          <span className="text-[#EADBC8]/85">
-            {nights} Night{nights > 1 ? 's' : ''} • {rooms} Room{rooms > 1 ? 's' : ''}
-          </span>
-          <span className="font-bold text-[#F2DFB0]">
-            Est. {currency === 'USD' ? `$${estTotalUsd.toLocaleString()} USD` : `NPR ${estTotalNpr.toLocaleString()}`}
-          </span>
-        </div>
-      </div>
+      )}
 
       <div
         className={`grid gap-3 ${
@@ -511,7 +521,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
       >
         <div>
           <label className={`block text-xs mb-1 ${labelCls}`}>WhatsApp / Phone *</label>
-          <div className="flex gap-1.5">
+          <div className="flex gap-1.5 min-w-0">
             <select
               aria-label="Country dial code"
               value={countryCode}
@@ -596,14 +606,64 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
         </div>
       </div>
 
+      {isContact && (
+        <div className="rounded-2xl bg-[#FAF5EE] border border-[#C89B45]/35 text-[#2B1317] p-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="min-w-0">
+              <label className="block text-xs font-medium text-[#5E1622] mb-1">
+                Check-In
+              </label>
+              <input
+                type="date"
+                min={getTodayIsoDate()}
+                value={checkIn}
+                onChange={(e) => setCheckIn(e.target.value)}
+                className="w-full min-w-0 max-w-full appearance-none px-3 py-2.5 rounded-xl bg-white border border-[#5E1622]/20 text-sm text-[#2B1317] [color-scheme:light]"
+              />
+            </div>
+            <div className="min-w-0">
+              <label className="block text-xs font-medium text-[#5E1622] mb-1">
+                Check-Out
+              </label>
+              <input
+                type="date"
+                min={checkIn}
+                value={checkOut}
+                onChange={(e) => setCheckOut(e.target.value)}
+                className="w-full min-w-0 max-w-full appearance-none px-3 py-2.5 rounded-xl bg-white border border-[#5E1622]/20 text-sm text-[#2B1317] [color-scheme:light]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isContact && (
+        <div>
+          <label className={`block text-xs mb-1 ${labelCls}`}>Subject</label>
+          <input
+            type="text"
+            maxLength={120}
+            placeholder="e.g., Group stay, room inquiry, or airport pickup"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            className={`w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none ${inputCls}`}
+          />
+        </div>
+      )}
+
       <div>
         <label className={`block text-xs mb-1 ${labelCls}`}>
-          Flight Arrival / Special Requests
+          {isContact ? 'Description' : 'Flight Arrival / Special Requests'}
         </label>
         <textarea
-          rows={2}
+          rows={isContact ? 3 : 2}
           maxLength={500}
-          placeholder={initialNote || 'Flight number, Darshan schedule, or extra bedding...'}
+          placeholder={
+            initialNote ||
+            (isContact
+              ? 'Write your inquiry details, preferences, or special requests...'
+              : 'Flight number, Darshan schedule, or extra bedding...')
+          }
           value={specialNotes}
           onChange={(e) => setSpecialNotes(e.target.value)}
           className={`w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none ${inputCls}`}
@@ -626,7 +686,13 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           isDark ? 'gold-gradient-btn' : 'maroon-gold-btn'
         }`}
       >
-        {isSubmitting ? 'Sending Booking...' : 'Book'}
+        {isSubmitting
+          ? isContact
+            ? 'Sending Inquiry...'
+            : 'Sending Booking...'
+          : isContact
+          ? 'Send Inquiry'
+          : 'Book'}
       </button>
     </form>
   );

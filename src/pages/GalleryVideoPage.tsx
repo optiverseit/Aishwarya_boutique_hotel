@@ -27,8 +27,10 @@ export const GalleryVideoPage: React.FC<GalleryVideoPageProps> = ({
   const visible = GALLERY_ITEMS.filter((g) => (cat === 'All' ? true : g.category === cat));
 
   return (
-    <div className="pt-24 sm:pt-20 bg-[#FAF5EE] text-[#2B1317]">
-      <VideoShowcaseSection onOpenInquiry={onOpenInquiry} />
+    <div className="bg-[#FAF5EE] text-[#2B1317]">
+      <div className="pt-14 sm:pt-16 bg-[#1A070C]">
+        <VideoShowcaseSection onOpenInquiry={onOpenInquiry} />
+      </div>
 
       <section className="py-20 px-5 sm:px-8 lg:px-10">
         <div className="max-w-[1160px] mx-auto space-y-10">

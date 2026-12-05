@@ -43,7 +43,7 @@ const HERO_SLIDES = [
   {
     src: '/images/hero-exterior.jpg',
     label: 'Aishwarya Kathmandu Sanctuary',
-    caption: 'Timeless Newari architecture & serene hospitality in Pingalasthan',
+    caption: 'Modern boutique comfort & warm Nepali hospitality in Pingalasthan, Gaushala',
   },
   {
     src: '/images/lobby-sanctuary.jpg',
