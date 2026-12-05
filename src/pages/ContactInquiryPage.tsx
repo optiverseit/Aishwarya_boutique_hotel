@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Currency, SearchQuery } from '../types/hotel';
 import { HOTEL_BRAND, ROOM_CATEGORIES } from '../data/hotelData';
 import { buildSafeWhatsAppUrl } from '../utils/security';
@@ -50,19 +50,53 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-[#DFBA6E] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <div className="font-semibold text-white">24/7 Reservations &amp; Desk Phones</div>
+                    <div>
+                      <span className="text-[#DFBA6E]/90">Mobile: </span>
+                      <a href={`tel:+${HOTEL_BRAND.phoneDigits}`} className="hover:text-[#F2DFB0]">
+                        {HOTEL_BRAND.phoneDisplay}
+                      </a>
+                    </div>
+                    <div>
+                      <span className="text-[#DFBA6E]/90">Additional: </span>
+                      <a href={`tel:+${HOTEL_BRAND.secondaryPhoneDigits}`} className="hover:text-[#F2DFB0]">
+                        {HOTEL_BRAND.secondaryPhoneDisplay}
+                      </a>
+                    </div>
+                    <div>
+                      <span className="text-[#DFBA6E]/90">Landline: </span>
+                      <a href="tel:+97715928359" className="hover:text-[#F2DFB0]">
+                        01-5928359
+                      </a>{' '}
+                      /{' '}
+                      <a href="tel:+97715928339" className="hover:text-[#F2DFB0]">
+                        01-5928339
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Mail className="w-5 h-5 text-[#DFBA6E] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-semibold text-white">24/7 Reservations Phone</div>
-                    <a href={`tel:+${HOTEL_BRAND.phoneDigits}`} className="hover:text-[#F2DFB0]">
-                      {HOTEL_BRAND.phoneDisplay}
+                    <div className="font-semibold text-white">Official Email</div>
+                    <a
+                      href={`mailto:${HOTEL_BRAND.email}`}
+                      className="hover:text-[#F2DFB0] break-all"
+                    >
+                      {HOTEL_BRAND.email}
                     </a>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="w-5 h-5 text-[#DFBA6E] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-semibold text-white">Check-In / Check-Out</div>
+                  <div className="space-y-1">
+                    <div className="font-semibold text-white">Opening Hours &amp; Check-In / Out</div>
                     <p>
-                      From {HOTEL_BRAND.checkInTime} / Until {HOTEL_BRAND.checkOutTime} (Flexible transit arrival support available)
+                      {HOTEL_BRAND.openingHours} • Check-In: {HOTEL_BRAND.checkInTime} / Check-Out: {HOTEL_BRAND.checkOutTime} (Flexible transit arrival support available)
+                    </p>
+                    <p className="text-xs text-[#DFBA6E]/90">
+                      Registered VAT No.: {HOTEL_BRAND.vatNo}
                     </p>
                   </div>
                 </div>
@@ -109,7 +143,7 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
 
           <div className="lg:col-span-7 rounded-3xl glass-ivory p-6 sm:p-8 border-2 border-[#C89B45]/45">
             <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-5">
-              Structured Stay & Group Inquiry Form
+              Direct Stay & Reservation Inquiry
             </h2>
             <InlineReservationForm
               searchQuery={searchQuery}
@@ -118,6 +152,7 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
               nprToUsdRate={nprToUsdRate}
               surface="light"
               layout="full"
+              variant="contact"
             />
           </div>
         </div>

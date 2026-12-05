@@ -92,7 +92,7 @@ export const StaySearchBar: React.FC<StaySearchBarProps> = ({
             min={todayIso}
             value={searchQuery.checkIn}
             onChange={(e) => handleCheckInChange(e.target.value)}
-            className={`w-full min-w-0 px-3 py-2.5 rounded-xl border text-sm focus:outline-none ${inputCls}`}
+            className={`w-full min-w-0 max-w-full appearance-none px-3 py-2.5 rounded-xl border text-sm focus:outline-none ${inputCls}`}
           />
         </div>
 
@@ -107,7 +107,7 @@ export const StaySearchBar: React.FC<StaySearchBarProps> = ({
             min={addDaysIsoDate(searchQuery.checkIn || todayIso, 1)}
             value={searchQuery.checkOut}
             onChange={(e) => handleCheckOutChange(e.target.value)}
-            className={`w-full min-w-0 px-3 py-2.5 rounded-xl border text-sm focus:outline-none ${inputCls}`}
+            className={`w-full min-w-0 max-w-full appearance-none px-3 py-2.5 rounded-xl border text-sm focus:outline-none ${inputCls}`}
           />
         </div>
 

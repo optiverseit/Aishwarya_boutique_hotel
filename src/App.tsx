@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Currency, RoomCategory, SearchQuery, StayPurpose } from './types/hotel';
@@ -77,6 +77,7 @@ export const App: React.FC = () => {
   });
 
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const savedScrollYRef = useRef(0);
   const [selectedRoomForInquiry, setSelectedRoomForInquiry] = useState<RoomCategory>(
     ROOM_CATEGORIES[0]
   );
@@ -95,6 +96,9 @@ export const App: React.FC = () => {
   }, []);
 
   const handleOpenInquiry = (note = '', room?: RoomCategory, purpose?: StayPurpose) => {
+    if (!inquiryOpen) {
+      savedScrollYRef.current = window.scrollY;
+    }
     if (purpose) {
       setSearchQuery((prev) => ({ ...prev, purpose }));
     }
@@ -103,6 +107,12 @@ export const App: React.FC = () => {
     }
     setInquiryNote(note);
     setInquiryOpen(true);
+  };
+
+  const handleCloseInquiry = () => {
+    setInquiryOpen(false);
+    const y = savedScrollYRef.current;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }));
   };
 
   return (
@@ -116,9 +126,10 @@ export const App: React.FC = () => {
             nprToUsdRate={nprToUsdRate}
             isLiveRate={isLiveRate}
             onOpenInquiry={() => handleOpenInquiry()}
+            onCloseInquiry={handleCloseInquiry}
           />
 
-          <main className="flex-1">
+          <main className={inquiryOpen ? 'hidden' : 'flex-1'}>
             <Routes>
               <Route
                 path="/"
@@ -252,11 +263,13 @@ export const App: React.FC = () => {
             </Routes>
           </main>
 
-          <FooterAndFloatingConcierge onOpenInquiry={() => handleOpenInquiry()} />
+          {!inquiryOpen && (
+            <FooterAndFloatingConcierge onOpenInquiry={() => handleOpenInquiry()} />
+          )}
 
           <ReservationInquiryDrawer
             isOpen={inquiryOpen}
-            onClose={() => setInquiryOpen(false)}
+            onClose={handleCloseInquiry}
             searchQuery={searchQuery}
             selectedRoom={selectedRoomForInquiry}
             initialNote={inquiryNote}

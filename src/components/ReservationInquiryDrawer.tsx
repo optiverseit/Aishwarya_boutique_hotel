@@ -36,18 +36,21 @@ export const ReservationInquiryDrawer: React.FC<ReservationInquiryDrawerProps> =
 
   useEffect(() => {
     if (!isOpen) return undefined;
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
+    return () => {
+      window.removeEventListener('keydown', handleEsc);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-30 overflow-y-auto bg-[#FAF5EE] text-[#2B1317] pt-24 sm:pt-28 pb-24 xl:pb-16"
+      className="relative z-[35] min-h-screen bg-[#FAF5EE] text-[#2B1317] pt-24 sm:pt-28 pb-24 xl:pb-16"
       role="dialog"
       aria-modal="true"
       aria-label="Full-Page Direct Reservation & Stay Inquiry"

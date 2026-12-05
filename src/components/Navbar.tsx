@@ -11,6 +11,7 @@ interface NavbarProps {
   nprToUsdRate: number;
   isLiveRate: boolean;
   onOpenInquiry: () => void;
+  onCloseInquiry?: () => void;
 }
 
 const LEFT_NAV_ITEMS = [
@@ -59,6 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   nprToUsdRate,
   isLiveRate,
   onOpenInquiry,
+  onCloseInquiry,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -141,18 +143,28 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-400 ${
-          scrolled ? 'py-2 px-3 sm:px-6 lg:px-10' : 'py-3 sm:py-3.5 px-3 sm:px-6 lg:px-10'
+        className={`fixed top-0 inset-x-0 z-40 w-full bg-white border-b border-[#5E1622]/15 transition-all duration-300 ${
+          scrolled
+            ? 'shadow-[0_14px_38px_rgba(0,0,0,0.5),0_6px_16px_rgba(0,0,0,0.32)]'
+            : 'shadow-[0_10px_30px_rgba(0,0,0,0.42),0_4px_12px_rgba(0,0,0,0.28)]'
         }`}
       >
-        <div className="max-w-[1160px] mx-auto rounded-2xl glass-nav-ivory flex items-center justify-between gap-2 px-3 sm:px-5 py-1.5">
-          <Link to="/" aria-label="Aishwarya Boutique Hotel Home" className="shrink-0">
+        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-10 py-1.5 sm:py-2">
+          <Link
+            to="/"
+            onClick={() => {
+              onCloseInquiry?.();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            aria-label="Aishwarya Boutique Hotel Home"
+            className="shrink-0"
+          >
             <BrandCrest variant="light" size="nav" />
           </Link>
 
           {/* Desktop Multi-Page Nav */}
           <nav
-            className="hidden xl:flex flex-1 items-center justify-center gap-6 px-4"
+            className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-6 px-2 xl:px-4 lg:pl-10 xl:pl-16"
             aria-label="Primary Navigation"
           >
             {LEFT_NAV_ITEMS.map(renderDesktopLink)}
@@ -265,7 +277,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="xl:hidden p-2 rounded-xl border border-[#5E1622]/25 text-[#5E1622] hover:bg-[#5E1622]/5 transition cursor-pointer"
+              className="lg:hidden p-2 rounded-xl border border-[#5E1622]/25 text-[#5E1622] hover:bg-[#5E1622]/5 transition cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
@@ -276,11 +288,21 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Glass Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden flex justify-end bg-black/65 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 lg:hidden flex justify-end bg-black/65 backdrop-blur-sm">
           <div className="w-full max-w-xs h-[100dvh] bg-[#FAF5EE] text-[#2B1317] p-5 sm:p-6 flex flex-col justify-between border-l border-[#C89B45]/45 shadow-2xl overflow-y-auto">
             <div>
               <div className="flex items-center justify-between mb-7">
-                <BrandCrest variant="light" compact showNepali />
+                <Link
+                  to="/"
+                  onClick={() => {
+                    onCloseInquiry?.();
+                    setMobileOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  aria-label="Aishwarya Boutique Hotel Home"
+                >
+                  <BrandCrest variant="light" compact showNepali />
+                </Link>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}

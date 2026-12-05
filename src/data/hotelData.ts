@@ -16,6 +16,15 @@ export const HOTEL_BRAND = {
   fullAddress: 'Pingalasthan, Gaushala, Kathmandu 44600, Bagmati Province, Nepal',
   phoneDisplay: '+977 985-1407219',
   phoneDigits: '9779851407219',
+  secondaryPhoneDisplay: '+977 981-9160172',
+  secondaryPhoneDigits: '9779819160172',
+  landlines: ['01-5928359', '01-5928339'],
+  email: 'aishwaryaboutiquehotel@gmail.com',
+  vatNo: '623620856',
+  openingHours: 'Open 24/7',
+  businessCategories: ['Hotel', 'Boutique Hotel', 'Restaurant', 'Lodging'],
+  officialDescription:
+    'Aishwarya Boutique Hotel Pvt. Ltd. is a welcoming boutique hotel located in Pingalasthan, Gaushala, Kathmandu, Nepal. Situated conveniently near Tribhuvan International Airport and the sacred Pashupatinath Temple, our hotel offers comfortable accommodation, quality hospitality, and a pleasant stay for domestic and international travellers. We focus on guest comfort, friendly service, and a relaxing environment. Whether you are visiting Kathmandu for tourism, business, pilgrimage, or transit, Aishwarya Boutique Hotel aims to make your stay comfortable and memorable. Experience warm Nepalese hospitality in a convenient location in Kathmandu.',
   facebookUrl: 'https://www.facebook.com/p/Aishwarya-Boutique-Hotel-61591696476488/',
   instagramUrl: 'https://www.instagram.com/hotelaishwaryaboutique/',
   tiktokUrl: 'https://www.tiktok.com/@hotelaishwaryaboutique',
@@ -26,8 +35,8 @@ export const HOTEL_BRAND = {
   openedDate: 'November 2026 (20 Kartik 2083)',
   investmentGroup: 'Aishwarya Investment Group',
   googleRating: '5.0',
-  googleReviewsSnapshot: 18,
-  checkInTime: '12:00 PM Nepal Time (NPT)',
+  googleReviewsSnapshot: 21,
+  checkInTime: '2:00 PM Nepal Time (NPT)',
   checkOutTime: '12:00 PM Nepal Time (NPT)',
   leadership: [
     {
@@ -99,7 +108,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       'Daily Housekeeping',
     ],
     policies: [
-      'Standard Check-In: 12:00 PM Nepal Time (NPT) • Check-Out: 12:00 PM Nepal Time (NPT)',
+      'Standard Check-In: 2:00 PM Nepal Time (NPT) • Check-Out: 12:00 PM Nepal Time (NPT)',
       'Early Darshan / Transit check-in coordinated upon prior request',
       '100% Smoke-Free Sanctuary Rooms',
     ],
@@ -148,7 +157,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       '43" Smart HD Television',
     ],
     policies: [
-      'Standard Check-In: 12:00 PM Nepal Time (NPT) • Check-Out: 12:00 PM Nepal Time (NPT)',
+      'Standard Check-In: 2:00 PM Nepal Time (NPT) • Check-Out: 12:00 PM Nepal Time (NPT)',
       'Flight-aligned airport pickup coordination available on inquiry',
       'Corporate invoice & multi-night business rates available',
     ],

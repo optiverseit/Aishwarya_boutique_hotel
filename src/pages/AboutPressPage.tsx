@@ -7,11 +7,9 @@ import {
   Languages,
   Loader2,
   Newspaper,
-  Quote,
   Star,
   Target,
   TrendingUp,
-  User,
 } from 'lucide-react';
 import {
   FAQS,
@@ -37,7 +35,6 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
   const [faqLang, setFaqLang] = useState<FaqDisplayMode>('both');
   const [translatedFaqs, setTranslatedFaqs] = useState<Array<{ q: string; a: string }> | null>(null);
   const [isTranslatingFaqs, setIsTranslatingFaqs] = useState(false);
-  const [failedLeaderImgs, setFailedLeaderImgs] = useState<Record<string, boolean>>({});
   const [gbpData, setGbpData] = useState<GoogleBusinessRatingData>(() =>
     getFallbackGoogleBusinessData()
   );
@@ -148,10 +145,8 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
             </h1>
             <div className="space-y-4 text-sm sm:text-base text-[#2B1317]/85 leading-relaxed">
               <p>
-                As the flagship hospitality property of{' '}
-                <strong>{HOTEL_BRAND.investmentGroup}</strong>,{' '}
                 <strong className="text-[#5E1622]">{HOTEL_BRAND.legalName}</strong>{' '}
-                was established by a collective of young Nepali entrepreneurs committed to building world-class hospitality within Nepal, creating local employment, and elevating service standards in Kathmandu.
+                has been established by a collective of young Nepali entrepreneurs committed to building world-class hospitality within Nepal, creating local employment, and elevating service standards in Kathmandu.
               </p>
               <p>
                 Situated in Pingalasthan, Gaushala, our hotel welcomes Nepali and international guests, families, business travelers, and solo visitors with equal warmth — offering a calm, well-kept retreat just minutes from Pashupatinath Temple and Tribhuvan International Airport.
@@ -296,98 +291,6 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
             })}
           </div>
         </div>
-
-        {/* Words from Our Leadership */}
-        <section className="rounded-3xl glass-ivory p-6 sm:p-10 border-2 border-[#C89B45]/40 space-y-8">
-          <div className="max-w-2xl">
-            <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#9C7228]">
-              Leadership Voices
-            </span>
-            <h2 className="text-3xl font-editorial font-bold text-[#5E1622] mt-1">
-              Words from Our Leadership
-            </h2>
-            <p className="text-sm text-[#2B1317]/80 mt-2 leading-relaxed">
-              The vision, values, and commitment behind Aishwarya Boutique Hotel.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {HOTEL_BRAND.leadership.map((leader, idx) => {
-              const imgFailed = !!failedLeaderImgs[leader.name];
-              const isFeatured = idx === 0;
-              return (
-                <article
-                  key={leader.name}
-                  className={`rounded-2xl bg-[#FAF5EE]/95 border border-[#C89B45]/35 overflow-hidden shadow-sm ${
-                    isFeatured
-                      ? 'md:col-span-2 grid grid-cols-1 md:grid-cols-12'
-                      : 'flex flex-col justify-between'
-                  }`}
-                >
-                  <div
-                    className={`relative bg-gradient-to-br from-[#3A0D16] via-[#5E1622] to-[#24090F] overflow-hidden ${
-                      isFeatured
-                        ? 'md:col-span-4 h-60 md:h-full md:min-h-[260px] border-b md:border-b-0 md:border-r border-[#C89B45]/30'
-                        : 'h-56 border-b border-[#C89B45]/30'
-                    }`}
-                  >
-                    {!imgFailed ? (
-                      <img
-                        src={leader.image}
-                        alt={leader.name}
-                        onError={() =>
-                          setFailedLeaderImgs((prev) => ({ ...prev, [leader.name]: true }))
-                        }
-                        className="w-full h-full object-cover object-top"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-center px-4">
-                        <div className="w-20 h-20 rounded-full bg-[#DFBA6E]/15 border-2 border-[#DFBA6E]/60 flex items-center justify-center text-[#F2DFB0] font-editorial text-2xl font-bold mb-2.5">
-                          {leader.initials}
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[#EADBC8]/75 font-semibold">
-                          <User className="w-3 h-3 text-[#DFBA6E]" />
-                          Leadership Portrait
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div
-                    className={`p-5 sm:p-6 space-y-3 ${
-                      isFeatured ? 'md:col-span-8 sm:p-8 flex flex-col justify-center' : ''
-                    }`}
-                  >
-                    <div>
-                      <h3
-                        className={`font-editorial font-bold text-[#5E1622] leading-snug ${
-                          isFeatured ? 'text-2xl' : 'text-xl'
-                        }`}
-                      >
-                        {leader.name}
-                      </h3>
-                      <p className="text-xs font-semibold text-[#9C7228] mt-0.5">
-                        {leader.role}
-                      </p>
-                    </div>
-
-                    <div className="pt-2 border-t border-[#C89B45]/20 flex items-start gap-2.5">
-                      <Quote className="w-4 h-4 text-[#9C7228] shrink-0 mt-1" />
-                      <p
-                        className={`text-[#2B1317]/85 leading-relaxed italic ${
-                          isFeatured ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'
-                        }`}
-                      >
-                        “{leader.voice}”
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
 
         {/* Press Coverage */}
         <div>
