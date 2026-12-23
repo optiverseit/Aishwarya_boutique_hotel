@@ -145,8 +145,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header
         className={`fixed top-0 inset-x-0 z-40 w-full bg-white border-b border-[#5E1622]/15 transition-all duration-300 ${
           scrolled
-            ? 'shadow-[0_14px_38px_rgba(0,0,0,0.5),0_6px_16px_rgba(0,0,0,0.32)]'
-            : 'shadow-[0_10px_30px_rgba(0,0,0,0.42),0_4px_12px_rgba(0,0,0,0.28)]'
+            ? 'shadow-[0_4px_14px_rgba(0,0,0,0.1)] lg:shadow-[0_14px_38px_rgba(0,0,0,0.5),0_6px_16px_rgba(0,0,0,0.32)]'
+            : 'shadow-[0_2px_10px_rgba(0,0,0,0.06)] lg:shadow-[0_10px_30px_rgba(0,0,0,0.42),0_4px_12px_rgba(0,0,0,0.28)]'
         }`}
       >
         <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-10 py-1.5 sm:py-2">
@@ -212,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Currency Flag Dropdown */}
             <div
               ref={currencyDropdownRef}
@@ -313,18 +313,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-center justify-between mb-5 p-3 rounded-xl bg-[#5E1622]/5 border border-[#C89B45]/30">
-                <span className="text-xs uppercase tracking-widest text-[#5E1622] font-semibold">
-                  Currency
-                </span>
-                <div className="inline-flex gap-1 rounded-full bg-white p-1 border border-[#C89B45]/40">
+              <div className="mb-5 rounded-2xl bg-white/90 border border-[#C89B45]/40 p-3 shadow-sm space-y-2">
+                <div className="flex items-center justify-between px-1">
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#9C7228] font-bold">
+                    Currency
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#5E1622]/75">
+                    {currency === 'NPR' ? 'Nepalese Rupee' : 'US Dollar'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[#FAF5EE] p-1 border border-[#C89B45]/30">
                   {(['NPR', 'USD'] as Currency[]).map((curr) => (
                     <button
                       key={curr}
                       type="button"
                       onClick={() => onCurrencyChange(curr)}
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
-                        currency === curr ? 'bg-[#5E1622] text-white' : 'text-[#5E1622]'
+                      className={`py-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-2 transition cursor-pointer ${
+                        currency === curr
+                          ? 'bg-gradient-to-r from-[#5E1622] to-[#7A1E2B] text-[#F2DFB0] shadow-sm'
+                          : 'text-[#5E1622] hover:bg-white/70'
                       }`}
                     >
                       <CurrencyFlag currency={curr} />

@@ -11,8 +11,8 @@ import { PageCtaBanner } from '../components/PageCtaBanner';
 
 const CATEGORIES: ExperienceCategory[] = [
   'All',
-  'Spiritual',
-  'Culinary',
+  'Temple Visits',
+  'Food & Dining',
   'Transit & Business',
   'Heritage Tours',
   'Wellness',
@@ -37,11 +37,11 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ onOpenInquiry 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-4">
               <h1 className="text-3xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
-                Curated Boutique{' '}
+                Boutique{' '}
                 <span className="text-[#9C7228]">Experiences in Kathmandu</span>
               </h1>
               <p className="text-sm sm:text-base text-[#2B1317]/80 leading-relaxed">
-                From dawn temple walks at Pashupatinath and pure Sattvic dining to 24/7 airport transit and private UNESCO heritage tours — click any experience to view full details.
+                From morning temple walks at Pashupatinath and fresh veg &amp; non-veg dining to 24/7 airport pickup and private Kathmandu sightseeing tours. Click any experience to view full details.
               </p>
             </div>
 
@@ -54,13 +54,13 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ onOpenInquiry 
             </Link>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
                   selectedCategory === cat
                     ? 'maroon-gold-btn'
                     : 'bg-white border border-[#C89B45]/35 text-[#5E1622] hover:border-[#5E1622]'
@@ -141,7 +141,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ onOpenInquiry 
       </div>
 
       <PageCtaBanner
-        eyebrow="Personal Concierge Planning"
+        eyebrow="Personal Trip Planning"
         title="Let Us Arrange Your Kathmandu Itinerary"
         description="From dawn Pashupatinath walks and private heritage day tours to 24/7 airport pickup, our front desk coordinates every detail around your schedule."
         primaryLabel="Plan Your Experience"

@@ -60,7 +60,7 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
 
   return (
     <>
-      <footer className="bg-[#24090F] text-[#FAF5EE] border-t-2 border-[#C89B45]/45 pt-16 pb-12 px-5 sm:px-8 lg:px-10">
+      <footer className="bg-[#24090F] text-[#FAF5EE] border-t-2 border-[#C89B45]/45 pt-14 sm:pt-16 pb-28 sm:pb-12 px-5 sm:px-8 lg:px-10">
         <div className="max-w-[1160px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#DFBA6E]/15">
             <div className="md:col-span-5 space-y-4">
@@ -73,7 +73,7 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
                 <BrandCrest variant="dark" size="footer" showNepali />
               </Link>
               <p className="text-sm text-[#EADBC8]/90 max-w-sm leading-relaxed">
-                Warm Nepali hospitality, spotless rooms, fresh Sattvic &amp; international dining, and 24/7 personal service for Nepali &amp; international guests, families, and individual travelers — minutes from Pashupatinath Temple and Kathmandu Airport.
+                Warm Nepali hospitality, spotless rooms, fresh Sattvic &amp; international dining, and 24/7 personal service for Nepali &amp; international guests, families, and individual travelers, minutes from Pashupatinath Temple and Kathmandu Airport.
               </p>
               <div className="pt-2">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[#DFBA6E]/80 mb-2.5">

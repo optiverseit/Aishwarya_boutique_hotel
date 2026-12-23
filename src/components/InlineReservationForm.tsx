@@ -200,8 +200,8 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
         },
         body: JSON.stringify({
           _subject: isContact
-            ? `Inquiry (${submission.referenceCode})${cleanSubject ? ` — ${cleanSubject}` : ''}`
-            : `Booking Confirmation Request (${submission.referenceCode}) — ${submission.roomName}`,
+            ? `Inquiry (${submission.referenceCode})${cleanSubject ? `: ${cleanSubject}` : ''}`
+            : `Booking Confirmation Request (${submission.referenceCode}): ${submission.roomName}`,
           _cc: submission.email,
           _template: 'table',
           _autoresponse: `Namaste ${submission.fullName}, thank you for your booking request (${submission.referenceCode}) at Aishwarya Boutique Hotel Pvt. Ltd., Pingalasthan, Gaushala, Kathmandu. Room: ${submission.roomName} (${submission.checkIn} to ${submission.checkOut}, ${submission.nights} night(s)). Our reservations desk will confirm your stay shortly.`,
@@ -399,7 +399,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
               >
                 {ROOM_CATEGORIES.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.name} — {formatPriceFromNpr(r.rateNpr, currency, nprToUsdRate)}/night
+                    {r.name} - {formatPriceFromNpr(r.rateNpr, currency, nprToUsdRate)}/night
                   </option>
                 ))}
               </select>

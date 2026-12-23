@@ -38,12 +38,12 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-bold text-[#FCF8F2]">
-              Inside Aishwarya —{' '}
+              Inside Aishwarya:{' '}
               <span className="gold-shimmer-text">The Comfort Retreat</span>
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#EADBC8]/80 max-w-md">
-            Take a look inside our boutique hotel — comfortable rooms, honest hospitality, and great food steps from Pashupatinath Temple.
+            Take a look inside our boutique hotel: comfortable rooms, honest hospitality, and great food steps from Pashupatinath Temple.
           </p>
         </div>
 

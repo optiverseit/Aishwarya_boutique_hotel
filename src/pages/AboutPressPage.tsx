@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { diningImages, hotelImages } from '../assets/images';
 import {
   CheckCircle2,
   ChevronDown,
@@ -7,7 +8,6 @@ import {
   Languages,
   Loader2,
   Newspaper,
-  Star,
   Target,
   TrendingUp,
 } from 'lucide-react';
@@ -16,11 +16,6 @@ import {
   HOTEL_BRAND,
   PRESS_COVERAGE,
 } from '../data/hotelData';
-import {
-  fetchGoogleBusinessRating,
-  getFallbackGoogleBusinessData,
-  GoogleBusinessRatingData,
-} from '../utils/googleReviews';
 import { translateFaqListToNepali } from '../utils/translator';
 import { PageCtaBanner } from '../components/PageCtaBanner';
 
@@ -35,9 +30,6 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
   const [faqLang, setFaqLang] = useState<FaqDisplayMode>('both');
   const [translatedFaqs, setTranslatedFaqs] = useState<Array<{ q: string; a: string }> | null>(null);
   const [isTranslatingFaqs, setIsTranslatingFaqs] = useState(false);
-  const [gbpData, setGbpData] = useState<GoogleBusinessRatingData>(() =>
-    getFallbackGoogleBusinessData()
-  );
 
   useEffect(() => {
     if (faqLang === 'en' || translatedFaqs) return;
@@ -55,35 +47,6 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
     };
   }, [faqLang, translatedFaqs]);
 
-  useEffect(() => {
-    let active = true;
-
-    const refreshRating = (forceRefresh = false) => {
-      fetchGoogleBusinessRating(forceRefresh).then((res) => {
-        if (active) setGbpData(res);
-      });
-    };
-
-    refreshRating(false);
-
-    const handleVisibilityOrFocus = () => {
-      if (document.visibilityState === 'visible') {
-        refreshRating(true);
-      }
-    };
-
-    window.addEventListener('focus', handleVisibilityOrFocus);
-    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
-    const intervalId = window.setInterval(() => refreshRating(true), 120_000);
-
-    return () => {
-      active = false;
-      window.removeEventListener('focus', handleVisibilityOrFocus);
-      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
-      window.clearInterval(intervalId);
-    };
-  }, []);
-
   const businessPillars = [
     {
       number: '01',
@@ -91,7 +54,7 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
       title: 'Heritage Warmth Meets Modern Boutique Excellence',
       subtitle: 'Value-Led Sanctuary in Kathmandu',
       icon: Compass,
-      image: '/images/lobby-sanctuary.jpg',
+      image: hotelImages.lobbySanctuary,
       imageAlt: 'Warm brick arches and handcrafted reception inside Aishwarya Boutique Hotel',
       description:
         'From the heart of Pingalasthan, Gaushala, we bring together timeless Nepali hospitality and international comfort standards. Guests visiting sacred Pashupatinath Temple or arriving through Tribhuvan International Airport deserve tranquil rest, refined surroundings, and honest direct-booking transparency.',
@@ -106,7 +69,7 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
       title: 'Personal Care Tailored to Every Journey',
       subtitle: '24/7 Attentive Hospitality',
       icon: Target,
-      image: '/images/dining-saffron.jpg',
+      image: diningImages.saffron,
       imageAlt: 'Aishwarya Kitchen culinary dining sanctuary in Kathmandu',
       description:
         'Whether hosting families for dawn temple darshan, business executives on tight Kathmandu schedules, or international flyers landing late at night, our front desk and Aishwarya Kitchen adapt seamlessly around every guest’s pace.',
@@ -121,10 +84,10 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
       title: 'Setting Nepal’s Benchmark for Boutique Stays',
       subtitle: 'Enduring Trust & Regional Leadership',
       icon: TrendingUp,
-      image: '/images/rooftop-kathmandu.jpg',
+      image: hotelImages.rooftopKathmandu,
       imageAlt: 'Evening terrace horizon overlooking sacred Kathmandu',
       description:
-        `Guided by ${HOTEL_BRAND.investmentGroup}, we are building ${HOTEL_BRAND.name} into Kathmandu’s most recommended boutique address — known for unhurried Nepali grace, spotless craftsmanship, and lasting guest loyalty.`,
+        `Guided by ${HOTEL_BRAND.investmentGroup}, we are building ${HOTEL_BRAND.name} into Kathmandu’s most recommended boutique address, known for unhurried Nepali grace, spotless craftsmanship, and lasting guest loyalty.`,
       highlights: [
         'Sustaining a top-rated guest reputation rooted in genuine care',
         'Elevating local hospitality leadership & pride across Nepal',
@@ -143,13 +106,13 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
               Hospitality Built with{' '}
               <span className="text-[#9C7228]">Nepali Pride &amp; Care</span>
             </h1>
-            <div className="space-y-4 text-sm sm:text-base text-[#2B1317]/85 leading-relaxed">
+            <div className="space-y-4 text-sm sm:text-base text-[#2B1317]/85 leading-relaxed text-justify">
               <p>
                 <strong className="text-[#5E1622]">{HOTEL_BRAND.legalName}</strong>{' '}
                 has been established by a collective of young Nepali entrepreneurs committed to building world-class hospitality within Nepal, creating local employment, and elevating service standards in Kathmandu.
               </p>
               <p>
-                Situated in Pingalasthan, Gaushala, our hotel welcomes Nepali and international guests, families, business travelers, and solo visitors with equal warmth — offering a calm, well-kept retreat just minutes from Pashupatinath Temple and Tribhuvan International Airport.
+                Situated in Pingalasthan, Gaushala, our hotel welcomes Nepali and international guests, families, business travelers, and solo visitors with equal warmth, offering a calm, well-kept retreat just minutes from Pashupatinath Temple and Tribhuvan International Airport.
               </p>
               <p>
                 Every stay is guided by dependability and respect: clean modern rooms, nourishing pure vegetarian Sattvic and multi-cuisine dining, and a dedicated local team committed to making your time in Kathmandu effortless and memorable.
@@ -159,56 +122,18 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
 
           <div className="lg:col-span-6">
             <div className="rounded-3xl overflow-hidden glass-ivory p-2.5">
-              <div className="relative">
-                <div className="aspect-[16/10] rounded-2xl overflow-hidden">
-                  <img
-                    src="/images/lobby-sanctuary.jpg"
-                    alt="Aishwarya Boutique Hotel lobby sanctuary"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <a
-                  href={gbpData.gbpUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open Aishwarya Boutique Hotel Google Business Profile and Reviews"
-                  className="mt-2.5 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 glass-maroon text-white rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 hover:border-[#DFBA6E] transition group cursor-pointer"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-1 text-[#DFBA6E]">
-                      {[...Array(5)].map((_, idx) => (
-                        <Star
-                          key={idx}
-                          className={`w-4 h-4 ${idx < Math.round(gbpData.rating)
-                            ? 'fill-[#DFBA6E] text-[#DFBA6E]'
-                            : 'text-[#DFBA6E]/40'
-                            }`}
-                        />
-                      ))}
-                      <span className="ml-1.5 text-sm font-bold text-white">
-                        {gbpData.rating.toFixed(1)} / 5.0
-                      </span>
-                      <span className="ml-1 text-xs text-[#F2DFB0] font-semibold">
-                        ({gbpData.reviewCount} Google {gbpData.reviewCount === 1 ? 'Review' : 'Reviews'})
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#EADBC8]/90 mt-1">
-                      {gbpData.isLiveApi
-                        ? 'Live Verified Rating'
-                        : 'Verified Guest Rating'}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F2DFB0] bg-[#DFBA6E]/15 border border-[#DFBA6E]/45 group-hover:bg-[#DFBA6E] group-hover:text-[#24090F] px-3 py-1.5 rounded-full transition">
-                    View on Google
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </span>
-                </a>
+              <div className="h-[300px] sm:h-[400px] lg:h-[450px] rounded-2xl overflow-hidden">
+                <img
+                  src={hotelImages.lobbySanctuary}
+                  alt="Aishwarya Boutique Hotel lobby sanctuary"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Business Perspective, Objectives & Strategic Goals — Alternating Editorial Layout */}
+        {/* Business Perspective, Objectives & Strategic Goals: Alternating Editorial Layout */}
         <div className="rounded-3xl glass-ivory p-6 sm:p-10 border-2 border-[#C89B45]/40 space-y-10">
           <div className="max-w-2xl">
             <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#9C7228]">
@@ -348,14 +273,12 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs uppercase tracking-[0.2em] text-[#9C7228] font-bold">
-                {faqLang === 'ne' ? 'अतिथि नीति र सहयोग' : 'Guest Policies & Help'}
+                {faqLang === 'ne' ? 'अतिथि नीति र सहयोग' : 'Policies & Help'}
               </span>
               <h2 className="text-3xl font-editorial font-bold text-[#5E1622] mt-2">
                 {faqLang === 'ne'
                   ? 'प्रायः सोधिने प्रश्नहरू'
-                  : faqLang === 'both'
-                    ? 'Frequently Asked Questions / प्रायः सोधिने प्रश्नहरू'
-                    : 'Frequently Asked Questions'}
+                  : 'Frequently Asked Questions'}
               </h2>
             </div>
 
@@ -375,7 +298,6 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
                   [
                     { id: 'both', label: 'EN + नेपाली' },
                     { id: 'en', label: 'English' },
-                    { id: 'ne', label: 'नेपाली' },
                   ] as const
                 ).map((mode) => (
                   <button

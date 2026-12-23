@@ -31,7 +31,7 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-4">
             <h1 className="text-4xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
-              Sacred Landmarks &amp;{' '}
+              Nearby Landmarks &amp;{' '}
               <span className="text-[#9C7228]">Kathmandu Connectivity</span>
             </h1>
             <p className="text-sm sm:text-base text-[#2B1317]/80 leading-relaxed">
@@ -40,7 +40,7 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
           </div>
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Aishwarya+Boutique+Hotel+Pingalasthan+Gaushala+Kathmandu"
+            href="https://maps.app.goo.gl/z73PCqgYZHxJHwj67"
             target="_blank"
             rel="noopener noreferrer"
             className="maroon-gold-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 self-start lg:self-auto"
@@ -50,13 +50,13 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
           </a>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
           {FILTERS.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
                 filter === cat
                   ? 'maroon-gold-btn'
                   : 'bg-white border border-[#C89B45]/35 text-[#5E1622] hover:border-[#5E1622]'
@@ -97,12 +97,12 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
                   </div>
                 </div>
                 <div className="p-6 space-y-2">
-                  <p
-                    className="text-xs text-[#9C7228] font-medium"
-                    style={{ fontFamily: 'var(--font-devanagari)' }}
-                  >
-                    {item.nepaliName} • {item.distance}
-                  </p>
+                  <div className="flex flex-col gap-0.5 text-xs text-[#9C7228] font-medium">
+                    <span style={{ fontFamily: 'var(--font-devanagari)' }}>
+                      {item.nepaliName}
+                    </span>
+                    <span className="text-[#5E1622]/75">{item.distance}</span>
+                  </div>
                   <h2 className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
                     {item.name}
                   </h2>
@@ -119,9 +119,9 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
       </div>
 
       <PageCtaBanner
-        eyebrow="Pingalasthan, Gaushala • Central Connectivity"
+        eyebrow="Pingalasthan, Gaushala: Central Connectivity"
         title="Stay Minutes from Kathmandu’s Sacred & Travel Hubs"
-        description="Walk 4–5 minutes to Pashupatinath Temple or reach Tribhuvan International Airport in 5–7 minutes — all from a peaceful boutique retreat."
+        description="Walk 4–5 minutes to Pashupatinath Temple or reach Tribhuvan International Airport in 5–7 minutes, all from a peaceful boutique retreat."
         primaryLabel="Book Your Stay"
         onPrimaryClick={onOpenInquiry}
         secondaryLabel="View Guest Experiences"

@@ -82,16 +82,27 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                       <h2 className="text-lg sm:text-xl font-editorial font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
                         {offer.title}
                       </h2>
-                      <div className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#5E1622] to-[#7A1E2B] text-[#F2DFB0] text-xs font-extrabold inline-flex items-center shadow-sm border border-[#DFBA6E]/40">
-                        <span>
-                          Special Offer Rate: {formatPriceFromNpr(offer.baseNpr, currency, nprToUsdRate)} {offer.priceSuffix}
+                      <div className="rounded-2xl bg-[#FBF6EE] border border-[#C89B45]/45 px-4 py-2.5 flex items-baseline justify-between gap-2">
+                        <span className="text-[11px] uppercase tracking-wider font-semibold text-[#9C7228]">
+                          Special Offer Rate
                         </span>
+                        <div className="text-right">
+                          <span className="text-base sm:text-lg font-extrabold text-[#5E1622]">
+                            {formatPriceFromNpr(offer.baseNpr, currency, nprToUsdRate)}
+                          </span>
+                          <span className="text-[11px] font-medium text-[#2B1317]/70 ml-1">
+                            {offer.priceSuffix}
+                          </span>
+                        </div>
                       </div>
+                      <p className="text-xs text-[#2B1317]/80 leading-relaxed">
+                        {offer.summary}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-3 border-t border-[#C89B45]/25">
-                    <span className="maroon-gold-btn w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center">
+                  <div className="px-6 pb-5 pt-3 border-t border-[#C89B45]/25">
+                    <span className="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center bg-gradient-to-r from-[#14532D] via-[#15803D] to-[#16A34A] text-white border border-[#86EFAC]/40 shadow-md group-hover:brightness-110 transition">
                       View & Claim Offer →
                     </span>
                   </div>

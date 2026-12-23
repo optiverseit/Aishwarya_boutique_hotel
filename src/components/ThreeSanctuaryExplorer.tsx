@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as THREE from 'three';
+import { hotelImages } from '../assets/images';
 
 interface FloorLevel {
   id: string;
@@ -332,7 +333,7 @@ export const ThreeSanctuaryExplorer: React.FC = () => {
             ) : (
               <div className="w-full h-[350px] sm:h-[420px] rounded-2xl overflow-hidden">
                 <img
-                  src="/images/hero-exterior.jpg"
+                  src={hotelImages.heroExterior}
                   alt="Aishwarya Boutique Hotel exterior"
                   className="w-full h-full object-cover"
                 />

@@ -112,8 +112,8 @@ export const StaySearchBar: React.FC<StaySearchBarProps> = ({
         </div>
 
         {/* Adults, Child, Rooms */}
-        <div className="lg:col-span-3 grid grid-cols-3 gap-2">
-          <div>
+        <div className="sm:col-span-2 lg:col-span-3 grid grid-cols-3 gap-2">
+          <div className="min-w-0">
             <label htmlFor="search-adults" className={labelCls}>
               Adults
             </label>

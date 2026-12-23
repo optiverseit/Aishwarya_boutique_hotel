@@ -74,8 +74,9 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({
             )}
 
             <div className="absolute top-4 left-4">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#5E1622] text-[#FAF5EE] text-[11px] font-semibold uppercase tracking-[0.16em] border border-[#DFBA6E]/50">
-                {room.category} Collection • {room.roomCount} Units
+              <span className="px-3.5 py-1.5 rounded-2xl bg-[#5E1622] text-[#FAF5EE] text-[11px] font-semibold uppercase tracking-[0.16em] border border-[#DFBA6E]/50 inline-flex flex-col items-start leading-tight gap-0.5">
+                <span>{room.category} Collection</span>
+                <span>{room.roomCount} Units</span>
               </span>
             </div>
 
@@ -285,7 +286,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({
         currency={currency}
         nprToUsdRate={nprToUsdRate}
         lockedCategoryLabel="Selected Room / Suite"
-        lockedCategoryTitle={`${room.name} — ${formatPriceFromNpr(room.rateNpr, currency, nprToUsdRate)}/night`}
+        lockedCategoryTitle={`${room.name} - ${formatPriceFromNpr(room.rateNpr, currency, nprToUsdRate)}/night`}
       />
     </div>
   );
