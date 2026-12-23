@@ -154,13 +154,13 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
         {/* Purpose Filter Pills + Live Match Indicator */}
         <div id="rooms-results" className="scroll-mt-28 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
+            <div className="w-full lg:w-auto flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
               {FILTER_PILLS.map((pill) => (
                 <button
                   key={pill.id}
                   type="button"
                   onClick={() => handleSearchUpdate({ ...searchQuery, purpose: pill.id })}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition cursor-pointer ${searchQuery.purpose === pill.id
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition cursor-pointer ${searchQuery.purpose === pill.id
                     ? 'maroon-gold-btn'
                     : 'bg-white border border-[#C89B45]/35 text-[#5E1622] hover:border-[#5E1622]'
                     }`}
@@ -354,11 +354,40 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
         )}
 
         {/* Side-by-Side Comparison Matrix */}
-        <div className="rounded-3xl glass-ivory p-6 sm:p-8 border-2 border-[#C89B45]/35">
+        <div className="rounded-3xl glass-ivory p-5 sm:p-8 border-2 border-[#C89B45]/35">
           <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-5">
             Compare All Rooms
           </h2>
-          <div className="overflow-x-auto">
+
+          {/* Mobile Card View */}
+          <div className="sm:hidden space-y-3">
+            {ROOM_CATEGORIES.map((r) => (
+              <div
+                key={r.id}
+                className="rounded-2xl bg-white/85 border border-[#C89B45]/30 p-4 space-y-2"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-bold text-[#5E1622] text-sm">{r.name}</h3>
+                  <span className="font-bold text-[#5E1622] text-sm shrink-0">
+                    {formatRate(r.rateNpr)}
+                  </span>
+                </div>
+                <div className="text-xs text-[#2B1317]/75 space-y-0.5">
+                  <p>{r.sizeSqM} m² • {r.orientation}</p>
+                  <p>{r.bedConfig.split('+')[0]}</p>
+                </div>
+                <Link
+                  to={`/rooms/${r.slug}`}
+                  className="inline-block pt-1 text-xs font-bold uppercase tracking-wider text-[#9C7228] hover:underline"
+                >
+                  View Page →
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet & Desktop Table View */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[640px] text-sm">
               <thead>
                 <tr className="border-b-2 border-[#5E1622]/20 text-xs uppercase tracking-wider text-[#5E1622]">

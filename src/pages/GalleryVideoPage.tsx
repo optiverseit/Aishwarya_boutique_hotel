@@ -42,13 +42,13 @@ export const GalleryVideoPage: React.FC<GalleryVideoPageProps> = ({
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="w-full md:w-auto flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
               {['All', 'Architecture', 'Suites', 'Dining', 'Views'].map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setCat(c)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
                     cat === c
                       ? 'maroon-gold-btn'
                       : 'bg-white border border-[#C89B45]/35 text-[#5E1622]'

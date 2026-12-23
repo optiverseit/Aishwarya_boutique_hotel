@@ -54,13 +54,13 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ onOpenInquiry 
             </Link>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
                   selectedCategory === cat
                     ? 'maroon-gold-btn'
                     : 'bg-white border border-[#C89B45]/35 text-[#5E1622] hover:border-[#5E1622]'

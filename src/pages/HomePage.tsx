@@ -77,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
       {/* 1. Hero Sanctuary (Plum-Maroon & Gold Glass over Dusk Architectural Photo + 3D) */}
-      <section className="relative min-h-[94vh] flex flex-col justify-between pt-28 pb-12 px-5 sm:px-8 lg:px-10 overflow-hidden bg-[#24090F] text-[#FAF5EE]">
+      <section className="relative min-h-[100dvh] lg:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-8 lg:px-10 overflow-hidden bg-[#24090F] text-[#FAF5EE]">
         <div className="absolute inset-0 z-0 overflow-hidden">
           {HERO_SLIDES.map((slide, idx) => (
             <img
