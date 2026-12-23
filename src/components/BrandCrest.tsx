@@ -1,4 +1,5 @@
 import React from 'react';
+import { logoImages } from '../assets/images';
 
 interface BrandCrestProps {
   variant?: 'light' | 'dark';
@@ -25,7 +26,7 @@ export const BrandCrest: React.FC<BrandCrestProps> = ({
     ? 'h-11 sm:h-14'
     : size === 'footer'
     ? 'h-20 sm:h-24'
-    : 'h-11 sm:h-[58px]';
+    : 'h-12 sm:h-[66px]';
 
   return (
     <div className={`inline-flex flex-col items-start select-none ${className}`}>
@@ -37,7 +38,7 @@ export const BrandCrest: React.FC<BrandCrestProps> = ({
         }`}
       >
         <img
-          src="/images/logo-nav.png"
+          src={logoImages.nav}
           alt="Aishwarya Boutique Hotel Pvt. Ltd. Kathmandu, Nepal"
           className={`w-auto object-contain ${sizeClasses}`}
         />

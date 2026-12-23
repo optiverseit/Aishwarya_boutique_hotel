@@ -15,11 +15,11 @@ export const DiningPage: React.FC<DiningPageProps> = ({ onOpenInquiry }) => {
         <div className="max-w-[1160px] mx-auto space-y-12">
         <div className="max-w-3xl space-y-4">
           <h1 className="text-4xl sm:text-5xl font-editorial font-extrabold text-[#5E1622]">
-            Nepali Heritage,{' '}
-            <span className="text-[#9C7228]">Sattvic Care & Global Dining</span>
+            Fresh Nepali &amp;{' '}
+            <span className="text-[#9C7228]">International Dining</span>
           </h1>
           <p className="text-sm sm:text-base text-[#2B1317]/80 leading-relaxed">
-            Thoughtfully crafted for spiritual pilgrims, local connoisseurs, and international guests seeking comforting Himalayan flavors, pure vegetarian Sattvic meals, and effortless hospitality near Pashupatinath and TIA.
+            Freshly cooked Nepali dishes, pure vegetarian and non-veg meals, and international favorites prepared with clean, healthy ingredients near Pashupatinath Temple and Kathmandu Airport.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export const DiningPage: React.FC<DiningPageProps> = ({ onOpenInquiry }) => {
       </div>
 
       <PageCtaBanner
-        eyebrow="Aishwarya Kitchen • Pure Veg & Multi-Cuisine"
+        eyebrow="Aishwarya Kitchen: Veg, Non-Veg & Multi-Cuisine"
         title="Dine Fresh or Request Pure Sattvic Meals"
         description="Enjoy authentic Nepali thalis, Newari dishes, continental favorites, and freshly prepared no-onion, no-garlic Sattvic meals during your stay in Kathmandu."
         primaryLabel="Plan Stay & Meals"

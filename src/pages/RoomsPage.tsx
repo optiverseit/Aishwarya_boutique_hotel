@@ -19,7 +19,7 @@ interface RoomsPageProps {
 
 const FILTER_PILLS: { id: StayPurpose; label: string }[] = [
   { id: 'all', label: 'All Rooms' },
-  { id: 'pilgrimage', label: 'Pashupatinath Pilgrims' },
+  { id: 'pilgrimage', label: 'Pashupatinath Visitors' },
   { id: 'airport', label: 'Airport Transit' },
   { id: 'family', label: 'Family Suites' },
   { id: 'business', label: 'Executive & Business' },
@@ -135,7 +135,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
         {/* Header */}
         <div className="space-y-4">
           <h1 className="text-4xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
-            Rooms & <span className="text-[#9C7228]">Sanctuary Suites</span>
+            Rooms & <span className="text-[#9C7228]">Comfort Suites</span>
           </h1>
           <p className="text-sm sm:text-base text-[#2B1317]/80 max-w-2xl">
             Filter by travel purpose, dates, and guest count, then click any room card to open its dedicated detail & reservation page.
@@ -171,8 +171,8 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
             </div>
 
             <div className="text-xs font-semibold text-[#5E1622]">
-              {filteredRooms.length} of {ROOM_CATEGORIES.length} Categories Match • {nights}{' '}
-              {nights === 1 ? 'Night' : 'Nights'} • {searchQuery.rooms}{' '}
+              {filteredRooms.length} of {ROOM_CATEGORIES.length} Categories Match for {nights}{' '}
+              {nights === 1 ? 'Night' : 'Nights'}, {searchQuery.rooms}{' '}
               {searchQuery.rooms === 1 ? 'Room' : 'Rooms'}
             </div>
           </div>
@@ -181,7 +181,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
             <div className="px-4 py-2.5 rounded-xl bg-[#5E1622]/6 border border-[#C89B45]/35 text-xs font-semibold text-[#5E1622]">
               Showing {filteredRooms.length} matching room{' '}
               {filteredRooms.length === 1 ? 'category' : 'categories'} for {nights}{' '}
-              {nights === 1 ? 'night' : 'nights'} ({searchQuery.checkIn} to {searchQuery.checkOut}) •{' '}
+              {nights === 1 ? 'night' : 'nights'} ({searchQuery.checkIn} to {searchQuery.checkOut}),{' '}
               {searchQuery.adults} {searchQuery.adults === 1 ? 'Adult' : 'Adults'}
               {searchQuery.children > 0
                 ? `, ${searchQuery.children} ${searchQuery.children === 1 ? 'Child' : 'Children'}`
@@ -251,9 +251,10 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#24090F]/80 via-transparent to-black/20" />
-                      <div className="absolute top-3 inset-x-3 flex flex-wrap items-center justify-between gap-1.5">
-                        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
-                          {room.category} • {room.roomCount} Rooms
+                      <div className="absolute top-3 inset-x-3 flex flex-wrap items-start justify-between gap-1.5">
+                        <span className="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold inline-flex flex-col items-start leading-tight gap-0.5">
+                          <span>{room.category}</span>
+                          <span>{room.roomCount} Rooms</span>
                         </span>
                         <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/95 text-[#5E1622] text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1">
                           <Compass className="w-3 h-3 text-[#9C7228]" />
@@ -355,7 +356,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
         {/* Side-by-Side Comparison Matrix */}
         <div className="rounded-3xl glass-ivory p-6 sm:p-8 border-2 border-[#C89B45]/35">
           <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-5">
-            At-a-Glance Room Comparison
+            Compare All Rooms
           </h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[640px] text-sm">

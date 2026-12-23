@@ -2,20 +2,21 @@ import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { VideoShowcaseSection } from '../components/VideoShowcaseSection';
 import { PageCtaBanner } from '../components/PageCtaBanner';
+import { diningImages, hotelImages, roomImages } from '../assets/images';
 
 interface GalleryVideoPageProps {
   onOpenInquiry: (note?: string) => void;
 }
 
 const GALLERY_ITEMS = [
-  { src: '/images/hero-exterior.jpg', title: 'Pingalasthan Dusk Facade', category: 'Architecture' },
-  { src: '/images/lobby-sanctuary.jpg', title: 'Brick-Arch Reception Sanctuary', category: 'Architecture' },
-  { src: '/images/suite-royal.jpg', title: 'Aishwarya Royal Corner Suite', category: 'Suites' },
-  { src: '/images/suite-family.jpg', title: 'Pashupati Family Sanctuary', category: 'Suites' },
-  { src: '/images/room-deluxe.jpg', title: 'Deluxe & Executive Twin Room', category: 'Suites' },
-  { src: '/images/suite-bathroom.jpg', title: 'Travertine Ensuite Rain Bath', category: 'Suites' },
-  { src: '/images/dining-saffron.jpg', title: 'Aishwarya Kitchen Dining Hall', category: 'Dining' },
-  { src: '/images/rooftop-kathmandu.jpg', title: 'Kathmandu Twilight Terrace', category: 'Views' },
+  { src: hotelImages.heroExterior, title: 'Hotel Exterior at Evening', category: 'Architecture' },
+  { src: hotelImages.lobbySanctuary, title: 'Warm Reception & Lobby', category: 'Architecture' },
+  { src: roomImages.royal, title: 'Aishwarya Royal Corner Suite', category: 'Suites' },
+  { src: roomImages.family, title: 'Pashupati Family Suite', category: 'Suites' },
+  { src: roomImages.deluxe, title: 'Deluxe & Executive Twin Room', category: 'Suites' },
+  { src: roomImages.bathroom, title: 'Modern Marble Rain Shower Bath', category: 'Suites' },
+  { src: diningImages.saffron, title: 'Aishwarya Kitchen Dining Hall', category: 'Dining' },
+  { src: hotelImages.rooftopKathmandu, title: 'Kathmandu Evening Rooftop Terrace', category: 'Views' },
 ];
 
 export const GalleryVideoPage: React.FC<GalleryVideoPageProps> = ({
@@ -37,7 +38,7 @@ export const GalleryVideoPage: React.FC<GalleryVideoPageProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <h2 className="text-3xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
-                Sanctuary <span className="text-[#9C7228]">Visual Gallery</span>
+                Hotel <span className="text-[#9C7228]">Visual Gallery</span>
               </h2>
             </div>
 

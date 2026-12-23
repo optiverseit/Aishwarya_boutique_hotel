@@ -9,6 +9,7 @@ import {
   Compass,
   Landmark,
   MapPin,
+  Phone,
   Plane,
   Tag,
   Users,
@@ -30,6 +31,7 @@ import { RoomAmenitiesList } from '../components/AmenityBadge';
 import { PageCtaBanner } from '../components/PageCtaBanner';
 import { StaySearchBar } from '../components/StaySearchBar';
 import { VideoShowcaseSection } from '../components/VideoShowcaseSection';
+import { hotelImages, roomImages } from '../assets/images';
 
 interface HomePageProps {
   currency: Currency;
@@ -41,17 +43,17 @@ interface HomePageProps {
 
 const HERO_SLIDES = [
   {
-    src: '/images/hero-exterior.jpg',
-    label: 'Aishwarya Kathmandu Sanctuary',
+    src: hotelImages.heroExterior,
+    label: 'Aishwarya Kathmandu Hotel',
     caption: 'Modern boutique comfort & warm Nepali hospitality in Pingalasthan, Gaushala',
   },
   {
-    src: '/images/lobby-sanctuary.jpg',
-    label: 'Signature Brick-Arch Lobby',
-    caption: '24/7 personal concierge welcome steps from Pashupatinath Temple',
+    src: hotelImages.lobbySanctuary,
+    label: 'Warm & Welcoming Lobby',
+    caption: '24/7 front desk welcome steps from Pashupatinath Temple',
   },
   {
-    src: '/images/suite-royal.jpg',
+    src: roomImages.royal,
     label: 'Aishwarya Royal Corner Suite',
     caption: 'Handcrafted teak elegance, peaceful rest & bespoke comfort',
   },
@@ -107,12 +109,11 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <p className="text-sm sm:text-[15px] text-[#EADBC8]/95 max-w-2xl leading-relaxed mb-7">
                 Welcome to{' '}
-                <strong className="text-white font-semibold">Aishwarya Boutique Hotel Pvt. Ltd.</strong>{' '}
-                — a modern Nepali hospitality venture by{' '}
+                <strong className="text-white font-semibold">Aishwarya Boutique Hotel Pvt. Ltd.</strong>, a modern Nepali hospitality venture by{' '}
                 <strong className="text-[#F2DFB0] font-semibold">Aishwarya Investment Group</strong>, built on honest service, quiet comfort, and dependable care for Nepali &amp; international guests, families, and individual travelers in Kathmandu.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+              <div className="flex flex-col items-start gap-2.5 text-xs sm:text-sm">
                 <Link
                   to="/experiences/pashupatinath-temple-sanctuary"
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/40 border border-[#DFBA6E]/35 backdrop-blur-md text-[#FAF5EE] hover:border-[#DFBA6E] transition"
@@ -127,12 +128,23 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Plane className="w-4 h-4 text-[#DFBA6E]" />
                   <span>5–7 Min Drive to Tribhuvan International Airport</span>
                 </Link>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm mt-4">
                 <Link
-                  to="/dining"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#5E1622]/85 border border-[#DFBA6E]/45 text-[#F2DFB0] hover:brightness-110 transition font-semibold"
+                  to="/rooms"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#DFBA6E] to-[#C89B3C] text-[#28090F] hover:brightness-110 transition font-semibold shadow-sm"
                 >
-                  <span>24/7 Personal Concierge & Sattvic Dining →</span>
+                  <BedDouble className="w-4 h-4" />
+                  <span>Explore Rooms</span>
                 </Link>
+                <a
+                  href="tel:+9779851407219"
+                  aria-label="Call +977 985-1407219"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5E1622]/85 border border-[#DFBA6E]/45 text-[#F2DFB0] hover:brightness-110 transition font-semibold"
+                >
+                  <Phone className="w-4 h-4 text-[#DFBA6E]" />
+                  <span>Call</span>
+                </a>
               </div>
             </motion.div>
 
@@ -198,7 +210,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
-                Suites & <span className="text-[#9C7228]">Serenity Rooms</span>
+                Suites & <span className="text-[#9C7228]">Comfort Rooms</span>
               </h2>
               <p className="text-sm sm:text-base text-[#2B1317]/75 mt-2 max-w-2xl">
                 42 thoughtfully appointed rooms and peaceful courtyard suites crafted for restful sleep, executive comfort, and seamless family stays.
@@ -231,9 +243,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#24090F]/85 via-[#24090F]/15 to-black/25" />
-                      <div className="absolute top-3 inset-x-3 flex flex-wrap items-center justify-between gap-1.5">
-                        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold border border-[#DFBA6E]/40">
-                          {room.category} • {room.roomCount} Rooms
+                      <div className="absolute top-3 inset-x-3 flex flex-wrap items-start justify-between gap-1.5">
+                        <span className="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold border border-[#DFBA6E]/40 inline-flex flex-col items-start leading-tight gap-0.5">
+                          <span>{room.category}</span>
+                          <span>{room.roomCount} Rooms</span>
                         </span>
                         <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/90 text-[#5E1622] text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1">
                           <Compass className="w-3 h-3 text-[#9C7228]" />
@@ -332,7 +345,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   Special <span className="text-[#9C7228]">Offers &amp; Packages</span>
                 </h2>
                 <p className="text-sm sm:text-base text-[#2B1317]/75 mt-2 max-w-2xl">
-                  Book directly with us for the best rates — no extra fees. Seasonal deals and curated stay packages with added perks, available only here.
+                  Book directly with us for the best rates with no extra fees. Seasonal deals and curated stay packages with added perks, available only here.
                 </p>
               </div>
               <Link
@@ -376,15 +389,26 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
                         {offer.title}
                       </h3>
-                      <div className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#5E1622] to-[#7A1E2B] text-[#F2DFB0] text-xs font-extrabold inline-flex items-center shadow-sm border border-[#DFBA6E]/40">
-                        <span>
-                          Special Offer Rate: {formatRate(offer.baseNpr)} {offer.priceSuffix}
+                      <div className="rounded-2xl bg-[#FBF6EE] border border-[#C89B45]/45 px-4 py-2.5 flex items-baseline justify-between gap-2">
+                        <span className="text-[11px] uppercase tracking-wider font-semibold text-[#9C7228]">
+                          Special Offer Rate
                         </span>
+                        <div className="text-right">
+                          <span className="text-base sm:text-lg font-extrabold text-[#5E1622]">
+                            {formatRate(offer.baseNpr)}
+                          </span>
+                          <span className="text-[11px] font-medium text-[#2B1317]/70 ml-1">
+                            {offer.priceSuffix}
+                          </span>
+                        </div>
                       </div>
+                      <p className="text-xs text-[#2B1317]/80 leading-relaxed">
+                        {offer.summary}
+                      </p>
                     </div>
                   </div>
                   <div className="px-6 pb-5 pt-3 border-t border-[#C89B45]/25">
-                    <span className="maroon-gold-btn w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center">
+                    <span className="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center bg-gradient-to-r from-[#14532D] via-[#15803D] to-[#16A34A] text-white border border-[#86EFAC]/40 shadow-md group-hover:brightness-110 transition">
                       View & Claim Offer →
                     </span>
                   </div>
@@ -400,38 +424,38 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
             <span className="text-[11px] uppercase tracking-[0.26em] font-bold text-[#9C7228]">
-              Beyond a Restful Night
+              Things to Do Nearby
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-extrabold text-[#5E1622]">
-              Moments Crafted Around Kathmandu
+              Explore Kathmandu Around Us
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {[
               {
-                title: 'Sacred Aarti & Temple Walks',
+                title: 'Pashupatinath Temple Walks',
                 description:
-                  'Step out before dawn for serene morning darshan or twilight Bagmati River Aarti just four minutes from our Pingalasthan courtyard.',
-                image: '/images/hero-exterior.jpg',
+                  'Walk just four minutes from our Pingalasthan hotel for peaceful morning temple visits or the evening Bagmati River Aarti.',
+                image: hotelImages.heroExterior,
                 to: '/experiences/pashupatinath-temple-sanctuary',
-                cta: 'Discover Sacred Walk',
+                cta: 'View Temple Walk',
                 featured: false,
               },
               {
                 title: 'The Comfort Retreat',
                 description:
-                  'Rest in our quiet courtyard hotel where warm rooms, calm surroundings, and 24/7 personal service help you feel at home — steps from Pashupatinath Temple.',
-                image: '/images/lobby-sanctuary.jpg',
+                  'Rest in our quiet courtyard hotel where warm rooms, calm surroundings, and 24/7 personal service help you feel at home, steps from Pashupatinath Temple.',
+                image: hotelImages.lobbySanctuary,
                 to: '/about',
                 cta: 'Explore Our Hotel',
                 featured: true,
               },
               {
-                title: 'Rooftop Chai & Horizons',
+                title: 'Rooftop Tea & City Views',
                 description:
-                  'Unwind above Gaushala with freshly brewed masala chai, Sattvic delicacies, and golden dusk silhouettes across Kathmandu’s sacred skyline.',
-                image: '/images/rooftop-kathmandu.jpg',
+                  'Relax on our rooftop terrace above Gaushala with fresh masala tea, pure vegetarian snacks, and sunset views over Kathmandu.',
+                image: hotelImages.rooftopKathmandu,
                 to: '/dining/continental-terrace-lounge',
                 cta: 'Explore Dining & Terrace',
                 featured: false,
@@ -678,7 +702,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       <PageCtaBanner
-        eyebrow="Direct Reservations • Best Available Rate"
+        eyebrow="Direct Reservations: Best Available Rate"
         title="Ready for a Comfortable Stay in Kathmandu?"
         description="Book directly with Aishwarya Boutique Hotel for honest NPR & USD rates, quiet courtyard rooms, and 24/7 personal service steps from Pashupatinath Temple and Tribhuvan International Airport."
         primaryLabel="Book Now"

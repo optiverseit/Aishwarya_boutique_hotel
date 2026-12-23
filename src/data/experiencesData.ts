@@ -1,7 +1,9 @@
+import { diningImages, hotelImages, roomImages } from '../assets/images';
+
 export type ExperienceCategory =
   | 'All'
-  | 'Spiritual'
-  | 'Culinary'
+  | 'Temple Visits'
+  | 'Food & Dining'
   | 'Transit & Business'
   | 'Heritage Tours'
   | 'Wellness';
@@ -26,10 +28,10 @@ export const HOTEL_EXPERIENCES: HotelExperience[] = [
     id: 'dawn-sandhya-aarti',
     slug: 'dawn-sandhya-aarti',
     title: 'Dawn Darshan & Sandhya Aarti Walk',
-    category: 'Spiritual',
-    duration: '4–5 Min Walk • Morning & Evening',
+    category: 'Temple Visits',
+    duration: '4–5 Min Walk (Morning & Evening)',
     bestFor: 'Pilgrims, Families & Spiritual Seekers',
-    image: '/images/hero-exterior.jpg',
+    image: hotelImages.heroExterior,
     summary:
       'Step out from our Pingalasthan courtyard for peaceful early-morning Pashupatinath darshan or evening Bagmati River Aarti, with warm masala chai waiting when you return.',
     story:
@@ -42,7 +44,7 @@ export const HOTEL_EXPERIENCES: HotelExperience[] = [
     ],
     tips: [
       'Morning darshan is calmest between 5:30 AM and 7:30 AM Nepal Time (NPT).',
-      'Bagmati River Sandhya Aarti begins around dusk — arrive 20 minutes early for seating.',
+      'Bagmati River Sandhya Aarti begins around dusk; arrive 20 minutes early for seating.',
       'Leather belts and cameras are restricted inside the inner sanctum; leave valuables in your room safe.',
     ],
     recommendedRoomId: 'pashupati-family-sanctuary',
@@ -51,10 +53,10 @@ export const HOTEL_EXPERIENCES: HotelExperience[] = [
     id: 'sattvic-heritage-dining',
     slug: 'sattvic-heritage-dining',
     title: 'Pure Sattvic & Nepali Heritage Dining',
-    category: 'Culinary',
-    duration: 'Daily • 6:30 AM – 10:30 PM Nepal Time (NPT)',
+    category: 'Food & Dining',
+    duration: 'Daily, 6:30 AM – 10:30 PM Nepal Time (NPT)',
     bestFor: 'Temple Visitors, Families & Food Lovers',
-    image: '/images/dining-saffron.jpg',
+    image: diningImages.saffron,
     summary:
       'Enjoy freshly cooked pure vegetarian (no-onion, no-garlic) Sattvic meals alongside authentic Nepali thalis and Newari specialties at Aishwarya Kitchen.',
     story:
@@ -76,9 +78,9 @@ export const HOTEL_EXPERIENCES: HotelExperience[] = [
     slug: 'rooftop-chai-sunset',
     title: 'Rooftop Masala Chai & Kathmandu Sunset',
     category: 'Wellness',
-    duration: 'Daily • 4:00 PM – 8:30 PM Nepal Time (NPT)',
+    duration: 'Daily, 4:00 PM – 8:30 PM Nepal Time (NPT)',
     bestFor: 'Couples, Solo Travelers & Evening Unwinding',
-    image: '/images/rooftop-kathmandu.jpg',
+    image: hotelImages.rooftopKathmandu,
     summary:
       'Unwind above Gaushala with freshly brewed spiced masala chai, espresso, and light evening snacks while watching the sun set across Kathmandu’s skyline.',
     story:
@@ -100,11 +102,11 @@ export const HOTEL_EXPERIENCES: HotelExperience[] = [
     slug: 'tia-airport-transit',
     title: '24/7 Airport Pickup & Smooth Transit Care',
     category: 'Transit & Business',
-    duration: '5–7 Min Drive • 24/7 Front Desk',
+    duration: '5–7 Min Drive (24/7 Front Desk)',
     bestFor: 'International Flyers, Transit Guests & Executives',
-    image: '/images/room-deluxe.jpg',
+    image: roomImages.deluxe,
     summary:
-      'Designed for international flyers and business guests arriving at Tribhuvan International Airport — fast pickup coordination, quiet rooms, and flexible check-in support.',
+      'Designed for international flyers and business guests arriving at Tribhuvan International Airport, with fast pickup coordination, quiet rooms, and flexible check-in support.',
     story:
       'Located just 1.5 km from Tribhuvan International Airport (TIA), Aishwarya Boutique Hotel eliminates stressful airport commutes. Whether you land at midnight or catch an early morning mountain flight, our 24/7 front desk coordinates your pickup and prepares a quiet, spotless room.',
     highlights: [
@@ -126,7 +128,7 @@ export const HOTEL_EXPERIENCES: HotelExperience[] = [
     category: 'Heritage Tours',
     duration: 'Half-Day & Full-Day Private Car',
     bestFor: 'International Tourists, Families & Culture Enthusiasts',
-    image: '/images/lobby-sanctuary.jpg',
+    image: hotelImages.lobbySanctuary,
     summary:
       'Let our concierge arrange a comfortable private car and local guide to visit Boudhanath Stupa, Patan Durbar Square, Swayambhunath, and Kathmandu’s historic squares.',
     story:
@@ -147,12 +149,12 @@ export const HOTEL_EXPERIENCES: HotelExperience[] = [
     id: 'family-yatra-stays',
     slug: 'family-yatra-stays',
     title: 'Family Yatra & Senior-Friendly Group Care',
-    category: 'Spiritual',
+    category: 'Temple Visits',
     duration: 'Custom Multi-Night Stays',
     bestFor: 'Multi-Generational Families & Pilgrim Groups',
-    image: '/images/suite-family.jpg',
+    image: roomImages.family,
     summary:
-      'Thoughtful group coordination for visiting families and multi-generational pilgrims — adjacent rooms, elevator access to all floors, and tailored meal timing.',
+      'Thoughtful group coordination for visiting families and multi-generational pilgrims, including adjacent rooms, elevator access to all floors, and tailored meal timing.',
     story:
       'Traveling with elders and children requires extra care and simplicity. We assign adjacent Double-Queen rooms in our quieter wing, provide full elevator access from the lobby to every floor, and coordinate group dining and temple visits seamlessly.',
     highlights: [

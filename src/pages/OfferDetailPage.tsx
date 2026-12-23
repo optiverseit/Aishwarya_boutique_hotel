@@ -39,8 +39,9 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
               {offer.offerType}
             </span>
             <div className="absolute bottom-5 left-5 right-5 text-[#FAF5EE]">
-              <div className="text-xs uppercase tracking-[0.18em] text-[#F2DFB0]">
-                {offer.validUntil} • {offer.durationHint}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.18em] text-[#F2DFB0]">
+                <span>{offer.validUntil}</span>
+                <span>{offer.durationHint}</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-editorial font-bold mt-1">
                 {offer.title}
@@ -63,8 +64,9 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
                   {offer.priceSuffix}
                 </span>
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#9C7228]">
-                {offer.validUntil} • {offer.durationHint}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold text-[#9C7228]">
+                <span>{offer.validUntil}</span>
+                <span>{offer.durationHint}</span>
               </div>
             </div>
           </div>
@@ -86,7 +88,7 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
                 <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#5E1622] mb-2">
                   <span className="px-3 py-1 rounded-full bg-[#5E1622]/10">{offer.offerType}</span>
                   <span className="text-[#9C7228]">{offer.validUntil}</span>
-                  <span>• {offer.targetAudience}</span>
+                  <span>{offer.targetAudience}</span>
                 </div>
                 <div className="text-base font-extrabold text-[#5E1622]">
                   From {formatPriceFromNpr(offer.baseNpr, currency, nprToUsdRate)} {offer.priceSuffix}
@@ -151,7 +153,7 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
                       {recommendedRoom.name}
                     </h3>
                     <p className="text-xs text-[#5E1622]/75 mt-1">
-                      {recommendedRoom.sizeSqM} m² • {recommendedRoom.orientation}
+                      {recommendedRoom.sizeSqM} m², {recommendedRoom.orientation}
                     </p>
                   </div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#5E1622]">

@@ -73,7 +73,7 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
                 <BrandCrest variant="dark" size="footer" showNepali />
               </Link>
               <p className="text-sm text-[#EADBC8]/90 max-w-sm leading-relaxed">
-                Warm Nepali hospitality, spotless rooms, fresh Sattvic &amp; international dining, and 24/7 personal service for Nepali &amp; international guests, families, and individual travelers — minutes from Pashupatinath Temple and Kathmandu Airport.
+                Warm Nepali hospitality, spotless rooms, fresh Sattvic &amp; international dining, and 24/7 personal service for Nepali &amp; international guests, families, and individual travelers, minutes from Pashupatinath Temple and Kathmandu Airport.
               </p>
               <div className="pt-2">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[#DFBA6E]/80 mb-2.5">

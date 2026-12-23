@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { MapPin, Phone, ShieldCheck, X } from 'lucide-react';
+import { MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Currency, RoomCategory, SearchQuery } from '../types/hotel';
 import { HOTEL_BRAND } from '../data/hotelData';
 import { InlineReservationForm } from './InlineReservationForm';
@@ -57,17 +57,6 @@ export const ReservationInquiryDrawer: React.FC<ReservationInquiryDrawerProps> =
     >
       {/* Centered Full-Page Reservation Experience */}
       <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-4 sm:py-6 space-y-8 relative">
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#5E1622]/8 border border-[#5E1622]/20 text-xs font-semibold text-[#5E1622] hover:bg-[#5E1622] hover:text-white transition cursor-pointer"
-            aria-label="Close booking page"
-          >
-            <span>Close</span>
-            <X className="w-4 h-4" />
-          </button>
-        </div>
         <div className="text-center max-w-2xl mx-auto space-y-2.5">
           <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C7228]">
             Direct Reservations Concierge

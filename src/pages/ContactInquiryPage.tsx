@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { Currency, SearchQuery } from '../types/hotel';
 import { HOTEL_BRAND, ROOM_CATEGORIES } from '../data/hotelData';
 import { buildSafeWhatsAppUrl } from '../utils/security';
@@ -30,7 +30,7 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
             <span className="text-[#9C7228]">Contact</span>
           </h1>
           <p className="text-sm sm:text-base text-[#2B1317]/80">
-            Plan your room, family suite, or airport transit stay directly with our 24/7 Pingalasthan reservations team — with instant booking reference and personal care.
+            Plan your room, family suite, or airport transit stay directly with our 24/7 Pingalasthan reservations team, with instant booking reference and personal care.
           </p>
         </div>
 
@@ -92,8 +92,9 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
                   <Clock className="w-5 h-5 text-[#DFBA6E] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <div className="font-semibold text-white">Opening Hours &amp; Check-In / Out</div>
+                    <p>{HOTEL_BRAND.openingHours}</p>
                     <p>
-                      {HOTEL_BRAND.openingHours} • Check-In: {HOTEL_BRAND.checkInTime} / Check-Out: {HOTEL_BRAND.checkOutTime} (Flexible transit arrival support available)
+                      Check-In: {HOTEL_BRAND.checkInTime} / Check-Out: {HOTEL_BRAND.checkOutTime} (Flexible transit arrival support available)
                     </p>
                     <p className="text-xs text-[#DFBA6E]/90">
                       Registered VAT No.: {HOTEL_BRAND.vatNo}
@@ -110,7 +111,7 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
                   className="gold-gradient-btn px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp Concierge
+                  WhatsApp Desk
                 </a>
                 <a
                   href={HOTEL_BRAND.facebookUrl}
@@ -123,21 +124,43 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-3xl glass-ivory p-6 space-y-3">
+            <div className="rounded-3xl glass-ivory p-6 space-y-4">
               <h3 className="font-editorial text-2xl font-bold text-[#5E1622]">
                 Directions from Airport & Temple
               </h3>
               <p className="text-xs sm:text-sm text-[#2B1317]/80 leading-relaxed">
                 From Tribhuvan International Airport, head north 1.5 km along Airport–Gaushala Ring Road toward Pingalasthan Chowk. From Pashupatinath Temple West Gate, it is a 4-minute walk south toward Pingalasthan.
               </p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Aishwarya+Boutique+Hotel+Pingalasthan+Gaushala+Kathmandu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5E1622] hover:underline"
-              >
-                Launch Google Maps Pin <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              <div className="rounded-2xl overflow-hidden border border-[#C89B45]/35 h-52 bg-[#F3E8D8]">
+                <iframe
+                  title="Aishwarya Boutique Hotel Location Map"
+                  src="https://maps.google.com/maps?q=27.7048928,85.3485483+(Aishwarya+Boutique+Hotel+Pvt.+Ltd.)&z=16&output=embed"
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=27.7048928,85.3485483"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="maroon-gold-btn px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Navigation className="w-3.5 h-3.5" />
+                  Get Directions
+                </a>
+                <a
+                  href="https://maps.app.goo.gl/z73PCqgYZHxJHwj67"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl border border-[#5E1622]/30 text-xs font-semibold text-[#5E1622] hover:bg-[#5E1622] hover:text-white transition inline-flex items-center gap-1.5"
+                >
+                  View on Map
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
 

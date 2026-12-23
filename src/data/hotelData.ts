@@ -6,6 +6,7 @@ import {
   RoomCategory,
   VideoReel,
 } from '../types/hotel';
+import { diningImages, hotelImages, roomImages } from '../assets/images';
 
 export const HOTEL_BRAND = {
   name: 'Aishwarya Boutique Hotel',
@@ -28,8 +29,7 @@ export const HOTEL_BRAND = {
   facebookUrl: 'https://www.facebook.com/p/Aishwarya-Boutique-Hotel-61591696476488/',
   instagramUrl: 'https://www.instagram.com/hotelaishwaryaboutique/',
   tiktokUrl: 'https://www.tiktok.com/@hotelaishwaryaboutique',
-  googleBusinessUrl:
-    'https://www.google.com/maps/search/?api=1&query=Aishwarya+Boutique+Hotel+Pingalasthan+Gaushala+Kathmandu',
+  googleBusinessUrl: 'https://maps.app.goo.gl/PgM7qSrqYXenyt797',
   totalRooms: 42,
   investmentNote: 'NPR 6 Crore Flagship Hospitality Venture',
   openedDate: 'November 2026 (20 Kartik 2083)',
@@ -46,7 +46,7 @@ export const HOTEL_BRAND = {
       image: '/images/leader-amrit.jpg',
       focus: 'Vision & Domestic Investment',
       voice:
-        'Our goal is to prove that Nepali entrepreneurs can build world-class hospitality right here at home — creating meaningful local employment, retaining young talent in Nepal, and welcoming every guest with genuine pride and integrity. Through Aishwarya Investment Group, we are committed to long-term quality, honest business practices, and making Kathmandu a warmer, more reliable destination for travelers from around the world.',
+        'Our goal is to prove that Nepali entrepreneurs can build world-class hospitality right here at home, creating meaningful local employment, retaining young talent in Nepal, and welcoming every guest with genuine pride and integrity. Through Aishwarya Investment Group, we are committed to long-term quality, honest business practices, and making Kathmandu a warmer, more reliable destination for travelers from around the world.',
     },
     {
       name: 'Arjun Adhikari',
@@ -55,7 +55,7 @@ export const HOTEL_BRAND = {
       image: '/images/leader-arjun.jpg',
       focus: 'Guest Experience & Operations',
       voice:
-        'Great hospitality is felt in the details — spotless rooms, nourishing food, honest direct pricing, and a team available around the clock. Whether a guest arrives late at night from the airport, wakes up early for Pashupatinath temple darshan, or stays with us for business, our promise is simple: attentive care, peaceful rest, and service that feels personal from check-in to departure.',
+        'Great hospitality is felt in the details: spotless rooms, nourishing food, honest direct pricing, and a team available around the clock. Whether a guest arrives late at night from the airport, wakes up early for Pashupatinath temple darshan, or stays with us for business, our promise is simple: attentive care, peaceful rest, and service that feels personal from check-in to departure.',
     },
     {
       name: 'Shrikrishna Pant & Co-Founders',
@@ -64,7 +64,7 @@ export const HOTEL_BRAND = {
       image: '/images/leader-shrikrishna.jpg',
       focus: 'Tourism & Community Growth',
       voice:
-        'Aishwarya Boutique Hotel was built through shared conviction among young Nepali founders — uniting long-term investment discipline with warm cultural hospitality to raise the standard of boutique stays in Kathmandu. Together, we focus on supporting local tourism, empowering our hospitality staff, and ensuring every visitor leaves with lasting trust and fond memories of Nepal.',
+        'Aishwarya Boutique Hotel was built through shared conviction among young Nepali founders, uniting long-term investment discipline with warm cultural hospitality to raise the standard of boutique stays in Kathmandu. Together, we focus on supporting local tourism, empowering our hospitality staff, and ensuring every visitor leaves with lasting trust and fond memories of Nepal.',
     },
   ],
 };
@@ -113,9 +113,9 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       '100% Smoke-Free Sanctuary Rooms',
     ],
     images: [
-      { url: '/images/room-deluxe.jpg', caption: 'Warm boutique bedding & bespoke cove lighting' },
-      { url: '/images/suite-bathroom.jpg', caption: 'Travertine stone bath with brass rain shower' },
-      { url: '/images/lobby-sanctuary.jpg', caption: 'Direct elevator access from brick-arch lobby' },
+      { url: roomImages.deluxe, caption: 'Warm boutique bedding & bespoke cove lighting' },
+      { url: roomImages.bathroom, caption: 'Travertine stone bath with brass rain shower' },
+      { url: hotelImages.lobbySanctuary, caption: 'Direct elevator access from brick-arch lobby' },
     ],
     featured: true,
   },
@@ -162,9 +162,9 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       'Corporate invoice & multi-night business rates available',
     ],
     images: [
-      { url: '/images/room-deluxe.jpg', caption: 'Executive twin sanctuary & writing desk' },
-      { url: '/images/suite-bathroom.jpg', caption: 'Contemporary brass-fitted private bath' },
-      { url: '/images/rooftop-kathmandu.jpg', caption: 'Evening access to rooftop skyline terrace' },
+      { url: roomImages.deluxe, caption: 'Executive twin sanctuary & writing desk' },
+      { url: roomImages.bathroom, caption: 'Contemporary brass-fitted private bath' },
+      { url: hotelImages.rooftopKathmandu, caption: 'Evening access to rooftop skyline terrace' },
     ],
     featured: true,
   },
@@ -211,9 +211,9 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       'Adjacent rooms available for larger family yatra groups',
     ],
     images: [
-      { url: '/images/suite-family.jpg', caption: 'Double-queen sanctuary with peaceful seating nook' },
-      { url: '/images/suite-bathroom.jpg', caption: 'Spa-inspired ensuite marble bathroom' },
-      { url: '/images/dining-saffron.jpg', caption: 'Family dining options downstairs' },
+      { url: roomImages.family, caption: 'Double-queen sanctuary with peaceful seating nook' },
+      { url: roomImages.bathroom, caption: 'Spa-inspired ensuite marble bathroom' },
+      { url: diningImages.saffron, caption: 'Family dining options downstairs' },
     ],
     featured: true,
   },
@@ -260,9 +260,9 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       'Complimentary access to Twilight Rooftop Terrace lounge seating',
     ],
     images: [
-      { url: '/images/suite-royal.jpg', caption: 'King bedroom with royal maroon & antique gold palette' },
-      { url: '/images/suite-bathroom.jpg', caption: 'Ensuite travertine bath sanctuary' },
-      { url: '/images/rooftop-kathmandu.jpg', caption: 'Twilight views from the upper terrace' },
+      { url: roomImages.royal, caption: 'King bedroom with royal maroon & antique gold palette' },
+      { url: roomImages.bathroom, caption: 'Ensuite travertine bath sanctuary' },
+      { url: hotelImages.rooftopKathmandu, caption: 'Twilight views from the upper terrace' },
     ],
     featured: true,
   },
@@ -272,14 +272,14 @@ export const DINING_EXPERIENCES: DiningExperience[] = [
   {
     id: 'nepali-newari-heritage',
     slug: 'nepali-newari-heritage',
-    title: 'Himalayan & Newari Heritage',
+    title: 'Nepali & Newari Kitchen',
     subtitle: 'Authentic Local Tastes Crafted Fresh Daily',
     badge: 'Local Craft',
     hours: '6:30 AM – 10:30 PM Nepal Time (NPT)',
     seating: 'Main Brick-Arch Dining Hall & Terrace',
-    image: '/images/dining-saffron.jpg',
+    image: diningImages.saffron,
     summary:
-      'Celebrates Nepal’s culinary soul — slow-simmered black lentils, aromatic Himalayan rice, Newari courtyard specialties, and hand-pleated momos.',
+      'Enjoy authentic Nepali flavors with slow-cooked black lentils, fragrant Himalayan rice, traditional Newari dishes, and handmade momos.',
     story:
       'Inside Aishwarya Kitchen, our chefs partner with local Kathmandu spice merchants to bring traditional warmth without heavy oils, welcoming both international explorers and local connoisseurs.',
     dietaryNotes: [
@@ -311,14 +311,14 @@ export const DINING_EXPERIENCES: DiningExperience[] = [
   {
     id: 'sattvic-pilgrim-kitchen',
     slug: 'sattvic-pilgrim-kitchen',
-    title: 'Sattvic & Indian Pilgrim Kitchen',
-    subtitle: 'Pure Vegetarian & Sacred Temple-Friendly Dining',
-    badge: 'Pure Veg / Sattvic',
+    title: 'Veg, Non-Veg & Indian Kitchen',
+    subtitle: 'Pure Vegetarian, Non-Veg & Healthy Dining',
+    badge: 'Veg & Non-Veg',
     hours: '6:00 AM – 10:00 PM Nepal Time (NPT)',
     seating: 'Dedicated Pure-Veg Prep Zone & Room Service',
-    image: '/images/lobby-sanctuary.jpg',
+    image: hotelImages.lobbySanctuary,
     summary:
-      'Thoughtfully prepared for Pashupatinath devotees, Indian families, and mindful travelers seeking clean, pure vegetarian and Sattvic meals.',
+      'Fresh, hygienic vegetarian and non-veg meals prepared with care for Pashupatinath visitors, families, and guests who enjoy clean, healthy food.',
     story:
       'Understanding the needs of pilgrims visiting Pashupatinath Temple, we offer no-onion, no-garlic Sattvic meal preparations as well as comforting North & South Indian favorites.',
     dietaryNotes: [
@@ -329,7 +329,7 @@ export const DINING_EXPERIENCES: DiningExperience[] = [
     items: [
       {
         name: 'Pure Veg Sattvic Temple Thali',
-        note: 'Prepared without onion or garlic on request — comforting, light, and deeply nourishing',
+        note: 'Prepared without onion or garlic on request: comforting, light, and deeply nourishing',
         tag: 'Pure Veg / Sattvic',
         priceNpr: 950,
       },
@@ -350,14 +350,14 @@ export const DINING_EXPERIENCES: DiningExperience[] = [
   {
     id: 'international-terrace-lounge',
     slug: 'international-terrace-lounge',
-    title: 'Continental & Skyline Terrace Lounge',
+    title: 'Continental & Rooftop Lounge',
     subtitle: 'Global Classics & Sunset Masala Chai Above Gaushala',
     badge: 'Rooftop Lounge',
     hours: '7:00 AM – 11:00 PM Nepal Time (NPT)',
     seating: 'Rooftop Glass Terrace & Lobby Café',
-    image: '/images/rooftop-kathmandu.jpg',
+    image: hotelImages.rooftopKathmandu,
     summary:
-      'Balanced international plates for airport transit flyers alongside tranquil evening tea overlooking Kathmandu temple silhouettes.',
+      'Fresh international dishes for travelers and airport guests, served with relaxing evening tea and views over Kathmandu.',
     story:
       'Whether unwinding after an international arrival at Tribhuvan Airport or watching dusk settle over the Bagmati valley hills, our terrace and lounge bring quiet global hospitality to Pingalasthan.',
     dietaryNotes: [
@@ -400,18 +400,18 @@ export const VIDEO_REELS: VideoReel[] = [
       'Step past the illuminated brick arches of our Pingalasthan entrance into a serene boutique sanctuary created by Aishwarya Investment Group.',
     frames: [
       {
-        image: '/images/hero-exterior.jpg',
-        caption: 'Illuminated neoclassical ivory & terracotta facade at dusk in Gaushala',
+        image: hotelImages.heroExterior,
+        caption: 'Warmly lit brick-and-ivory hotel entrance at dusk in Gaushala',
         timestamp: 'Arrival',
       },
       {
-        image: '/images/lobby-sanctuary.jpg',
-        caption: 'Handcrafted brick arches & antique gold reception warmth',
+        image: hotelImages.lobbySanctuary,
+        caption: 'Warm brick-arch lobby & welcoming reception desk',
         timestamp: 'The Lobby',
       },
       {
-        image: '/images/suite-royal.jpg',
-        caption: '42 calm, thoughtfully appointed rooms & signature suites',
+        image: roomImages.royal,
+        caption: '42 quiet, comfortable rooms & signature suites',
         timestamp: 'Suites',
       },
     ],
@@ -427,18 +427,18 @@ export const VIDEO_REELS: VideoReel[] = [
       'Explore acoustic courtyard comfort, carved wood details, travertine baths, and plush maroon-and-gold bedding crafted for restorative sleep.',
     frames: [
       {
-        image: '/images/suite-royal.jpg',
-        caption: 'Aishwarya Royal Corner Suite — signature teak & royal maroon accents',
+        image: roomImages.royal,
+        caption: 'Aishwarya Royal Corner Suite: signature teak & royal maroon accents',
         timestamp: 'Royal Suite',
       },
       {
-        image: '/images/room-deluxe.jpg',
-        caption: 'Executive Twin & Deluxe rooms built for work and tranquility',
+        image: roomImages.deluxe,
+        caption: 'Executive Twin & Deluxe rooms built for work and rest',
         timestamp: 'Deluxe & Twin',
       },
       {
-        image: '/images/suite-bathroom.jpg',
-        caption: 'Warm marble & brass rain-shower sanctuaries in every room',
+        image: roomImages.bathroom,
+        caption: 'Modern marble & rain-shower bathrooms in every room',
         timestamp: 'Ensuite Bath',
       },
     ],
@@ -454,13 +454,13 @@ export const VIDEO_REELS: VideoReel[] = [
       'From comforting Himalayan thalis and pure-vegetarian temple meals to rich North Indian classics and international breakfast spreads.',
     frames: [
       {
-        image: '/images/dining-saffron.jpg',
+        image: diningImages.saffron,
         caption: 'Intimate maroon-and-brass dining room crafted for relaxed meals',
         timestamp: 'Dining Hall',
       },
       {
-        image: '/images/rooftop-kathmandu.jpg',
-        caption: 'Evening tea & rooftop views across sacred Kathmandu horizons',
+        image: hotelImages.rooftopKathmandu,
+        caption: 'Evening tea & rooftop views across Kathmandu',
         timestamp: 'Terrace Lounge',
       },
     ],
@@ -476,12 +476,12 @@ export const VIDEO_REELS: VideoReel[] = [
       'Wake moments from morning aarti at Pashupatinath Temple while enjoying effortless 5-minute access to Tribhuvan International Airport.',
     frames: [
       {
-        image: '/images/rooftop-kathmandu.jpg',
+        image: hotelImages.rooftopKathmandu,
         caption: 'Golden temple spires & Himalayan twilight from Pingalasthan',
         timestamp: 'Sacred Horizon',
       },
       {
-        image: '/images/hero-exterior.jpg',
+        image: hotelImages.heroExterior,
         caption: 'Your peaceful arrival sanctuary just 1.5 km from TIA Airport',
         timestamp: 'Effortless Arrival',
       },
@@ -498,7 +498,7 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     distance: '~400 meters',
     driveOrWalk: '4–5 min walk',
     category: 'Sacred',
-    image: '/images/rooftop-kathmandu.jpg',
+    image: hotelImages.rooftopKathmandu,
     description:
       'UNESCO World Heritage Hindu shrine on the Bagmati River. Ideal for early-morning Darshan, Sandhya Aarti, and spiritual retreats.',
     detailedGuide:
@@ -519,7 +519,7 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     distance: '~1.5 km',
     driveOrWalk: '5–7 min drive',
     category: 'Transit',
-    image: '/images/hero-exterior.jpg',
+    image: hotelImages.heroExterior,
     description:
       'Seamless access for domestic and international flyers, late-night arrivals, and stress-free morning departures without city-center gridlock.',
     detailedGuide:
@@ -540,11 +540,11 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     distance: '~3.2 km',
     driveOrWalk: '10–12 min drive',
     category: 'Heritage',
-    image: '/images/rooftop-kathmandu.jpg',
+    image: hotelImages.rooftopKathmandu,
     description:
       'One of the largest spherical stupas in the world and the vibrant heart of Tibetan Buddhist culture in Kathmandu.',
     detailedGuide:
-      'A short 10-minute ride northeast from Gaushala leads straight to the whitewashed dome and prayer-flag-draped Kora of Boudhanath — ideal for an afternoon kora walk, butter-lamp lighting, and rooftop monastery views.',
+      'A short 10-minute ride northeast from Gaushala leads straight to the whitewashed dome and prayer-flag-draped Kora of Boudhanath, ideal for an afternoon kora walk, butter-lamp lighting, and rooftop monastery views.',
     bestTimeToVisit: '16:00 – 18:30 PM (Golden Hour Kora & Butter Lamps)',
     conciergeTips: [
       'Pair a morning Pashupatinath walk with an afternoon Boudhanath heritage circuit.',
@@ -560,7 +560,7 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     distance: '~950 meters',
     driveOrWalk: '10 min walk',
     category: 'Sacred',
-    image: '/images/suite-family.jpg',
+    image: roomImages.family,
     description:
       'Revered Shakti Peeth temple tucked beside the Bagmati forest grove just beyond Pashupatinath.',
     detailedGuide:
@@ -580,7 +580,7 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     distance: '~4.3 km',
     driveOrWalk: '15 min drive',
     category: 'Commerce',
-    image: '/images/lobby-sanctuary.jpg',
+    image: hotelImages.lobbySanctuary,
     description:
       'Kathmandu’s premier boulevard for corporate meetings, boutiques, embassies, and Narayanhiti Palace Museum.',
     detailedGuide:
@@ -600,7 +600,7 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     distance: '~5.8 km',
     driveOrWalk: '20 min drive',
     category: 'Heritage',
-    image: '/images/suite-royal.jpg',
+    image: roomImages.royal,
     description:
       'Masterpiece of ancient Newari brick, stone, and bronze craftsmanship across the Bagmati River.',
     detailedGuide:
@@ -652,7 +652,7 @@ export const OFFER_PACKAGES: OfferPackage[] = [
   {
     id: 'pashupati-darshan-retreat',
     slug: 'pashupati-darshan-retreat',
-    title: 'Sacred Pashupati Darshan Retreat',
+    title: 'Pashupatinath Temple Stay Package',
     offerType: 'Pilgrimage Package',
     validUntil: 'Valid till Dec 31, 2026',
     validUntilDate: '2026-12-31',
@@ -671,12 +671,12 @@ export const OFFER_PACKAGES: OfferPackage[] = [
       'Priority flexible check-in coordination via Direct Concierge',
     ],
     itineraryHighlights: [
-      { step: 'Day 1 — Arrival & Evening Aarti', detail: 'Warm welcome at our brick-arch lobby, quiet-wing room check-in, and sunset walk to Bagmati Sandhya Aarti.' },
-      { step: 'Day 2 — Dawn Abhishekam & Guhyeshwari', detail: '5:30 AM tea service before morning temple Darshan, followed by nourishing Sattvic breakfast at Aishwarya Kitchen.' },
-      { step: 'Day 3 — Restful Departure', detail: 'Leisurely morning tea on the terrace and airport drop-off coordination.' },
+      { step: 'Day 1: Arrival & Evening Aarti', detail: 'Warm welcome at our brick-arch lobby, quiet-wing room check-in, and sunset walk to Bagmati Sandhya Aarti.' },
+      { step: 'Day 2: Dawn Abhishekam & Guhyeshwari', detail: '5:30 AM tea service before morning temple Darshan, followed by nourishing Sattvic breakfast at Aishwarya Kitchen.' },
+      { step: 'Day 3: Restful Departure', detail: 'Leisurely morning tea on the terrace and airport drop-off coordination.' },
     ],
     recommendedRoomId: 'pashupati-family-sanctuary',
-    image: '/images/suite-family.jpg',
+    image: roomImages.family,
     purpose: 'pilgrimage',
   },
   {
@@ -684,7 +684,7 @@ export const OFFER_PACKAGES: OfferPackage[] = [
     slug: 'tia-transit-executive',
     title: 'Airport Gateway & Executive Stay',
     offerType: 'Airport Transit Offer',
-    validUntil: 'Valid Year-Round • 24/7 Flights',
+    validUntil: 'Valid Year-Round (24/7 Flights)',
     isAvailable: true,
     badge: '5 Min to TIA',
     targetAudience: 'International Flyers & Corporate Guests',
@@ -705,13 +705,13 @@ export const OFFER_PACKAGES: OfferPackage[] = [
       { step: 'Swift Terminal Transfer', detail: 'Skip Kathmandu city gridlock with direct 1.5 km airport road access.' },
     ],
     recommendedRoomId: 'executive-twin-business',
-    image: '/images/room-deluxe.jpg',
+    image: roomImages.deluxe,
     purpose: 'airport',
   },
   {
     id: 'royal-direct-sanctuary',
     slug: 'royal-direct-sanctuary',
-    title: 'Direct Concierge Royal Suite Experience',
+    title: 'Royal Suite Direct Stay Package',
     offerType: 'Direct Suite Privilege',
     validUntil: 'Valid till Jan 31, 2027',
     validUntilDate: '2027-01-31',
@@ -724,7 +724,7 @@ export const OFFER_PACKAGES: OfferPackage[] = [
     summary:
       'Experience our flagship 50 m² corner suite with direct-only perks, priority view selection, and dedicated WhatsApp concierge care.',
     perks: [
-      'Direct reservation advantage — zero third-party OTA commissions',
+      'Direct reservation advantage with zero third-party OTA commissions',
       'Priority room view selection & personalized welcome refreshment',
       'Curated dinner reservation at Aishwarya Kitchen & Terrace',
       'Dedicated WhatsApp concierge from pre-arrival to checkout',
@@ -735,7 +735,7 @@ export const OFFER_PACKAGES: OfferPackage[] = [
       { step: 'Bespoke Kathmandu Guidance', detail: 'Private assistance for Pashupatinath, Boudhanath, and Patan excursions.' },
     ],
     recommendedRoomId: 'aishwarya-royal-corner-suite',
-    image: '/images/suite-royal.jpg',
+    image: roomImages.royal,
     purpose: 'business',
   },
 ];
@@ -743,7 +743,7 @@ export const OFFER_PACKAGES: OfferPackage[] = [
 export const COMPETITOR_ADVANTAGES = [
   {
     feature: 'Best Direct Rate',
-    aishwarya: 'No middleman fees — clear, honest prices in NPR & USD',
+    aishwarya: 'No middleman fees, with clear, honest prices in NPR & USD',
     typicalCompetitor: 'Extra platform fees & fluctuating OTA markups',
   },
   {
@@ -752,8 +752,8 @@ export const COMPETITOR_ADVANTAGES = [
     typicalCompetitor: 'General room assignment near busy streets',
   },
   {
-    feature: 'Pilgrim & Airport Support',
-    aishwarya: 'Pure vegetarian Sattvic meals & 5-minute airport pickup support',
+    feature: 'Dining & Airport Support',
+    aishwarya: 'Pure veg & non-veg healthy, hygienic food & 5-minute airport pickup support',
     typicalCompetitor: 'Standard menus & inflexible check-in schedules',
   },
   {
@@ -771,7 +771,7 @@ export const COMPETITOR_ADVANTAGES = [
 export const FAQS = [
   {
     q: 'How far is Aishwarya Boutique Hotel from Pashupatinath Temple and Kathmandu Airport?',
-    a: 'We are located in Pingalasthan, Gaushala (Kathmandu 44600) — approximately a 4 to 5 minute walk (~400m) from Pashupatinath Temple and a 5 to 7 minute drive (~1.5 km) from Tribhuvan International Airport (TIA).',
+    a: 'We are located in Pingalasthan, Gaushala (Kathmandu 44600), approximately a 4 to 5 minute walk (~400m) from Pashupatinath Temple and a 5 to 7 minute drive (~1.5 km) from Tribhuvan International Airport (TIA).',
   },
   {
     q: 'How do reservations work on this website?',

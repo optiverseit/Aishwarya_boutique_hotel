@@ -144,7 +144,7 @@ export const ExperienceDetailPage: React.FC<ExperienceDetailPageProps> = ({
                 nprToUsdRate={nprToUsdRate}
                 surface="light"
                 lockedCategoryLabel="Recommended Suite for Stay"
-                lockedCategoryTitle={`${recommendedRoom.name} — ${item.name}`}
+                lockedCategoryTitle={`${recommendedRoom.name} - ${item.name}`}
               />
             </div>
           </div>
