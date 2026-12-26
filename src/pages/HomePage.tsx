@@ -18,11 +18,11 @@ import {
 import { Currency, OfferPackage, RoomCategory, SearchQuery } from '../types/hotel';
 import {
   COMPETITOR_ADVANTAGES,
-  DINING_EXPERIENCES,
   HOTEL_BRAND,
   NEARBY_LANDMARKS,
   PRESS_COVERAGE,
 } from '../data/hotelData';
+import { ApiDiningVenue, fetchDiningList } from '../api/diningIntegration';
 import { fetchRoomsList } from '../api/roomsIntegration';
 import { fetchOffersList } from '../api/offersIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
@@ -72,6 +72,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [roomsList, setRoomsList] = useState<RoomCategory[]>([]);
   const [loadingRooms, setLoadingRooms] = useState<boolean>(true);
   const [offersList, setOffersList] = useState<OfferPackage[]>([]);
+  const [diningList, setDiningList] = useState<ApiDiningVenue[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -83,6 +84,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     });
     fetchOffersList().then(({ offers }) => {
       if (active) setOffersList(offers);
+    });
+    fetchDiningList().then(({ venues }) => {
+      if (active) setDiningList(venues);
     });
     return () => {
       active = false;
@@ -149,20 +153,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span>5–7 Min Drive to Tribhuvan International Airport</span>
                 </Link>
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm mt-4">
+              <div className="inline-grid grid-cols-2 gap-3 text-xs sm:text-sm mt-4">
                 <Link
                   to="/rooms"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#DFBA6E] to-[#C89B3C] text-[#28090F] hover:brightness-110 transition font-semibold shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#DFBA6E] to-[#C89B3C] text-[#28090F] hover:brightness-110 transition font-semibold shadow-sm"
                 >
-                  <BedDouble className="w-4 h-4" />
+                  <BedDouble className="w-4 h-4 shrink-0" />
                   <span>Explore Rooms</span>
                 </Link>
                 <a
                   href="tel:+9779851407219"
                   aria-label="Call +977 985-1407219"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5E1622]/85 border border-[#DFBA6E]/45 text-[#F2DFB0] hover:brightness-110 transition font-semibold"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#5E1622]/85 border border-[#DFBA6E]/45 text-[#F2DFB0] hover:brightness-110 transition font-semibold"
                 >
-                  <Phone className="w-4 h-4 text-[#DFBA6E]" />
+                  <Phone className="w-4 h-4 text-[#DFBA6E] shrink-0" />
                   <span>Call</span>
                 </a>
               </div>
@@ -225,6 +229,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 2. Signature Rooms & Suites (Clicking ANY Card Opens /rooms/:slug!) */}
+      {(loadingRooms || roomsList.length > 0) && (
       <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
         <div className="max-w-[1160px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -254,12 +259,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622]">
                 Loading...
               </p>
-            </div>
-          ) : roomsList.length === 0 ? (
-            <div className="rounded-3xl glass-ivory p-10 text-center border border-[#C89B45]/40">
-              <h3 className="font-editorial text-2xl font-bold text-[#5E1622]">
-                No rooms found
-              </h3>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -393,6 +392,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           )}
         </div>
       </section>
+      )}
 
       {/* 3. Exclusive Offers & Stay Packages (Shown only when active offers are available) */}
       {availableOffers.length > 0 && (
@@ -416,7 +416,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {availableOffers.slice(0, 6).map((offer) => (
+              {availableOffers.slice(0, 3).map((offer) => (
                 <Link
                   key={offer.id}
                   to={`/offers/${offer.slug}`}
@@ -579,57 +579,67 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 5. Culinary Cards Preview (Each Card Opens /dining/:slug!) */}
-      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[1160px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
-                Aishwarya Kitchen &{' '}
-                <span className="text-[#9C7228]">Signature Dining</span>
-              </h2>
-            </div>
-            <Link
-              to="/dining"
-              className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#5E1622] hover:text-[#9C7228]"
-            >
-              Explore Full Dining Page →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {DINING_EXPERIENCES.map((d) => (
+      {diningList.length > 0 && (
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
+          <div className="max-w-[1160px] mx-auto">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
+                  Aishwarya Kitchen &{' '}
+                  <span className="text-[#9C7228]">Signature Dining</span>
+                </h2>
+              </div>
               <Link
-                key={d.id}
-                to={`/dining/${d.slug}`}
-                className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300"
+                to="/dining"
+                className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#5E1622] hover:text-[#9C7228]"
               >
-                <div>
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={d.image}
-                      alt={d.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] uppercase tracking-widest font-semibold">
-                      {d.badge}
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
-                      {d.title}
-                    </h3>
-                    <p className="text-sm text-[#2B1317]/80 mt-2 leading-relaxed">{d.summary}</p>
-                  </div>
-                </div>
-                <div className="px-6 pb-5 text-xs font-bold uppercase tracking-wider text-[#5E1622]">
-                  View Menu & Details →
-                </div>
+                Explore Full Dining Page →
               </Link>
-            ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {diningList.slice(0, 3).map((d) => (
+                <Link
+                  key={d.id}
+                  to={`/dining/${d.slug}`}
+                  className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#24090F]">
+                      {d.image && (
+                        <img
+                          src={d.image}
+                          alt={d.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          loading="lazy"
+                        />
+                      )}
+                      {d.badge && (
+                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] uppercase tracking-widest font-semibold">
+                          {d.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-6">
+                      <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
+                        {d.title}
+                      </h3>
+                      {d.summary && (
+                        <p className="text-sm text-[#2B1317]/80 mt-2 leading-relaxed line-clamp-3">
+                          {d.summary}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="px-6 pb-5 text-xs font-bold uppercase tracking-wider text-[#5E1622]">
+                    View Menu & Details →
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 7. Video Showcase Reels Section */}
       <VideoShowcaseSection
