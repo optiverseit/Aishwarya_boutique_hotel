@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Currency, RoomCategory, SearchQuery, StayPurpose } from './types/hotel';
-import { ROOM_CATEGORIES } from './data/hotelData';
+import { NEARBY_LANDMARKS, ROOM_CATEGORIES } from './data/hotelData';
 import { addDaysIsoDate, getTodayIsoDate } from './utils/security';
 import {
   DEFAULT_NPR_TO_USD,
@@ -24,7 +24,6 @@ import { ExperiencesPage } from './pages/ExperiencesPage';
 import { KathmanduPage } from './pages/KathmanduPage';
 import { ExperienceDetailPage } from './pages/ExperienceDetailPage';
 import { CuratedExperienceDetailPage } from './pages/CuratedExperienceDetailPage';
-import { HOTEL_EXPERIENCES } from './data/experiencesData';
 import { GalleryVideoPage } from './pages/GalleryVideoPage';
 import { AboutPressPage } from './pages/AboutPressPage';
 import { ContactInquiryPage } from './pages/ContactInquiryPage';
@@ -43,17 +42,17 @@ const ExperienceOrLandmarkRouter: React.FC<{
   searchQuery: SearchQuery;
 }> = ({ currency, nprToUsdRate, searchQuery }) => {
   const { slug } = useParams<{ slug: string }>();
-  const isCuratedExperience = HOTEL_EXPERIENCES.some((e) => e.slug === slug);
-  if (isCuratedExperience) {
-    return <CuratedExperienceDetailPage />;
+  const isLandmark = NEARBY_LANDMARKS.some((l) => l.slug === slug);
+  if (isLandmark) {
+    return (
+      <ExperienceDetailPage
+        currency={currency}
+        nprToUsdRate={nprToUsdRate}
+        searchQuery={searchQuery}
+      />
+    );
   }
-  return (
-    <ExperienceDetailPage
-      currency={currency}
-      nprToUsdRate={nprToUsdRate}
-      searchQuery={searchQuery}
-    />
-  );
+  return <CuratedExperienceDetailPage />;
 };
 
 export const App: React.FC = () => {

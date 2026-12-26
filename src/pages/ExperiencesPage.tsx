@@ -1,22 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, Clock, Compass, MessageCircle } from 'lucide-react';
+import { Check, Clock, Compass, Loader2, MessageCircle } from 'lucide-react';
 import { HOTEL_BRAND } from '../data/hotelData';
 import {
-  ExperienceCategory,
-  HOTEL_EXPERIENCES,
-} from '../data/experiencesData';
+  ApiExperience,
+  ExperienceCategoryOption,
+  fetchExperienceCategories,
+  fetchExperiencesList,
+} from '../api/experiencesIntegration';
 import { buildQuickRequestWhatsAppUrl } from '../utils/security';
 import { PageCtaBanner } from '../components/PageCtaBanner';
-
-const CATEGORIES: ExperienceCategory[] = [
-  'All',
-  'Temple Visits',
-  'Food & Dining',
-  'Transit & Business',
-  'Heritage Tours',
-  'Wellness',
-];
 
 interface ExperiencesPageProps {
   onOpenInquiry?: () => void;
@@ -24,11 +17,35 @@ interface ExperiencesPageProps {
 
 export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ onOpenInquiry }) => {
   const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState<ExperienceCategory>('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [visibleCount, setVisibleCount] = useState<number>(9);
+  const [experiences, setExperiences] = useState<ApiExperience[]>([]);
+  const [categories, setCategories] = useState<ExperienceCategoryOption[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
-  const visible = HOTEL_EXPERIENCES.filter((item) =>
-    selectedCategory === 'All' ? true : item.category === selectedCategory
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    Promise.all([fetchExperiencesList(), fetchExperienceCategories()]).then(
+      ([{ experiences: fetchedExps }, fetchedCats]) => {
+        if (!active) return;
+        setExperiences(fetchedExps);
+        setCategories(fetchedCats);
+        setLoading(false);
+      }
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const visible = experiences.filter((item) =>
+    selectedCategory === 'All'
+      ? true
+      : item.categorySlug === selectedCategory || item.categoryId === selectedCategory
   );
+  const visibleExperiences = visible.slice(0, visibleCount);
+  const hasMore = visible.length > visibleCount;
 
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
@@ -54,89 +71,138 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ onOpenInquiry 
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
-            {CATEGORIES.map((cat) => (
+          <div className="w-full flex items-center gap-2 overflow-x-auto pb-1.5">
+            {[
+              { id: 'All', label: 'All' },
+              ...categories.map((c) => ({ id: c.slug, label: c.name })),
+            ].map((cat) => (
               <button
-                key={cat}
+                key={cat.id}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  setSelectedCategory(cat.id);
+                  setVisibleCount(9);
+                }}
                 className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                  selectedCategory === cat
+                  selectedCategory === cat.id
                     ? 'maroon-gold-btn'
                     : 'bg-white border border-[#C89B45]/35 text-[#5E1622] hover:border-[#5E1622]'
                 }`}
               >
-                {cat}
+                {cat.label}
               </button>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {visible.map((exp) => (
-              <article
-                key={exp.id}
-                onClick={() => navigate(`/experiences/${exp.slug}`)}
-                className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={exp.image}
-                      alt={exp.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] uppercase tracking-widest font-semibold border border-[#DFBA6E]/35">
-                      {exp.category}
-                    </span>
-                  </div>
-
-                  <div className="p-5 sm:p-6 space-y-3">
-                    <div className="inline-flex items-center gap-1.5 text-xs text-[#9C7228] font-semibold">
-                      <Clock className="w-3.5 h-3.5 shrink-0" />
-                      <span>{exp.duration}</span>
+          {loading ? (
+            <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
+              <Loader2 className="w-10 h-10 text-[#5E1622] animate-spin" />
+              <p className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622]">
+                Loading...
+              </p>
+            </div>
+          ) : visible.length === 0 ? (
+            <div className="rounded-3xl glass-ivory p-10 text-center space-y-3 border border-[#C89B45]/40">
+              <h2 className="font-editorial text-2xl font-bold text-[#5E1622]">
+                No experiences found
+              </h2>
+              <p className="text-sm text-[#2B1317]/75 max-w-md mx-auto">
+                No experiences match this category right now.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {visibleExperiences.map((exp) => (
+                <article
+                  key={exp.id}
+                  onClick={() => navigate(`/experiences/${exp.slug}`)}
+                  className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#24090F]">
+                      {exp.image && (
+                        <img
+                          src={exp.image}
+                          alt={exp.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#24090F]/70 via-transparent to-transparent" />
+                      {exp.categoryName && (
+                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] uppercase tracking-wider font-semibold">
+                          {exp.categoryName}
+                        </span>
+                      )}
                     </div>
-                    <h2 className="font-editorial text-xl font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
-                      {exp.title}
-                    </h2>
-                    <p className="text-sm text-[#2B1317]/80 leading-relaxed">{exp.summary}</p>
-                    <ul className="space-y-1.5 pt-2 border-t border-[#C89B45]/20">
-                      {exp.highlights.slice(0, 3).map((h) => (
-                        <li key={h} className="flex items-start gap-2 text-xs text-[#2B1317]/85">
-                          <Check className="w-3.5 h-3.5 text-[#5E1622] shrink-0 mt-0.5" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
 
-                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#C89B45]/25 flex flex-wrap items-center justify-between gap-2.5">
-                  <Link
-                    to={`/experiences/${exp.slug}`}
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-xs font-bold uppercase tracking-wider text-[#5E1622] hover:text-[#9C7228]"
+                    <div className="p-6 space-y-3">
+                      {exp.duration && (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9C7228]">
+                          <Clock className="w-3.5 h-3.5 shrink-0" />
+                          <span>{exp.duration}</span>
+                        </div>
+                      )}
+                      <h2 className="text-lg sm:text-xl font-editorial font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
+                        {exp.title}
+                      </h2>
+                      {exp.summary && (
+                        <p className="text-sm text-[#2B1317]/80 leading-relaxed line-clamp-3">
+                          {exp.summary}
+                        </p>
+                      )}
+                      {exp.highlights.length > 0 && (
+                        <ul className="space-y-1.5 pt-2">
+                          {exp.highlights.slice(0, 3).map((h) => (
+                            <li key={h} className="flex items-start gap-2 text-xs text-[#2B1317]/85">
+                              <Check className="w-3.5 h-3.5 text-[#5E1622] shrink-0 mt-0.5" />
+                              <span>{h}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-5 pt-3 border-t border-[#C89B45]/25 flex items-center justify-between gap-3">
+                    <Link
+                      to={`/experiences/${exp.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-xs font-bold uppercase tracking-wider text-[#5E1622] hover:text-[#9C7228]"
+                    >
+                      View Details →
+                    </Link>
+                    <a
+                      href={buildQuickRequestWhatsAppUrl(HOTEL_BRAND.phoneDigits, {
+                        type: 'Experience',
+                        title: exp.title,
+                        subtitle: `${exp.categoryName ? `${exp.categoryName}, ` : ''}${exp.duration}`,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="gold-gradient-btn px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      Quick Request
+                    </a>
+                  </div>
+                </article>
+              ))}
+              </div>
+              {hasMore && (
+                <div className="flex justify-end pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 9)}
+                    className="maroon-gold-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
                   >
-                    View Details →
-                  </Link>
-                  <a
-                    href={buildQuickRequestWhatsAppUrl(HOTEL_BRAND.phoneDigits, {
-                      type: 'Experience',
-                      title: exp.title,
-                      subtitle: `${exp.category} • ${exp.duration}`,
-                    })}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="gold-gradient-btn px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    Quick Request
-                  </a>
+                    See More →
+                  </button>
                 </div>
-              </article>
-            ))}
-          </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

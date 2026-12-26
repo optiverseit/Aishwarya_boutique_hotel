@@ -24,13 +24,13 @@ export const ExperienceDetailPage: React.FC<ExperienceDetailPageProps> = ({
 
   return (
     <div className="pt-28 pb-20 px-5 sm:px-8 lg:px-10 bg-[#FAF5EE] text-[#2B1317]">
-      <div className="max-w-[1160px] mx-auto space-y-8">
+      <div className="max-w-[1320px] mx-auto space-y-8">
         <div className="rounded-3xl overflow-hidden glass-ivory p-2.5">
-          <div className="relative h-[300px] sm:h-[400px] lg:h-[440px] rounded-2xl overflow-hidden">
+          <div className="relative h-[220px] sm:h-[320px] lg:h-[360px] rounded-2xl overflow-hidden">
             <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1D070C]/85 via-transparent to-black/25" />
             <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#5E1622] text-[#F2DFB0] text-xs uppercase tracking-widest border border-[#DFBA6E]/45">
-              {item.category} • {item.driveOrWalk}
+              {item.category} - {item.driveOrWalk}
             </span>
             <div className="absolute bottom-5 left-5 right-5 text-[#FAF5EE]">
               <p
@@ -162,7 +162,7 @@ export const ExperienceDetailPage: React.FC<ExperienceDetailPageProps> = ({
                 className="rounded-3xl glass-ivory p-5 hover:-translate-y-1 transition"
               >
                 <span className="text-[10px] uppercase tracking-widest text-[#9C7228] font-bold">
-                  {o.category} • {o.driveOrWalk}
+                  {o.category} - {o.driveOrWalk}
                 </span>
                 <h3 className="font-editorial text-2xl font-bold text-[#5E1622] mt-1">
                   {o.name}

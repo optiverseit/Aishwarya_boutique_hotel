@@ -50,7 +50,7 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
           </a>
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
+        <div className="w-full flex items-center gap-2 overflow-x-auto pb-1.5">
           {FILTERS.map((cat) => (
             <button
               key={cat}

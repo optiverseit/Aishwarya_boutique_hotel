@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Check } from 'lucide-react';
-import { Currency, SearchQuery } from '../types/hotel';
-import { OFFER_PACKAGES, ROOM_CATEGORIES } from '../data/hotelData';
+import { Check, Loader2 } from 'lucide-react';
+import { Currency, OfferPackage, RoomCategory, SearchQuery } from '../types/hotel';
+import {
+  fetchOfferDetail,
+  fetchOffersList,
+  selectAppropriateOffers,
+} from '../api/offersIntegration';
+import { fetchRoomsList } from '../api/roomsIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
+import { getAvailableOffers } from '../utils/offers';
 import { BookingPopupModal } from '../components/BookingPopupModal';
 
 interface OfferDetailPageProps {
@@ -19,30 +25,114 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
 }) => {
   const { slug } = useParams<{ slug: string }>();
   const [bookingOpen, setBookingOpen] = useState(false);
-  const offer = OFFER_PACKAGES.find((o) => o.slug === slug) ?? OFFER_PACKAGES[0];
-  const recommendedRoom =
-    ROOM_CATEGORIES.find((r) => r.id === offer.recommendedRoomId) ?? ROOM_CATEGORIES[0];
-  const otherOffers = OFFER_PACKAGES.filter((o) => o.id !== offer.id);
+  const [offer, setOffer] = useState<OfferPackage | null>(null);
+  const [embeddedRoom, setEmbeddedRoom] = useState<RoomCategory | null>(null);
+  const [allOffers, setAllOffers] = useState<OfferPackage[]>([]);
+  const [allRooms, setAllRooms] = useState<RoomCategory[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    setLoading(true);
+    let active = true;
+
+    const detailPromise = slug
+      ? fetchOfferDetail(slug).then(({ offer: fetched, embeddedRoom: room }) => {
+          if (!active) return;
+          setOffer(fetched);
+          setEmbeddedRoom(room);
+        })
+      : Promise.resolve().then(() => {
+          if (!active) return;
+          setOffer(null);
+          setEmbeddedRoom(null);
+        });
+
+    const listPromise = fetchOffersList().then(({ offers }) => {
+      if (active) setAllOffers(offers);
+    });
+
+    const roomsPromise = fetchRoomsList().then(({ rooms }) => {
+      if (active) setAllRooms(rooms);
+    });
+
+    Promise.all([detailPromise, listPromise, roomsPromise]).finally(() => {
+      if (active) setLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const otherOffers = useMemo(() => {
+    if (!offer) return [];
+    return selectAppropriateOffers(getAvailableOffers(allOffers), offer, 2);
+  }, [allOffers, offer]);
+
+  if (loading) {
+    return (
+      <div className="pt-32 pb-20 px-5 sm:px-10 bg-[#FAF5EE] text-[#2B1317] min-h-[65vh] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <Loader2 className="w-10 h-10 text-[#5E1622] animate-spin" />
+          <p className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622]">
+            Loading...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!offer) {
+    return (
+      <div className="pt-32 pb-20 px-5 sm:px-10 bg-[#FAF5EE] text-[#2B1317] min-h-[60vh]">
+        <div className="max-w-[960px] mx-auto rounded-3xl glass-ivory p-10 text-center space-y-4 border border-[#C89B45]/40">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#5E1622]">
+            No offers found
+          </h1>
+          <p className="text-sm text-[#2B1317]/75">
+            This offer is currently unavailable or has expired.
+          </p>
+          <Link
+            to="/offers"
+            className="maroon-gold-btn inline-flex items-center px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold"
+          >
+            Back to Offers &amp; Packages
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const matchedRoomFromList = allRooms.find(
+    (r) => r.id === offer.recommendedRoomId || r.slug === embeddedRoom?.slug
+  );
+  const recommendedRoom = matchedRoomFromList ?? embeddedRoom ?? allRooms[0] ?? null;
 
   return (
     <div className="pt-28 pb-20 px-5 sm:px-8 lg:px-10 bg-[#FAF5EE] text-[#2B1317]">
-      <div className="max-w-[1160px] mx-auto space-y-8">
+      <div className="max-w-[1320px] mx-auto space-y-8">
         <div className="rounded-3xl overflow-hidden glass-ivory p-2.5">
-          <div className="relative h-[300px] sm:h-[400px] lg:h-[440px] rounded-2xl overflow-hidden">
-            <img
-              src={offer.image}
-              alt={offer.title}
-              className="w-full h-full object-cover"
-            />
+          <div className="relative h-[250px] sm:h-[330px] lg:h-[360px] rounded-2xl overflow-hidden bg-[#24090F]">
+            {offer.image && (
+              <img
+                src={offer.image}
+                alt={offer.title}
+                className="w-full h-full object-cover"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#1D070C]/80 via-transparent to-black/25" />
-            <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#5E1622] text-[#F2DFB0] text-xs uppercase tracking-widest font-semibold border border-[#DFBA6E]/35">
-              {offer.offerType}
-            </span>
+            {offer.offerType && (
+              <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#5E1622] text-[#F2DFB0] text-xs uppercase tracking-widest font-semibold border border-[#DFBA6E]/35">
+                {offer.offerType}
+              </span>
+            )}
             <div className="absolute bottom-5 left-5 right-5 text-[#FAF5EE]">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.18em] text-[#F2DFB0]">
-                <span>{offer.validUntil}</span>
-                <span>{offer.durationHint}</span>
-              </div>
+              {(offer.validUntil || offer.durationHint) && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.18em] text-[#F2DFB0]">
+                  {offer.validUntil && <span>{offer.validUntil}</span>}
+                  {offer.durationHint && <span>{offer.durationHint}</span>}
+                </div>
+              )}
               <h1 className="text-3xl sm:text-4xl font-editorial font-bold mt-1">
                 {offer.title}
               </h1>
@@ -86,129 +176,157 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
             <div className="rounded-3xl glass-ivory p-6 sm:p-8 space-y-6">
               <div>
                 <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#5E1622] mb-2">
-                  <span className="px-3 py-1 rounded-full bg-[#5E1622]/10">{offer.offerType}</span>
-                  <span className="text-[#9C7228]">{offer.validUntil}</span>
-                  <span>{offer.targetAudience}</span>
+                  {offer.offerType && (
+                    <span className="px-3 py-1 rounded-full bg-[#5E1622]/10">{offer.offerType}</span>
+                  )}
+                  {offer.validUntil && <span className="text-[#9C7228]">{offer.validUntil}</span>}
+                  {offer.targetAudience && <span>{offer.targetAudience}</span>}
                 </div>
-                <div className="text-base font-extrabold text-[#5E1622]">
-                  From {formatPriceFromNpr(offer.baseNpr, currency, nprToUsdRate)} {offer.priceSuffix}
-                </div>
-                <p className="text-base text-[#2B1317]/85 mt-2 leading-relaxed">
-                  {offer.summary}
-                </p>
+                {offer.baseNpr > 0 && (
+                  <div className="text-base font-extrabold text-[#5E1622]">
+                    From {formatPriceFromNpr(offer.baseNpr, currency, nprToUsdRate)} {offer.priceSuffix}
+                  </div>
+                )}
+                {offer.summary && (
+                  <p className="text-base text-[#2B1317]/85 mt-2 leading-relaxed whitespace-pre-line text-justify">
+                    {offer.summary}
+                  </p>
+                )}
               </div>
 
-              <div>
-                <h2 className="text-xs uppercase tracking-[0.2em] text-[#5E1622] font-bold mb-3">
-                  Included Direct Package Perks
-                </h2>
-                <ul className="space-y-2.5">
-                  {offer.perks.map((perk) => (
-                    <li
-                      key={perk}
-                      className="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-[#C89B45]/25 text-sm"
-                    >
-                      <Check className="w-4 h-4 text-[#5E1622] shrink-0 mt-0.5" />
-                      <span>{perk}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {offer.perks.length > 0 && (
+                <div>
+                  <h2 className="text-xs uppercase tracking-[0.2em] text-[#5E1622] font-bold mb-3">
+                    Included Direct Package Perks
+                  </h2>
+                  <ul className="space-y-2.5">
+                    {offer.perks.map((perk) => (
+                      <li
+                        key={perk}
+                        className="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-[#C89B45]/25 text-sm"
+                      >
+                        <Check className="w-4 h-4 text-[#5E1622] shrink-0 mt-0.5" />
+                        <span>{perk}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-              <div>
-                <h2 className="text-xs uppercase tracking-[0.2em] text-[#5E1622] font-bold mb-3">
-                  Suggested Stay Rhythm
-                </h2>
-                <div className="space-y-3">
-                  {offer.itineraryHighlights.map((item) => (
-                    <div
-                      key={item.step}
-                      className="p-4 rounded-2xl bg-[#5E1622]/5 border border-[#5E1622]/15"
-                    >
-                      <div className="font-editorial text-xl font-bold text-[#5E1622]">
-                        {item.step}
+              {offer.itineraryHighlights.length > 0 && (
+                <div>
+                  <h2 className="text-xs uppercase tracking-[0.2em] text-[#5E1622] font-bold mb-3">
+                    Suggested Stay Rhythm
+                  </h2>
+                  <div className="space-y-3">
+                    {offer.itineraryHighlights.map((item) => (
+                      <div
+                        key={item.step}
+                        className="p-4 rounded-2xl bg-[#5E1622]/5 border border-[#5E1622]/15"
+                      >
+                        <div className="font-editorial text-xl font-bold text-[#5E1622]">
+                          {item.step}
+                        </div>
+                        <p className="text-sm text-[#2B1317]/80 mt-1">{item.detail}</p>
                       </div>
-                      <p className="text-sm text-[#2B1317]/80 mt-1">{item.detail}</p>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Linked Recommended Room Card */}
-              <div className="pt-4 border-t border-[#C89B45]/30">
-                <div className="text-xs uppercase tracking-[0.18em] text-[#7A1E2B] font-semibold mb-3">
-                  Recommended Room Pairing
-                </div>
-                <Link
-                  to={`/rooms/${recommendedRoom.slug}`}
-                  className="flex flex-col sm:flex-row gap-4 items-center p-4 rounded-2xl bg-white border border-[#C89B45]/40 hover:border-[#5E1622] transition"
-                >
-                  <img
-                    src={recommendedRoom.images[0].url}
-                    alt={recommendedRoom.name}
-                    className="w-full sm:w-32 h-24 rounded-xl object-cover shrink-0"
-                  />
-                  <div className="flex-1">
-                    <h3 className="font-editorial text-xl font-bold text-[#5E1622]">
-                      {recommendedRoom.name}
-                    </h3>
-                    <p className="text-xs text-[#5E1622]/75 mt-1">
-                      {recommendedRoom.sizeSqM} m², {recommendedRoom.orientation}
-                    </p>
+              {recommendedRoom && (
+                <div className="pt-4 border-t border-[#C89B45]/30">
+                  <div className="text-xs uppercase tracking-[0.18em] text-[#7A1E2B] font-semibold mb-3">
+                    Recommended Room Pairing
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#5E1622]">
-                    Inspect Room →
-                  </span>
-                </Link>
-              </div>
+                  <Link
+                    to={`/rooms/${recommendedRoom.slug}`}
+                    className="flex flex-col sm:flex-row gap-4 items-center p-4 rounded-2xl bg-white border border-[#C89B45]/40 hover:border-[#5E1622] transition"
+                  >
+                    {recommendedRoom.images[0]?.url && (
+                      <img
+                        src={recommendedRoom.images[0].url}
+                        alt={recommendedRoom.name}
+                        className="w-full sm:w-32 h-24 rounded-xl object-cover shrink-0"
+                      />
+                    )}
+                    <div className="flex-1">
+                      <h3 className="font-editorial text-xl font-bold text-[#5E1622]">
+                        {recommendedRoom.name}
+                      </h3>
+                      {(recommendedRoom.sizeSqM > 0 || recommendedRoom.orientation) && (
+                        <p className="text-xs text-[#5E1622]/75 mt-1">
+                          {recommendedRoom.sizeSqM > 0 ? `${recommendedRoom.sizeSqM} m²` : ''}
+                          {recommendedRoom.sizeSqM > 0 && recommendedRoom.orientation ? ', ' : ''}
+                          {recommendedRoom.orientation}
+                        </p>
+                      )}
+                    </div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5E1622]">
+                      Inspect Room →
+                    </span>
+                  </Link>
+                </div>
+              )}
             </div>
         </div>
 
         {/* Other Packages */}
-        <div className="mt-16 pt-12 border-t border-[#C89B45]/30">
-          <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-6">
-            More Direct Stay Packages
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {otherOffers.map((o) => (
-              <Link
-                key={o.id}
-                to={`/offers/${o.slug}`}
-                className="rounded-3xl glass-ivory p-5 flex gap-4 items-center hover:-translate-y-1 transition"
-              >
-                <img
-                  src={o.image}
-                  alt={o.title}
-                  className="w-28 h-24 rounded-2xl object-cover shrink-0"
-                />
-                <div>
-                  <span className="text-[10px] uppercase tracking-widest text-[#5E1622] font-bold">
-                    {o.badge}
-                  </span>
-                  <h3 className="font-editorial text-2xl font-bold text-[#5E1622]">
-                    {o.title}
-                  </h3>
-                  <p className="text-xs text-[#9C7228] font-semibold mt-1">
-                    From {formatPriceFromNpr(o.baseNpr, currency, nprToUsdRate)} {o.priceSuffix}
-                  </p>
-                </div>
-              </Link>
-            ))}
+        {otherOffers.length > 0 && (
+          <div className="mt-16 pt-12 border-t border-[#C89B45]/30">
+            <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-6">
+              More Direct Stay Packages
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {otherOffers.map((o) => (
+                <Link
+                  key={o.id}
+                  to={`/offers/${o.slug}`}
+                  className="rounded-3xl glass-ivory p-5 flex gap-4 items-center hover:-translate-y-1 transition"
+                >
+                  {o.image && (
+                    <img
+                      src={o.image}
+                      alt={o.title}
+                      className="w-28 h-24 rounded-2xl object-cover shrink-0"
+                    />
+                  )}
+                  <div>
+                    {o.badge && (
+                      <span className="text-[10px] uppercase tracking-widest text-[#5E1622] font-bold">
+                        {o.badge}
+                      </span>
+                    )}
+                    <h3 className="font-editorial text-2xl font-bold text-[#5E1622]">
+                      {o.title}
+                    </h3>
+                    {o.baseNpr > 0 && (
+                      <p className="text-xs text-[#9C7228] font-semibold mt-1">
+                        From {formatPriceFromNpr(o.baseNpr, currency, nprToUsdRate)} {o.priceSuffix}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      <BookingPopupModal
-        open={bookingOpen}
-        onClose={() => setBookingOpen(false)}
-        searchQuery={{ ...searchQuery, purpose: offer.purpose }}
-        selectedRoom={recommendedRoom}
-        initialNote={`Package Inquiry: ${offer.title}`}
-        currency={currency}
-        nprToUsdRate={nprToUsdRate}
-        lockedCategoryLabel="Selected Offer Package"
-        lockedCategoryTitle={`${offer.title} (${recommendedRoom.name})`}
-      />
+      {recommendedRoom && (
+        <BookingPopupModal
+          open={bookingOpen}
+          onClose={() => setBookingOpen(false)}
+          searchQuery={{ ...searchQuery, purpose: offer.purpose }}
+          selectedRoom={recommendedRoom}
+          initialNote={`Package Inquiry: ${offer.title}`}
+          currency={currency}
+          nprToUsdRate={nprToUsdRate}
+          lockedCategoryLabel="Selected Offer Package"
+          lockedCategoryTitle={`${offer.title} (${recommendedRoom.name})`}
+        />
+      )}
     </div>
   );
 };

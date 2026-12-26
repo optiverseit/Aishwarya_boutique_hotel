@@ -26,6 +26,7 @@ import {
   validatePhone,
 } from '../utils/security';
 import { convertNprToUsd, formatPriceFromNpr } from '../utils/currency';
+import { conciergePreferencesApi } from '../api/backendapi';
 
 interface InlineReservationFormProps {
   searchQuery: SearchQuery;
@@ -39,14 +40,6 @@ interface InlineReservationFormProps {
   lockedCategoryLabel?: string;
   lockedCategoryTitle?: string;
 }
-
-const PREFERENCE_OPTIONS = [
-  'Quiet Courtyard Wing (Away from Main Road)',
-  'Early Morning Pashupatinath Darshan Support',
-  'Airport Pickup / Drop-off Coordination (TIA)',
-  'Pure Vegetarian / Sattvic Kitchen Meals',
-  'Flexible Early Check-In / Late Transit Request',
-];
 
 export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   searchQuery,
@@ -74,9 +67,8 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   const [subject, setSubject] = useState('');
   const [countryCode, setCountryCode] = useState('+977');
   const [phone, setPhone] = useState('');
-  const [preferences, setPreferences] = useState<string[]>([
-    'Quiet Courtyard Wing (Away from Main Road)',
-  ]);
+  const [preferenceOptions, setPreferenceOptions] = useState<string[]>([]);
+  const [preferences, setPreferences] = useState<string[]>([]);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const prefsRef = useRef<HTMLDivElement>(null);
   const [specialNotes, setSpecialNotes] = useState('');
@@ -88,6 +80,31 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   const [copied, setCopied] = useState(false);
 
   const HOTEL_BOOKING_EMAIL = 'amitkus012@gmail.com';
+
+  useEffect(() => {
+    let active = true;
+    conciergePreferencesApi
+      .index<{ data?: Array<{ title?: string; status?: string }> } | Array<{ title?: string; status?: string }>>()
+      .then((res) => {
+        if (!active) return;
+        const list = Array.isArray(res) ? res : Array.isArray(res?.data) ? res.data : [];
+        const titles = Array.from(
+          new Set(
+            list
+              .filter((item) => !item?.status || String(item.status).toUpperCase() === 'ACTIVE')
+              .map((item) => String(item?.title ?? '').trim())
+              .filter(Boolean)
+          )
+        );
+        setPreferenceOptions(titles);
+      })
+      .catch(() => {
+        if (active) setPreferenceOptions([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -474,7 +491,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
 
           <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
             <span className="text-[#EADBC8]/85">
-              {nights} Night{nights > 1 ? 's' : ''} • {rooms} Room{rooms > 1 ? 's' : ''}
+              {nights} Night{nights > 1 ? 's' : ''}, {rooms} Room{rooms > 1 ? 's' : ''}
             </span>
             <span className="font-bold text-[#F2DFB0]">
               Est. {currency === 'USD' ? `$${estTotalUsd.toLocaleString()} USD` : `NPR ${estTotalNpr.toLocaleString()}`}
@@ -485,7 +502,9 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
 
       <div
         className={`grid gap-3 ${
-          layout === 'full' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
+          layout === 'full' && preferenceOptions.length > 0
+            ? 'grid-cols-1 md:grid-cols-2'
+            : 'grid-cols-1'
         }`}
       >
         <div>
@@ -516,7 +535,9 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
 
       <div
         className={`grid gap-3 ${
-          layout === 'full' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
+          layout === 'full' && preferenceOptions.length > 0
+            ? 'grid-cols-1 md:grid-cols-2'
+            : 'grid-cols-1'
         }`}
       >
         <div>
@@ -546,64 +567,66 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           </div>
         </div>
 
-        <div ref={prefsRef} className="relative">
-          <label className={`block text-xs mb-1 ${labelCls}`}>
-            Concierge Preferences
-          </label>
-          <button
-            type="button"
-            onClick={() => setPrefsOpen((prev) => !prev)}
-            aria-expanded={prefsOpen}
-            className={`w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 text-left cursor-pointer transition ${inputCls}`}
-          >
-            <span className="truncate">
-              {preferences.length === 0
-                ? 'Select preferences (optional)...'
-                : preferences.length === 1
-                ? preferences[0]
-                : `${preferences.length} preferences selected`}
-            </span>
-            <ChevronDown
-              className={`w-4 h-4 shrink-0 transition-transform ${prefsOpen ? 'rotate-180' : ''}`}
-            />
-          </button>
-
-          {prefsOpen && (
-            <div
-              className={`mt-1.5 rounded-xl border shadow-xl p-2 space-y-1 z-30 ${
-                isDark
-                  ? 'bg-[#24090F] border-[#DFBA6E]/35 text-[#FAF5EE]'
-                  : 'bg-white border-[#C89B45]/45 text-[#2B1317]'
-              }`}
+        {preferenceOptions.length > 0 && (
+          <div ref={prefsRef} className="relative">
+            <label className={`block text-xs mb-1 ${labelCls}`}>
+              Concierge Preferences
+            </label>
+            <button
+              type="button"
+              onClick={() => setPrefsOpen((prev) => !prev)}
+              aria-expanded={prefsOpen}
+              className={`w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 text-left cursor-pointer transition ${inputCls}`}
             >
-              {PREFERENCE_OPTIONS.map((pref) => {
-                const checked = preferences.includes(pref);
-                return (
-                  <label
-                    key={pref}
-                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs cursor-pointer transition ${
-                      checked
-                        ? isDark
-                          ? 'bg-[#5E1622]/70 text-white font-medium'
-                          : 'bg-[#5E1622]/10 text-[#5E1622] font-semibold'
-                        : isDark
-                        ? 'hover:bg-white/5 text-[#EADBC8]/85'
-                        : 'hover:bg-[#FAF5EE] text-[#2B1317]/85'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => togglePreference(pref)}
-                      className="accent-[#5E1622]"
-                    />
-                    <span>{pref}</span>
-                  </label>
-                );
-              })}
-            </div>
-          )}
-        </div>
+              <span className="truncate">
+                {preferences.length === 0
+                  ? 'Select preferences (optional)...'
+                  : preferences.length === 1
+                  ? preferences[0]
+                  : `${preferences.length} preferences selected`}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 shrink-0 transition-transform ${prefsOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {prefsOpen && (
+              <div
+                className={`absolute left-0 right-0 top-full mt-1.5 rounded-xl border shadow-xl p-2 space-y-1 z-30 max-h-[156px] overflow-y-auto ${
+                  isDark
+                    ? 'bg-[#24090F] border-[#DFBA6E]/35 text-[#FAF5EE]'
+                    : 'bg-white border-[#C89B45]/45 text-[#2B1317]'
+                }`}
+              >
+                {preferenceOptions.map((pref) => {
+                  const checked = preferences.includes(pref);
+                  return (
+                    <label
+                      key={pref}
+                      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs cursor-pointer transition ${
+                        checked
+                          ? isDark
+                            ? 'bg-[#5E1622]/70 text-white font-medium'
+                            : 'bg-[#5E1622]/10 text-[#5E1622] font-semibold'
+                          : isDark
+                          ? 'hover:bg-white/5 text-[#EADBC8]/85'
+                          : 'hover:bg-[#FAF5EE] text-[#2B1317]/85'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => togglePreference(pref)}
+                        className="accent-[#5E1622]"
+                      />
+                      <span>{pref}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {isContact && (
@@ -656,7 +679,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           {isContact ? 'Description' : 'Flight Arrival / Special Requests'}
         </label>
         <textarea
-          rows={isContact ? 3 : 2}
+          rows={4}
           maxLength={500}
           placeholder={
             initialNote ||

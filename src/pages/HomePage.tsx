@@ -15,16 +15,16 @@ import {
   Tag,
   Users,
 } from 'lucide-react';
-import { Currency, RoomCategory, SearchQuery } from '../types/hotel';
+import { Currency, OfferPackage, RoomCategory, SearchQuery } from '../types/hotel';
 import {
   COMPETITOR_ADVANTAGES,
   DINING_EXPERIENCES,
   HOTEL_BRAND,
   NEARBY_LANDMARKS,
-  OFFER_PACKAGES,
   PRESS_COVERAGE,
 } from '../data/hotelData';
 import { fetchRoomsList } from '../api/roomsIntegration';
+import { fetchOffersList } from '../api/offersIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
 import { getAvailableOffers } from '../utils/offers';
 import { buildQuickRequestWhatsAppUrl } from '../utils/security';
@@ -71,6 +71,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [slideIdx, setSlideIdx] = useState(0);
   const [roomsList, setRoomsList] = useState<RoomCategory[]>([]);
   const [loadingRooms, setLoadingRooms] = useState<boolean>(true);
+  const [offersList, setOffersList] = useState<OfferPackage[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -80,6 +81,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       setRoomsList(rooms);
       setLoadingRooms(false);
     });
+    fetchOffersList().then(({ offers }) => {
+      if (active) setOffersList(offers);
+    });
     return () => {
       active = false;
     };
@@ -88,7 +92,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const formatRate = (npr: number) =>
     formatPriceFromNpr(npr, currency, nprToUsdRate);
 
-  const availableOffers = useMemo(() => getAvailableOffers(OFFER_PACKAGES), []);
+  const availableOffers = useMemo(() => getAvailableOffers(offersList), [offersList]);
 
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
@@ -412,7 +416,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {availableOffers.map((offer) => (
+              {availableOffers.slice(0, 6).map((offer) => (
                 <Link
                   key={offer.id}
                   to={`/offers/${offer.slug}`}
@@ -457,7 +461,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           </span>
                         </div>
                       </div>
-                      <p className="text-xs text-[#2B1317]/80 leading-relaxed">
+                      <p className="text-xs text-[#2B1317]/80 leading-relaxed line-clamp-3">
                         {offer.summary}
                       </p>
                     </div>

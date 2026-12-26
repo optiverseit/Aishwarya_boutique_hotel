@@ -178,8 +178,8 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
 
         {/* Purpose Filter Pills + Live Match Indicator */}
         <div id="rooms-results" className="scroll-mt-28 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="w-full lg:w-auto flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="w-full lg:flex-1 lg:min-w-0 flex items-center gap-2 overflow-x-auto pb-1.5">
               {[
                 { id: 'all', label: 'All Rooms' },
                 ...categories.map((cat) => ({ id: cat.slug, label: cat.name })),
