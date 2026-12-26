@@ -68,8 +68,8 @@ export const App: React.FC = () => {
   };
 
   const [searchQuery, setSearchQuery] = useState<SearchQuery>({
-    checkIn: addDaysIsoDate(today, 2),
-    checkOut: addDaysIsoDate(today, 4),
+    checkIn: today,
+    checkOut: addDaysIsoDate(today, 1),
     adults: 2,
     children: 0,
     rooms: 1,

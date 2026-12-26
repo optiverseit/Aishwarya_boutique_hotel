@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -8,6 +8,7 @@ import {
   Clock,
   Compass,
   Landmark,
+  Loader2,
   MapPin,
   Phone,
   Plane,
@@ -22,8 +23,8 @@ import {
   NEARBY_LANDMARKS,
   OFFER_PACKAGES,
   PRESS_COVERAGE,
-  ROOM_CATEGORIES,
 } from '../data/hotelData';
+import { fetchRoomsList } from '../api/roomsIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
 import { getAvailableOffers } from '../utils/offers';
 import { buildQuickRequestWhatsAppUrl } from '../utils/security';
@@ -68,6 +69,21 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const navigate = useNavigate();
   const [slideIdx, setSlideIdx] = useState(0);
+  const [roomsList, setRoomsList] = useState<RoomCategory[]>([]);
+  const [loadingRooms, setLoadingRooms] = useState<boolean>(true);
+
+  useEffect(() => {
+    let active = true;
+    setLoadingRooms(true);
+    fetchRoomsList().then(({ rooms }) => {
+      if (!active) return;
+      setRoomsList(rooms);
+      setLoadingRooms(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const formatRate = (npr: number) =>
     formatPriceFromNpr(npr, currency, nprToUsdRate);
@@ -217,121 +233,160 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
 
-            <Link
-              to="/rooms"
-              className="maroon-gold-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 self-start md:self-auto"
-            >
-              Compare All Rooms
-              <ArrowUpRight className="w-4 h-4 text-[#DFBA6E]" />
-            </Link>
+            {roomsList.length > 4 && (
+              <Link
+                to="/rooms"
+                className="maroon-gold-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 self-start md:self-auto"
+              >
+                Compare All Rooms
+                <ArrowUpRight className="w-4 h-4 text-[#DFBA6E]" />
+              </Link>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {ROOM_CATEGORIES.map((room) => {
-              return (
-                <article
-                  key={room.id}
-                  onClick={() => navigate(`/rooms/${room.slug}`)}
-                  className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
-                >
-                  <div className="block">
-                    <div className="relative h-[230px] sm:h-auto sm:aspect-[16/10] overflow-hidden">
-                      <img
-                        src={room.images[0].url}
-                        alt={room.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#24090F]/85 via-[#24090F]/15 to-black/25" />
-                      <div className="absolute top-3 inset-x-3 flex flex-wrap items-start justify-between gap-1.5">
-                        <span className="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold border border-[#DFBA6E]/40 inline-flex flex-col items-start leading-tight gap-0.5">
-                          <span>{room.category}</span>
-                          <span>{room.roomCount} Rooms</span>
-                        </span>
-                        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/90 text-[#5E1622] text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1">
-                          <Compass className="w-3 h-3 text-[#9C7228]" />
-                          {room.orientation}
-                        </span>
+          {loadingRooms ? (
+            <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
+              <Loader2 className="w-10 h-10 text-[#5E1622] animate-spin" />
+              <p className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622]">
+                Loading...
+              </p>
+            </div>
+          ) : roomsList.length === 0 ? (
+            <div className="rounded-3xl glass-ivory p-10 text-center border border-[#C89B45]/40">
+              <h3 className="font-editorial text-2xl font-bold text-[#5E1622]">
+                No rooms found
+              </h3>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {roomsList.slice(0, 4).map((room) => {
+                return (
+                  <article
+                    key={room.id}
+                    onClick={() => navigate(`/rooms/${room.slug}`)}
+                    className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
+                  >
+                    <div className="block">
+                      <div className="relative h-[230px] sm:h-auto sm:aspect-[16/10] overflow-hidden bg-[#24090F]">
+                        {room.images[0]?.url && (
+                          <img
+                            src={room.images[0].url}
+                            alt={room.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            loading="lazy"
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#24090F]/85 via-[#24090F]/15 to-black/25" />
+                        <div className="absolute top-3 inset-x-3 flex flex-wrap items-start justify-between gap-1.5">
+                          <span className="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold border border-[#DFBA6E]/40 inline-flex flex-col items-start leading-tight gap-0.5">
+                            <span>{room.category}</span>
+                            {room.roomCount > 0 && <span>{room.roomCount} Rooms</span>}
+                          </span>
+                          {room.orientation && (
+                            <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/90 text-[#5E1622] text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1">
+                              <Compass className="w-3 h-3 text-[#9C7228]" />
+                              {room.orientation}
+                            </span>
+                          )}
+                        </div>
+                        <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 flex items-end justify-between text-white gap-2.5">
+                          <div className="min-w-0">
+                            {room.nepaliSubtitle && (
+                              <p
+                                className="text-[11px] sm:text-xs text-[#F2DFB0]"
+                                style={{ fontFamily: 'var(--font-devanagari)' }}
+                              >
+                                {room.nepaliSubtitle}
+                              </p>
+                            )}
+                            <h3 className="text-lg sm:text-2xl font-editorial font-bold leading-snug">
+                              {room.name}
+                            </h3>
+                          </div>
+                          {room.rateNpr > 0 && (
+                            <div className="text-right shrink-0">
+                              <div className="px-2.5 sm:px-3 py-1 rounded-full bg-[#FCF8F2] text-[#5E1622] text-xs sm:text-sm font-extrabold shadow-md">
+                                {formatRate(room.rateNpr)}
+                              </div>
+                              <div className="text-[10px] uppercase tracking-wider text-white/85 mt-1">
+                                per night
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 flex items-end justify-between text-white gap-2.5">
-                        <div className="min-w-0">
-                          <p
-                            className="text-[11px] sm:text-xs text-[#F2DFB0]"
-                            style={{ fontFamily: 'var(--font-devanagari)' }}
-                          >
-                            {room.nepaliSubtitle}
+
+                      <div className="p-6 space-y-4">
+                        {room.description && (
+                          <p className="text-sm text-[#2B1317]/80 leading-relaxed line-clamp-3">
+                            {room.description}
                           </p>
-                          <h3 className="text-lg sm:text-2xl font-editorial font-bold leading-snug">
-                            {room.name}
-                          </h3>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <div className="px-2.5 sm:px-3 py-1 rounded-full bg-[#FCF8F2] text-[#5E1622] text-xs sm:text-sm font-extrabold shadow-md">
-                            {formatRate(room.rateNpr)}
+                        )}
+                        {(room.sizeSqM > 0 ||
+                          room.maxAdults + room.maxChildren > 0 ||
+                          Boolean(room.bedConfig)) && (
+                          <div className="flex flex-wrap gap-2.5 text-xs text-[#5E1622] font-medium">
+                            {room.sizeSqM > 0 && (
+                              <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15">
+                                {room.sizeSqM} m²
+                              </span>
+                            )}
+                            {room.maxAdults + room.maxChildren > 0 && (
+                              <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
+                                <Users className="w-3.5 h-3.5" />
+                                Up to {room.maxAdults + room.maxChildren} Guests
+                                {searchQuery.rooms > 1 ? ' / room' : ''}
+                              </span>
+                            )}
+                            {room.bedConfig && (
+                              <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
+                                <BedDouble className="w-3.5 h-3.5" />
+                                {room.bedConfig.split('+')[0].trim()}
+                              </span>
+                            )}
                           </div>
-                          <div className="text-[10px] uppercase tracking-wider text-white/85 mt-1">
-                            per night
+                        )}
+                        {room.keyAmenities.length > 0 && (
+                          <div className="pt-2 border-t border-[#C89B45]/20">
+                            <RoomAmenitiesList amenities={room.keyAmenities} />
                           </div>
-                        </div>
+                        )}
                       </div>
                     </div>
 
-                    <div className="p-6 space-y-4">
-                      <p className="text-sm text-[#2B1317]/80 leading-relaxed">
-                        {room.description}
-                      </p>
-                      <div className="flex flex-wrap gap-2.5 text-xs text-[#5E1622] font-medium">
-                        <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15">
-                          {room.sizeSqM} m²
-                        </span>
-                        <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
-                          <Users className="w-3.5 h-3.5" />
-                          Up to {room.maxAdults + room.maxChildren} Guests
-                          {searchQuery.rooms > 1 ? ' / room' : ''}
-                        </span>
-                        <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
-                          <BedDouble className="w-3.5 h-3.5" />
-                          {room.bedConfig.split('+')[0].trim()}
-                        </span>
-                      </div>
-                      <div className="pt-2 border-t border-[#C89B45]/20">
-                        <RoomAmenitiesList amenities={room.keyAmenities} />
-                      </div>
+                    <div className="px-6 pb-6 pt-3 border-t border-[#C89B45]/25 flex items-center justify-between gap-3">
+                      <Link
+                        to={`/rooms/${room.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#5E1622] hover:text-[#9C7228]"
+                      >
+                        Open Full Room Details →
+                      </Link>
+                      <a
+                        href={buildQuickRequestWhatsAppUrl(HOTEL_BRAND.phoneDigits, {
+                          type: 'Room',
+                          title: room.name,
+                          subtitle: `${room.sizeSqM > 0 ? `${room.sizeSqM} m²` : ''}${room.bedConfig ? ` • ${room.bedConfig.split('+')[0].trim()}` : ''}${room.orientation ? ` • ${room.orientation}` : ''}`,
+                          rateLabel: room.rateNpr > 0 ? `${formatRate(room.rateNpr)}/night` : undefined,
+                          checkIn: searchQuery.checkIn,
+                          checkOut: searchQuery.checkOut,
+                          adults: searchQuery.adults,
+                          children: searchQuery.children,
+                          rooms: searchQuery.rooms,
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="gold-gradient-btn px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center"
+                      >
+                        Quick Request
+                      </a>
                     </div>
-                  </div>
-
-                  <div className="px-6 pb-6 pt-3 border-t border-[#C89B45]/25 flex items-center justify-between gap-3">
-                    <Link
-                      to={`/rooms/${room.slug}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#5E1622] hover:text-[#9C7228]"
-                    >
-                      Open Full Room Details →
-                    </Link>
-                    <a
-                      href={buildQuickRequestWhatsAppUrl(HOTEL_BRAND.phoneDigits, {
-                        type: 'Room',
-                        title: room.name,
-                        subtitle: `${room.sizeSqM} m² • ${room.bedConfig.split('+')[0].trim()} • ${room.orientation}`,
-                        rateLabel: `${formatRate(room.rateNpr)}/night`,
-                        checkIn: searchQuery.checkIn,
-                        checkOut: searchQuery.checkOut,
-                        adults: searchQuery.adults,
-                        children: searchQuery.children,
-                        rooms: searchQuery.rooms,
-                      })}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="gold-gradient-btn px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center"
-                    >
-                      Quick Request
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
