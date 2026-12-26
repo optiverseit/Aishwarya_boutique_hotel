@@ -42,7 +42,7 @@ export const GalleryVideoPage: React.FC<GalleryVideoPageProps> = ({
               </h2>
             </div>
 
-            <div className="w-full md:w-auto flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
+            <div className="w-full md:flex-1 md:min-w-0 flex items-center gap-2 overflow-x-auto pb-1.5">
               {['All', 'Architecture', 'Suites', 'Dining', 'Views'].map((c) => (
                 <button
                   key={c}

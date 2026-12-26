@@ -1,11 +1,6 @@
 export type Currency = 'USD' | 'NPR';
 
-export type StayPurpose =
-  | 'all'
-  | 'pilgrimage'
-  | 'airport'
-  | 'business'
-  | 'family';
+export type StayPurpose = string;
 
 export type WingOrientation = 'Quiet Courtyard' | 'City & Temple Horizon' | 'Corner Panoramic';
 
@@ -16,6 +11,9 @@ export interface RoomCategory {
   nepaliSubtitle: string;
   tagline: string;
   category: 'Deluxe' | 'Executive' | 'Family' | 'Suite';
+  categoryId?: string;
+  categorySlug?: string;
+  categoryName?: string;
   roomCount: number;
   sizeSqFt: number;
   sizeSqM: number;

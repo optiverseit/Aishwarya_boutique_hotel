@@ -269,7 +269,7 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
         </div>
 
         {/* FAQ */}
-        <div className="max-w-4xl mx-auto">
+        <div className="w-full max-w-[1160px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs uppercase tracking-[0.2em] text-[#9C7228] font-bold">

@@ -32,26 +32,43 @@ function getAmenityIcon(label: string) {
 
 interface AmenityListProps {
   amenities: string[];
+  showLabel?: boolean;
+  size?: 'sm' | 'md';
 }
 
-export const RoomAmenitiesList: React.FC<AmenityListProps> = ({ amenities }) => (
-  <div>
-    <div className="text-[10px] uppercase tracking-[0.16em] text-[#9C7228] font-bold mb-2">
-      Amenities
+export const RoomAmenitiesList: React.FC<AmenityListProps> = ({
+  amenities,
+  showLabel = true,
+  size = 'sm',
+}) => {
+  const isMd = size === 'md';
+  return (
+    <div>
+      {showLabel && (
+        <div className="text-[10px] uppercase tracking-[0.16em] text-[#9C7228] font-bold mb-2">
+          Amenities
+        </div>
+      )}
+      <div className={`flex flex-wrap ${isMd ? 'gap-3' : 'gap-2'}`}>
+        {amenities.map((amenity) => {
+          const Icon = getAmenityIcon(amenity);
+          return (
+            <span
+              key={amenity}
+              className={`inline-flex items-center rounded-full bg-white/85 border border-[#C89B45]/30 font-medium text-[#2B1317] ${
+                isMd
+                  ? 'gap-2.5 px-5 py-2.5 text-sm sm:text-base'
+                  : 'gap-1.5 px-2.5 py-1 text-[11px]'
+              }`}
+            >
+              <Icon
+                className={`text-[#5E1622] shrink-0 ${isMd ? 'w-5 h-5' : 'w-3 h-3'}`}
+              />
+              <span>{amenity}</span>
+            </span>
+          );
+        })}
+      </div>
     </div>
-    <div className="flex flex-wrap gap-2">
-      {amenities.map((amenity) => {
-        const Icon = getAmenityIcon(amenity);
-        return (
-          <span
-            key={amenity}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 border border-[#C89B45]/30 text-[11px] font-medium text-[#2B1317]"
-          >
-            <Icon className="w-3 h-3 text-[#5E1622] shrink-0" />
-            <span>{amenity}</span>
-          </span>
-        );
-      })}
-    </div>
-  </div>
-);
+  );
+};

@@ -38,9 +38,9 @@ export function getTodayIsoDate(): string {
 }
 
 export function addDaysIsoDate(baseIso: string, days: number): string {
-  const date = new Date(`${baseIso}T00:00:00`);
+  const date = new Date(`${baseIso}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return getTodayIsoDate();
-  date.setDate(date.getDate() + days);
+  date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().split('T')[0];
 }
 

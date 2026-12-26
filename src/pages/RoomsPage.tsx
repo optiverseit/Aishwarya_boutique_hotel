@@ -1,8 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Check, Compass, Users } from 'lucide-react';
-import { Currency, SearchQuery, StayPurpose } from '../types/hotel';
-import { HOTEL_BRAND, ROOM_CATEGORIES } from '../data/hotelData';
+import { BedDouble, Compass, Loader2, Users } from 'lucide-react';
+import { Currency, RoomCategory, SearchQuery } from '../types/hotel';
+import { HOTEL_BRAND } from '../data/hotelData';
+import {
+  fetchAvailableRooms,
+  fetchRoomCategories,
+  fetchRoomsList,
+  RoomCategoryOption,
+} from '../api/roomsIntegration';
 import { buildQuickRequestWhatsAppUrl, validateDateRange } from '../utils/security';
 import { formatPriceFromNpr } from '../utils/currency';
 import { RoomAmenitiesList } from '../components/AmenityBadge';
@@ -17,14 +23,6 @@ interface RoomsPageProps {
   onOpenInquiry?: () => void;
 }
 
-const FILTER_PILLS: { id: StayPurpose; label: string }[] = [
-  { id: 'all', label: 'All Rooms' },
-  { id: 'pilgrimage', label: 'Pashupatinath Visitors' },
-  { id: 'airport', label: 'Airport Transit' },
-  { id: 'family', label: 'Family Suites' },
-  { id: 'business', label: 'Executive & Business' },
-];
-
 export const RoomsPage: React.FC<RoomsPageProps> = ({
   currency,
   nprToUsdRate,
@@ -35,6 +33,24 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [hasSearched, setHasSearched] = useState<boolean>(false);
+  const [roomsList, setRoomsList] = useState<RoomCategory[]>([]);
+  const [categories, setCategories] = useState<RoomCategoryOption[]>([]);
+  const [loadingRooms, setLoadingRooms] = useState<boolean>(true);
+  const [availableOverride, setAvailableOverride] = useState<RoomCategory[] | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setLoadingRooms(true);
+    Promise.all([fetchRoomsList(), fetchRoomCategories()]).then(([{ rooms }, cats]) => {
+      if (!active) return;
+      setRoomsList(rooms);
+      setCategories(cats);
+      setLoadingRooms(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Sync URL query params into state when navigating to /rooms or using browser history
   useEffect(() => {
@@ -43,7 +59,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
     const qAdults = Number(searchParams.get('adults'));
     const qChildren = Number(searchParams.get('children'));
     const qRooms = Number(searchParams.get('rooms'));
-    const qPurpose = searchParams.get('purpose') as StayPurpose | null;
+    const qPurpose = searchParams.get('purpose');
 
     if (qCheckIn && qCheckOut) {
       const check = validateDateRange(qCheckIn, qCheckOut);
@@ -54,10 +70,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
           adults: Number.isFinite(qAdults) && qAdults >= 1 && qAdults <= 12 ? qAdults : searchQuery.adults,
           children: Number.isFinite(qChildren) && qChildren >= 0 && qChildren <= 6 ? qChildren : searchQuery.children,
           rooms: Number.isFinite(qRooms) && qRooms >= 1 && qRooms <= 8 ? qRooms : searchQuery.rooms,
-          purpose:
-            qPurpose && ['all', 'pilgrimage', 'airport', 'family', 'business'].includes(qPurpose)
-              ? qPurpose
-              : searchQuery.purpose,
+          purpose: qPurpose ? qPurpose : searchQuery.purpose,
         };
         if (
           nextQuery.checkIn !== searchQuery.checkIn ||
@@ -87,6 +100,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
   };
 
   const handleSearchUpdate = (updated: SearchQuery) => {
+    setAvailableOverride(null);
     onSearchChange(updated);
     syncUrlParams(updated);
   };
@@ -95,25 +109,36 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
   const nights = dateInfo.valid ? dateInfo.nights : 1;
 
   const filteredRooms = useMemo(() => {
+    if (availableOverride !== null) {
+      return availableOverride;
+    }
     const totalGuests = searchQuery.adults + searchQuery.children;
-    return ROOM_CATEGORIES.filter((room) => {
-      const matchesPurpose =
-        searchQuery.purpose === 'all' ? true : room.bestFor.includes(searchQuery.purpose);
+    return roomsList.filter((room) => {
+      const matchesCategory =
+        searchQuery.purpose === 'all'
+          ? true
+          : room.categorySlug === searchQuery.purpose ||
+            room.categoryId === searchQuery.purpose ||
+            room.bestFor.includes(searchQuery.purpose);
       const hasInventory = room.roomCount >= searchQuery.rooms;
       const fitsAdults = room.maxAdults * searchQuery.rooms >= searchQuery.adults;
       const fitsTotalGuests =
         (room.maxAdults + room.maxChildren) * searchQuery.rooms >= totalGuests;
-      return matchesPurpose && hasInventory && fitsAdults && fitsTotalGuests;
+      return matchesCategory && hasInventory && fitsAdults && fitsTotalGuests;
     });
-  }, [searchQuery.purpose, searchQuery.adults, searchQuery.children, searchQuery.rooms]);
+  }, [availableOverride, roomsList, searchQuery.purpose, searchQuery.adults, searchQuery.children, searchQuery.rooms]);
 
-  const handleExecuteSearch = () => {
+  const handleExecuteSearch = async () => {
     syncUrlParams(searchQuery);
     setHasSearched(true);
     document.getElementById('rooms-results')?.scrollIntoView({
       behavior: 'smooth',
       block: 'start',
     });
+    const apiAvailable = await fetchAvailableRooms(searchQuery);
+    if (apiAvailable !== null) {
+      setAvailableOverride(apiAvailable);
+    }
   };
 
   const minRoomsNeeded = Math.min(
@@ -153,9 +178,12 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
 
         {/* Purpose Filter Pills + Live Match Indicator */}
         <div id="rooms-results" className="scroll-mt-28 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="w-full lg:w-auto flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 sm:flex-wrap">
-              {FILTER_PILLS.map((pill) => (
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="w-full lg:flex-1 lg:min-w-0 flex items-center gap-2 overflow-x-auto pb-1.5">
+              {[
+                { id: 'all', label: 'All Rooms' },
+                ...categories.map((cat) => ({ id: cat.slug, label: cat.name })),
+              ].map((pill) => (
                 <button
                   key={pill.id}
                   type="button"
@@ -171,7 +199,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
             </div>
 
             <div className="text-xs font-semibold text-[#5E1622]">
-              {filteredRooms.length} of {ROOM_CATEGORIES.length} Categories Match for {nights}{' '}
+              {filteredRooms.length} of {roomsList.length} Categories Match for {nights}{' '}
               {nights === 1 ? 'Night' : 'Nights'}, {searchQuery.rooms}{' '}
               {searchQuery.rooms === 1 ? 'Room' : 'Rooms'}
             </div>
@@ -192,47 +220,58 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
         </div>
 
         {/* Room Cards Grid */}
-        {filteredRooms.length === 0 ? (
+        {loadingRooms ? (
+          <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
+            <Loader2 className="w-10 h-10 text-[#5E1622] animate-spin" />
+            <p className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622]">
+              Loading...
+            </p>
+          </div>
+        ) : filteredRooms.length === 0 ? (
           <div className="rounded-3xl glass-ivory p-8 text-center space-y-4">
             <h2 className="text-xl sm:text-2xl font-editorial font-bold text-[#5E1622]">
-              No single category has {searchQuery.rooms} {searchQuery.rooms === 1 ? 'room' : 'rooms'} fitting{' '}
-              {searchQuery.adults} Adults
-              {searchQuery.children > 0 ? ` and ${searchQuery.children} Children` : ''}
+              No rooms found
             </h2>
-            <p className="text-sm text-[#2B1317]/75 max-w-lg mx-auto">
-              Each suite accommodates up to 4 adults (6 total guests). Increase your room count to fit your group comfortably.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              {minRoomsNeeded > searchQuery.rooms && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleSearchUpdate({
-                      ...searchQuery,
-                      rooms: minRoomsNeeded,
-                    })
-                  }
-                  className="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
-                >
-                  Search with {minRoomsNeeded} Rooms
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() =>
-                  handleSearchUpdate({
-                    ...searchQuery,
-                    purpose: 'all',
-                    adults: 2,
-                    children: 0,
-                    rooms: 1,
-                  })
-                }
-                className="maroon-gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
-              >
-                Reset Search Filters
-              </button>
-            </div>
+            {roomsList.length > 0 && (
+              <>
+                <p className="text-sm text-[#2B1317]/75 max-w-lg mx-auto">
+                  No single category has {searchQuery.rooms} {searchQuery.rooms === 1 ? 'room' : 'rooms'} fitting{' '}
+                  {searchQuery.adults} Adults
+                  {searchQuery.children > 0 ? ` and ${searchQuery.children} Children` : ''}. Increase your room count or reset filters.
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  {minRoomsNeeded > searchQuery.rooms && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSearchUpdate({
+                          ...searchQuery,
+                          rooms: minRoomsNeeded,
+                        })
+                      }
+                      className="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
+                    >
+                      Search with {minRoomsNeeded} Rooms
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSearchUpdate({
+                        ...searchQuery,
+                        purpose: 'all',
+                        adults: 2,
+                        children: 0,
+                        rooms: 1,
+                      })
+                    }
+                    className="maroon-gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
+                  >
+                    Reset Search Filters
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -244,78 +283,86 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
                   className="group rounded-3xl glass-ivory overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
                 >
                   <div className="block">
-                    <div className="relative aspect-[16/10] overflow-hidden">
-                      <img
-                        src={room.images[0].url}
-                        alt={room.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#24090F]">
+                      {room.images[0]?.url && (
+                        <img
+                          src={room.images[0].url}
+                          alt={room.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        />
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#24090F]/80 via-transparent to-black/20" />
                       <div className="absolute top-3 inset-x-3 flex flex-wrap items-start justify-between gap-1.5">
                         <span className="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#5E1622]/90 text-[#F2DFB0] text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold inline-flex flex-col items-start leading-tight gap-0.5">
                           <span>{room.category}</span>
-                          <span>{room.roomCount} Rooms</span>
+                          {room.roomCount > 0 && <span>{room.roomCount} Rooms</span>}
                         </span>
-                        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/95 text-[#5E1622] text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1">
-                          <Compass className="w-3 h-3 text-[#9C7228]" />
-                          {room.orientation}
-                        </span>
+                        {room.orientation && (
+                          <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/95 text-[#5E1622] text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1">
+                            <Compass className="w-3 h-3 text-[#9C7228]" />
+                            {room.orientation}
+                          </span>
+                        )}
                       </div>
                     </div>
 
                     <div className="p-6 sm:p-7 space-y-4">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <p
-                            className="text-xs text-[#9C7228] font-medium"
-                            style={{ fontFamily: 'var(--font-devanagari)' }}
-                          >
-                            {room.nepaliSubtitle}
-                          </p>
+                          {room.nepaliSubtitle && (
+                            <p
+                              className="text-xs text-[#9C7228] font-medium"
+                              style={{ fontFamily: 'var(--font-devanagari)' }}
+                            >
+                              {room.nepaliSubtitle}
+                            </p>
+                          )}
                           <h2 className="text-lg sm:text-xl font-editorial font-bold text-[#5E1622] group-hover:text-[#7A1E2B] leading-snug">
                             {room.name}
                           </h2>
                         </div>
-                        <div className="text-right shrink-0">
-                          <div className="px-3 py-1 rounded-full bg-[#5E1622]/10 text-[#5E1622] text-sm font-extrabold">
-                            {formatRate(room.rateNpr)}
+                        {room.rateNpr > 0 && (
+                          <div className="text-right shrink-0">
+                            <div className="px-3 py-1 rounded-full bg-[#5E1622]/10 text-[#5E1622] text-sm font-extrabold">
+                              {formatRate(room.rateNpr)}
+                            </div>
+                            <div className="text-[11px] uppercase text-[#5E1622]/65 mt-1">per night</div>
                           </div>
-                          <div className="text-[11px] uppercase text-[#5E1622]/65 mt-1">per night</div>
-                        </div>
+                        )}
                       </div>
 
-                      <p className="text-sm text-[#2B1317]/80 leading-relaxed">{room.description}</p>
+                      {room.description && (
+                        <p className="text-sm text-[#2B1317]/80 leading-relaxed line-clamp-3">{room.description}</p>
+                      )}
 
-                      <div className="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-[#5E1622]/5 border border-[#C89B45]/25 text-xs">
-                        <div>
-                          <div className="text-[10px] uppercase text-[#9C7228] font-bold">
-                            Space
-                          </div>
-                          <div className="font-semibold text-[#5E1622]">
-                            {room.sizeSqM} m²
-                          </div>
+                      {(room.sizeSqM > 0 ||
+                        room.maxAdults + room.maxChildren > 0 ||
+                        Boolean(room.bedConfig)) && (
+                        <div className="flex flex-wrap gap-2.5 text-xs text-[#5E1622] font-medium">
+                          {room.sizeSqM > 0 && (
+                            <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15">
+                              {room.sizeSqM} m²
+                            </span>
+                          )}
+                          {room.maxAdults + room.maxChildren > 0 && (
+                            <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
+                              <Users className="w-3.5 h-3.5" />
+                              Up to {room.maxAdults + room.maxChildren} Guests
+                              {searchQuery.rooms > 1 ? ' / room' : ''}
+                            </span>
+                          )}
+                          {room.bedConfig && (
+                            <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
+                              <BedDouble className="w-3.5 h-3.5" />
+                              {room.bedConfig}
+                            </span>
+                          )}
                         </div>
-                        <div>
-                          <div className="text-[10px] uppercase text-[#9C7228] font-bold">
-                            {searchQuery.rooms > 1 ? 'Guests / Rm' : 'Guests'}
-                          </div>
-                          <div className="font-semibold inline-flex items-center gap-1">
-                            <Users className="w-3.5 h-3.5 shrink-0" />
-                            <span>Up to {room.maxAdults + room.maxChildren}</span>
-                          </div>
-                        </div>
-                      </div>
+                      )}
 
-                      <RoomAmenitiesList amenities={room.keyAmenities} />
-
-                      <ul className="space-y-1.5">
-                        {room.highlights.map((h) => (
-                          <li key={h} className="flex items-start gap-2 text-xs sm:text-sm text-[#2B1317]/85">
-                            <Check className="w-4 h-4 text-[#5E1622] shrink-0 mt-0.5" />
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      {room.keyAmenities.length > 0 && (
+                        <RoomAmenitiesList amenities={room.keyAmenities} />
+                      )}
                     </div>
                   </div>
 
@@ -354,75 +401,83 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
         )}
 
         {/* Side-by-Side Comparison Matrix */}
-        <div className="rounded-3xl glass-ivory p-5 sm:p-8 border-2 border-[#C89B45]/35">
-          <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-5">
-            Compare All Rooms
-          </h2>
+        {roomsList.length > 0 && (
+          <div className="rounded-3xl glass-ivory p-5 sm:p-8 border-2 border-[#C89B45]/35">
+            <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#5E1622] mb-5">
+              Compare All Rooms
+            </h2>
 
-          {/* Mobile Card View */}
-          <div className="sm:hidden space-y-3">
-            {ROOM_CATEGORIES.map((r) => (
-              <div
-                key={r.id}
-                className="rounded-2xl bg-white/85 border border-[#C89B45]/30 p-4 space-y-2"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-bold text-[#5E1622] text-sm">{r.name}</h3>
-                  <span className="font-bold text-[#5E1622] text-sm shrink-0">
-                    {formatRate(r.rateNpr)}
-                  </span>
-                </div>
-                <div className="text-xs text-[#2B1317]/75 space-y-0.5">
-                  <p>{r.sizeSqM} m² • {r.orientation}</p>
-                  <p>{r.bedConfig.split('+')[0]}</p>
-                </div>
-                <Link
-                  to={`/rooms/${r.slug}`}
-                  className="inline-block pt-1 text-xs font-bold uppercase tracking-wider text-[#9C7228] hover:underline"
+            {/* Mobile Card View */}
+            <div className="sm:hidden space-y-3">
+              {roomsList.map((r) => (
+                <div
+                  key={r.id}
+                  className="rounded-2xl bg-white/85 border border-[#C89B45]/30 p-4 space-y-2"
                 >
-                  View Page →
-                </Link>
-              </div>
-            ))}
-          </div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-bold text-[#5E1622] text-sm">{r.name}</h3>
+                    {r.rateNpr > 0 && (
+                      <span className="font-bold text-[#5E1622] text-sm shrink-0">
+                        {formatRate(r.rateNpr)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs text-[#2B1317]/75 space-y-0.5">
+                    <p>
+                      {r.sizeSqM > 0 ? `${r.sizeSqM} m²` : ''}
+                      {r.sizeSqM > 0 && r.orientation ? ', ' : ''}
+                      {r.orientation}
+                    </p>
+                    {r.bedConfig && <p>{r.bedConfig.split('+')[0]}</p>}
+                  </div>
+                  <Link
+                    to={`/rooms/${r.slug}`}
+                    className="inline-block pt-1 text-xs font-bold uppercase tracking-wider text-[#9C7228] hover:underline"
+                  >
+                    View Page →
+                  </Link>
+                </div>
+              ))}
+            </div>
 
-          {/* Tablet & Desktop Table View */}
-          <div className="hidden sm:block overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[640px] text-sm">
-              <thead>
-                <tr className="border-b-2 border-[#5E1622]/20 text-xs uppercase tracking-wider text-[#5E1622]">
-                  <th className="py-3 pr-4">Category</th>
-                  <th className="py-3 px-4">Space</th>
-                  <th className="py-3 px-4">Beds</th>
-                  <th className="py-3 px-4">Orientation</th>
-                  <th className="py-3 px-4">Direct Rate</th>
-                  <th className="py-3 pl-4">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#C89B45]/25">
-                {ROOM_CATEGORIES.map((r) => (
-                  <tr key={r.id}>
-                    <td className="py-3.5 pr-4 font-bold text-[#5E1622]">{r.name}</td>
-                    <td className="py-3.5 px-4">{r.sizeSqM} m²</td>
-                    <td className="py-3.5 px-4">{r.bedConfig.split('+')[0]}</td>
-                    <td className="py-3.5 px-4">{r.orientation}</td>
-                    <td className="py-3.5 px-4 font-semibold text-[#5E1622]">
-                      {formatRate(r.rateNpr)}
-                    </td>
-                    <td className="py-3.5 pl-4">
-                      <Link
-                        to={`/rooms/${r.slug}`}
-                        className="text-xs font-bold uppercase tracking-wider text-[#9C7228] hover:underline"
-                      >
-                        View Page →
-                      </Link>
-                    </td>
+            {/* Tablet & Desktop Table View */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[640px] text-sm">
+                <thead>
+                  <tr className="border-b-2 border-[#5E1622]/20 text-xs uppercase tracking-wider text-[#5E1622]">
+                    <th className="py-3 pr-4">Category</th>
+                    <th className="py-3 px-4">Space</th>
+                    <th className="py-3 px-4">Beds</th>
+                    <th className="py-3 px-4">Orientation</th>
+                    <th className="py-3 px-4">Direct Rate</th>
+                    <th className="py-3 pl-4">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#C89B45]/25">
+                  {roomsList.map((r) => (
+                    <tr key={r.id}>
+                      <td className="py-3.5 pr-4 font-bold text-[#5E1622]">{r.name}</td>
+                      <td className="py-3.5 px-4">{r.sizeSqM > 0 ? `${r.sizeSqM} m²` : '—'}</td>
+                      <td className="py-3.5 px-4">{r.bedConfig ? r.bedConfig.split('+')[0] : '—'}</td>
+                      <td className="py-3.5 px-4">{r.orientation || '—'}</td>
+                      <td className="py-3.5 px-4 font-semibold text-[#5E1622]">
+                        {r.rateNpr > 0 ? formatRate(r.rateNpr) : '—'}
+                      </td>
+                      <td className="py-3.5 pl-4">
+                        <Link
+                          to={`/rooms/${r.slug}`}
+                          className="text-xs font-bold uppercase tracking-wider text-[#9C7228] hover:underline"
+                        >
+                          View Page →
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        )}
       </div>
       </div>
 

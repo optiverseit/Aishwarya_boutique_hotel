@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Search, Users } from 'lucide-react';
-import { SearchQuery, StayPurpose } from '../types/hotel';
+import { SearchQuery } from '../types/hotel';
 import { addDaysIsoDate, getTodayIsoDate, validateDateRange } from '../utils/security';
+import { fetchRoomCategories, RoomCategoryOption } from '../api/roomsIntegration';
 
 interface StaySearchBarProps {
   searchQuery: SearchQuery;
@@ -11,14 +12,6 @@ interface StaySearchBarProps {
   ctaLabel?: string;
 }
 
-const PURPOSE_OPTIONS: { value: StayPurpose; label: string }[] = [
-  { value: 'all', label: 'All Stays' },
-  { value: 'pilgrimage', label: 'Pashupatinath Pilgrimage' },
-  { value: 'airport', label: 'Airport Transit (TIA)' },
-  { value: 'family', label: 'Family Sanctuary' },
-  { value: 'business', label: 'Corporate & Business' },
-];
-
 export const StaySearchBar: React.FC<StaySearchBarProps> = ({
   searchQuery,
   onSearchChange,
@@ -27,8 +20,19 @@ export const StaySearchBar: React.FC<StaySearchBarProps> = ({
   ctaLabel = 'Find Rooms',
 }) => {
   const [dateError, setDateError] = useState<string | undefined>();
+  const [categories, setCategories] = useState<RoomCategoryOption[]>([]);
   const todayIso = getTodayIsoDate();
   const isDark = variant === 'dark';
+
+  useEffect(() => {
+    let active = true;
+    fetchRoomCategories().then((cats) => {
+      if (active) setCategories(cats);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleCheckInChange = (nextCheckIn: string) => {
     setDateError(undefined);
@@ -189,14 +193,15 @@ export const StaySearchBar: React.FC<StaySearchBarProps> = ({
               onChange={(e) =>
                 onSearchChange({
                   ...searchQuery,
-                  purpose: e.target.value as StayPurpose,
+                  purpose: e.target.value,
                 })
               }
               className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-sm focus:outline-none ${selectCls}`}
             >
-              {PURPOSE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
+              <option value="all">All Rooms</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.slug}>
+                  {cat.name}
                 </option>
               ))}
             </select>
