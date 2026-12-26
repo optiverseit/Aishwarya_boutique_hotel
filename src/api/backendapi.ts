@@ -1,7 +1,8 @@
 // Backend API Configuration & Client for Aishwarya Boutique Hotel (Laravel Sanctum API)
 
 export const API_BASE_URL: string = (
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://127.0.0.1:8000/api'
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
+  'https://aishwariya-backend.onrender.com/api'
 ).replace(/\/+$/, '');
 
 const AUTH_TOKEN_STORAGE_KEY = 'abh_auth_token';
