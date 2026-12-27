@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { diningImages, hotelImages } from '../assets/images';
+import { hotelImages } from '../assets/images';
 import {
   CheckCircle2,
   ChevronDown,
@@ -54,8 +54,8 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
       title: 'Nepali Hospitality with Modern Comfort',
       subtitle: 'Comfortable Stay in Kathmandu',
       icon: Compass,
-      image: hotelImages.lobbySanctuary,
-      imageAlt: 'Warm brick arches and handcrafted reception inside Aishwarya Boutique Hotel',
+      image: hotelImages.bedroomDirect,
+      imageAlt: 'Clean modern bedroom inside Aishwarya Boutique Hotel',
       description:
         'Located in Pingalasthan, Gaushala, we bring together warm Nepali hospitality and modern comfort. Whether you are visiting Pashupatinath Temple or flying through Tribhuvan International Airport, you can count on a quiet rest, clean rooms, and clear direct-booking rates.',
       highlights: [
@@ -69,8 +69,8 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
       title: 'Helpful Care for Every Guest',
       subtitle: '24/7 Front Desk & Kitchen Support',
       icon: Target,
-      image: diningImages.saffron,
-      imageAlt: 'Aishwarya Kitchen culinary dining sanctuary in Kathmandu',
+      image: hotelImages.helpfulCare,
+      imageAlt: 'Helpful 24/7 front desk and dining care for every guest at Aishwarya Boutique Hotel',
       description:
         'Whether you are staying with family for an early temple visit, traveling for business, or arriving on a late-night flight, our front desk and Aishwarya Kitchen are ready to help around your schedule.',
       highlights: [
@@ -84,8 +84,8 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
       title: 'A Trusted Boutique Hotel in Kathmandu',
       subtitle: 'Honest Service & Guest Trust',
       icon: TrendingUp,
-      image: hotelImages.rooftopKathmandu,
-      imageAlt: 'Evening terrace horizon overlooking sacred Kathmandu',
+      image: hotelImages.trustedHotel,
+      imageAlt: 'Aishwarya Boutique Hotel Pvt. Ltd. — A Trusted Boutique Hotel in Kathmandu',
       description:
         `Guided by ${HOTEL_BRAND.investmentGroup}, we are growing ${HOTEL_BRAND.name} into one of Kathmandu’s most trusted hotels, known for friendly Nepali service, spotless rooms, and happy returning guests.`,
       highlights: [
@@ -121,14 +121,12 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden glass-ivory p-2.5">
-              <div className="h-[300px] sm:h-[400px] lg:h-[450px] rounded-2xl overflow-hidden">
-                <img
-                  src={hotelImages.lobbySanctuary}
-                  alt="Aishwarya Boutique Hotel lobby sanctuary"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="h-[300px] sm:h-[400px] lg:h-[450px] rounded-3xl overflow-hidden">
+              <img
+                src={hotelImages.aboutHero}
+                alt="Aishwarya Boutique Hotel Pvt. Ltd. in Pingalasthan, Gaushala, Kathmandu"
+                className="w-full h-full object-cover object-top"
+              />
             </div>
           </div>
         </div>
@@ -206,7 +204,7 @@ export const AboutPressPage: React.FC<AboutPressPageProps> = ({ onOpenInquiry })
                       <img
                         src={pillar.image}
                         alt={pillar.imageAlt}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
                         loading="lazy"
                       />
                     </div>

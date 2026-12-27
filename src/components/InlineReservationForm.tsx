@@ -84,6 +84,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailStatus, setEmailStatus] = useState<'sent' | 'fallback' | null>(null);
   const [submitted, setSubmitted] = useState<InquirySubmission | null>(null);
+  const [inquiryPopupOpen, setInquiryPopupOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -112,6 +113,14 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!inquiryPopupOpen) return undefined;
+    const timer = window.setTimeout(() => {
+      setInquiryPopupOpen(false);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [inquiryPopupOpen]);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -237,6 +246,58 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
       estimatedTotalNpr: estTotalNpr,
       submittedAt: new Date().toLocaleString(),
     };
+
+    if (isContact) {
+      setIsSubmitting(true);
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 6000);
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${HOTEL_BRAND.email}`, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `Direct Stay & Reservation Inquiry${cleanSubject ? `: ${cleanSubject}` : ''}`,
+            _cc: cleanEmail,
+            _template: 'table',
+            'Full Name': cleanName,
+            Email: cleanEmail,
+            'WhatsApp / Phone': `${countryCode} ${cleanPhone}`.trim(),
+            'Concierge Preferences': preferences.length ? preferences.join(', ') : 'None',
+            'Check-In': checkIn,
+            'Check-Out': checkOut,
+            ...(cleanSubject ? { Subject: cleanSubject } : {}),
+            Description: cleanNotes || 'None',
+          }),
+        });
+        if (!response.ok) {
+          throw new Error('Failed to send inquiry.');
+        }
+        setFullName('');
+        setEmail('');
+        setPhone('');
+        setSubject('');
+        setPreferences([]);
+        setSpecialNotes('');
+        setAcceptedTerms(false);
+        setInquiryPopupOpen(true);
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          setErrorMsg(
+            `Email service (${HOTEL_BRAND.email}) timed out. Please try again or email ${HOTEL_BRAND.email} directly.`
+          );
+        } else {
+          setErrorMsg('Unable to submit inquiry right now. Please try again.');
+        }
+      } finally {
+        window.clearTimeout(timeoutId);
+        setIsSubmitting(false);
+      }
+      return;
+    }
 
     const matchedApiRoom = apiRooms.find(
       (r) => r.id === activeRoom.id || r.slug === activeRoom.slug || r.name === activeRoom.name
@@ -423,7 +484,40 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <>
+      {inquiryPopupOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Inquiry submitted"
+          onClick={() => setInquiryPopupOpen(false)}
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-3xl bg-[#FAF5EE] border-2 border-[#C89B45]/60 p-6 sm:p-7 shadow-2xl text-center space-y-3"
+          >
+            <div className="w-12 h-12 rounded-full bg-emerald-600/15 text-emerald-700 mx-auto flex items-center justify-center">
+              <CheckCircle2 className="w-7 h-7" />
+            </div>
+            <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#5E1622]">
+              Inquiry Submitted
+            </h3>
+            <p className="text-sm text-[#2B1317]/85 leading-relaxed">
+              Your inquiry has been successfully submitted, our team will contact you soon. Thank You.
+            </p>
+            <button
+              type="button"
+              onClick={() => setInquiryPopupOpen(false)}
+              className="maroon-gold-btn px-6 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       <input
         type="text"
         tabIndex={-1}
@@ -768,6 +862,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           ? 'Send Inquiry'
           : 'Book'}
       </button>
-    </form>
+      </form>
+    </>
   );
 };
