@@ -52,34 +52,64 @@ export const RichMarkdown: React.FC<{ content: string }> = ({ content }) => {
   return (
     <div className="space-y-4 text-sm sm:text-base text-[#2B1317]/85 leading-relaxed">
       {blocks.map((block, idx) => {
-        if (block.startsWith('### ')) {
+        if (block.startsWith('###### ')) {
+          return (
+            <h6
+              key={idx}
+              className="text-xs sm:text-sm font-editorial font-semibold uppercase tracking-wider text-[#9C7228] pt-1"
+            >
+              {stripHeadingBold(block.slice(7))}
+            </h6>
+          );
+        }
+        if (block.startsWith('##### ')) {
+          return (
+            <h5
+              key={idx}
+              className="text-sm sm:text-base font-editorial font-bold text-[#7A1E2B] pt-1.5"
+            >
+              {stripHeadingBold(block.slice(6))}
+            </h5>
+          );
+        }
+        if (block.startsWith('#### ')) {
           return (
             <h4
               key={idx}
               className="text-base sm:text-lg font-editorial font-bold text-[#5E1622] pt-2"
             >
-              {stripHeadingBold(block.slice(4))}
+              {stripHeadingBold(block.slice(5))}
             </h4>
           );
         }
-        if (block.startsWith('## ')) {
+        if (block.startsWith('### ')) {
           return (
             <h3
               key={idx}
               className="text-lg sm:text-xl font-editorial font-bold text-[#5E1622] pt-2"
             >
-              {stripHeadingBold(block.slice(3))}
+              {stripHeadingBold(block.slice(4))}
             </h3>
+          );
+        }
+        if (block.startsWith('## ')) {
+          return (
+            <h2
+              key={idx}
+              className="text-xl sm:text-2xl font-editorial font-bold text-[#5E1622] pt-2"
+            >
+              {stripHeadingBold(block.slice(3))}
+            </h2>
           );
         }
         if (block.startsWith('# ')) {
           return (
-            <h2
+            <h1
               key={idx}
-              className="text-xl sm:text-2xl font-editorial font-bold text-[#5E1622] pt-1"
+              className="text-2xl sm:text-3xl font-editorial font-extrabold text-[#5E1622] pt-1"
             >
               {stripHeadingBold(block.slice(2))}
-            </h2>
+            </h1>
           );
         }
 

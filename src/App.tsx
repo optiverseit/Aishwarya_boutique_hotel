@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Currency, RoomCategory, SearchQuery, StayPurpose } from './types/hotel';
 import { NEARBY_LANDMARKS, ROOM_CATEGORIES } from './data/hotelData';
@@ -28,11 +28,74 @@ import { GalleryVideoPage } from './pages/GalleryVideoPage';
 import { AboutPressPage } from './pages/AboutPressPage';
 import { ContactInquiryPage } from './pages/ContactInquiryPage';
 
+const scrollPositions = new Map<string, number>();
+
 const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const { key, pathname } = location;
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
+    const saveScroll = () => {
+      const y = window.scrollY;
+      scrollPositions.set(key, y);
+      scrollPositions.set(pathname, y);
+    };
+    window.addEventListener('scroll', saveScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', saveScroll);
+    };
+  }, [key, pathname]);
+
+  useEffect(() => {
+    if (navigationType !== 'POP') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+
+    const savedY = scrollPositions.get(key) ?? scrollPositions.get(pathname) ?? 0;
+    if (savedY <= 0) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+
+    let cancelled = false;
+    const cancelOnUserScroll = () => {
+      cancelled = true;
+    };
+    window.addEventListener('wheel', cancelOnUserScroll, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelOnUserScroll, { passive: true, once: true });
+    window.addEventListener('keydown', cancelOnUserScroll, { passive: true, once: true });
+
+    const applyScroll = () => {
+      if (cancelled) return;
+      window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
+    };
+
+    requestAnimationFrame(applyScroll);
+    const observer = new ResizeObserver(() => {
+      if (cancelled) return;
+      applyScroll();
+      if (Math.abs(window.scrollY - savedY) <= 2) {
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body);
+
+    const timer = window.setTimeout(() => {
+      observer.disconnect();
+    }, 1000);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      window.clearTimeout(timer);
+      window.removeEventListener('wheel', cancelOnUserScroll);
+      window.removeEventListener('touchstart', cancelOnUserScroll);
+      window.removeEventListener('keydown', cancelOnUserScroll);
+    };
+  }, [key, pathname, navigationType]);
+
   return null;
 };
 

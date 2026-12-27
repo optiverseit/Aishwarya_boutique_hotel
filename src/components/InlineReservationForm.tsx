@@ -2,9 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ChevronDown,
-  Copy,
   MessageCircle,
-  Phone,
 } from 'lucide-react';
 import {
   Currency,
@@ -13,7 +11,8 @@ import {
   SearchQuery,
   StayPurpose,
 } from '../types/hotel';
-import { HOTEL_BRAND, ROOM_CATEGORIES } from '../data/hotelData';
+import { HOTEL_BRAND } from '../data/hotelData';
+import { fetchRoomsList } from '../api/roomsIntegration';
 import { COUNTRY_DIAL_CODES } from '../data/countryCodes';
 import {
   buildSafeWhatsAppUrl,
@@ -26,7 +25,7 @@ import {
   validatePhone,
 } from '../utils/security';
 import { convertNprToUsd, formatPriceFromNpr } from '../utils/currency';
-import { conciergePreferencesApi } from '../api/backendapi';
+import { ApiError, bookingsApi, conciergePreferencesApi } from '../api/backendapi';
 
 interface InlineReservationFormProps {
   searchQuery: SearchQuery;
@@ -39,6 +38,9 @@ interface InlineReservationFormProps {
   variant?: 'booking' | 'contact';
   lockedCategoryLabel?: string;
   lockedCategoryTitle?: string;
+  offerId?: string;
+  offerRateNpr?: number;
+  offerPriceSuffix?: string;
 }
 
 export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
@@ -52,6 +54,9 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   variant = 'booking',
   lockedCategoryLabel,
   lockedCategoryTitle,
+  offerId,
+  offerRateNpr,
+  offerPriceSuffix,
 }) => {
   const isContact = variant === 'contact';
   const [roomId, setRoomId] = useState(selectedRoom.id);
@@ -67,22 +72,24 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
   const [subject, setSubject] = useState('');
   const [countryCode, setCountryCode] = useState('+977');
   const [phone, setPhone] = useState('');
+  const [apiRooms, setApiRooms] = useState<RoomCategory[]>([]);
   const [preferenceOptions, setPreferenceOptions] = useState<string[]>([]);
   const [preferences, setPreferences] = useState<string[]>([]);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const prefsRef = useRef<HTMLDivElement>(null);
   const [specialNotes, setSpecialNotes] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [websiteTrap, setWebsiteTrap] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailStatus, setEmailStatus] = useState<'sent' | 'fallback' | null>(null);
   const [submitted, setSubmitted] = useState<InquirySubmission | null>(null);
-  const [copied, setCopied] = useState(false);
-
-  const HOTEL_BOOKING_EMAIL = 'amitkus012@gmail.com';
 
   useEffect(() => {
     let active = true;
+    fetchRoomsList().then(({ rooms: fetched }) => {
+      if (active && fetched.length > 0) setApiRooms(fetched);
+    });
     conciergePreferencesApi
       .index<{ data?: Array<{ title?: string; status?: string }> } | Array<{ title?: string; status?: string }>>()
       .then((res) => {
@@ -129,10 +136,26 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
     setPurpose(searchQuery.purpose);
   }, [searchQuery]);
 
-  const activeRoom = ROOM_CATEGORIES.find((r) => r.id === roomId) ?? ROOM_CATEGORIES[0];
+  const roomOptions = React.useMemo(() => {
+    if (apiRooms.length === 0) return [selectedRoom];
+    const hasSelected = apiRooms.some(
+      (r) => r.id === selectedRoom.id || r.slug === selectedRoom.slug
+    );
+    return hasSelected ? apiRooms : [selectedRoom, ...apiRooms];
+  }, [apiRooms, selectedRoom]);
+
+  const activeRoom =
+    roomOptions.find((r) => r.id === roomId) ??
+    roomOptions.find((r) => r.slug === selectedRoom.slug) ??
+    selectedRoom;
   const dateCheck = validateDateRange(checkIn, checkOut);
   const nights = dateCheck.valid ? dateCheck.nights : 1;
-  const estTotalNpr = activeRoom.rateNpr * nights * rooms;
+  const estTotalNpr =
+    offerRateNpr && offerRateNpr > 0
+      ? offerPriceSuffix === 'total stay' || offerPriceSuffix === 'per stay'
+        ? offerRateNpr * rooms
+        : offerRateNpr * nights * rooms
+      : activeRoom.rateNpr * nights * rooms;
   const estTotalUsd = convertNprToUsd(estTotalNpr, nprToUsdRate);
 
   const isDark = surface === 'dark';
@@ -184,6 +207,14 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
       setErrorMsg(dateCheck.error ?? 'Please choose valid check-in and check-out dates.');
       return;
     }
+    if (adults < 1 || rooms < 1) {
+      setErrorMsg('Please select at least 1 adult and 1 room.');
+      return;
+    }
+    if (!acceptedTerms) {
+      setErrorMsg('Please accept the Terms and Conditions to continue.');
+      return;
+    }
 
     const submission: InquirySubmission = {
       referenceCode: generateReferenceCode(),
@@ -207,73 +238,84 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
       submittedAt: new Date().toLocaleString(),
     };
 
+    const matchedApiRoom = apiRooms.find(
+      (r) => r.id === activeRoom.id || r.slug === activeRoom.slug || r.name === activeRoom.name
+    );
+    const resolvedRoomIdSource = matchedApiRoom?.id ?? activeRoom.id;
+    const numericRoomId = /^\d+$/.test(resolvedRoomIdSource)
+      ? Number(resolvedRoomIdSource)
+      : undefined;
+    const numericOfferId =
+      offerId && /^\d+$/.test(offerId) ? Number(offerId) : offerId || undefined;
+
     setIsSubmitting(true);
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${HOTEL_BOOKING_EMAIL}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: isContact
-            ? `Inquiry (${submission.referenceCode})${cleanSubject ? `: ${cleanSubject}` : ''}`
-            : `Booking Confirmation Request (${submission.referenceCode}): ${submission.roomName}`,
-          _cc: submission.email,
-          _template: 'table',
-          _autoresponse: `Namaste ${submission.fullName}, thank you for your booking request (${submission.referenceCode}) at Aishwarya Boutique Hotel Pvt. Ltd., Pingalasthan, Gaushala, Kathmandu. Room: ${submission.roomName} (${submission.checkIn} to ${submission.checkOut}, ${submission.nights} night(s)). Our reservations desk will confirm your stay shortly.`,
-          Reference: submission.referenceCode,
-          ...(cleanSubject ? { Subject: cleanSubject } : {}),
-          'Guest Name': submission.fullName,
-          email: submission.email,
-          'Phone / WhatsApp': `${submission.countryCode} ${submission.phone}`,
-          'Room / Package': lockedCategoryTitle
-            ? `${lockedCategoryTitle} (${submission.roomName})`
-            : submission.roomName,
-          'Check-In': submission.checkIn,
-          'Check-Out': submission.checkOut,
-          Nights: submission.nights,
-          Rooms: submission.rooms,
-          Guests: `${submission.adults} Adult(s), ${submission.children} Child(ren)`,
-          'Estimated Total': `NPR ${submission.estimatedTotalNpr.toLocaleString()} ($${submission.estimatedTotalUsd} USD)`,
-          Preferences: submission.preferences.length ? submission.preferences.join('; ') : 'None',
-          'Special Requests': submission.specialNotes || 'None',
-        }),
+      const apiRes = await bookingsApi.requestBooking<{
+        status?: boolean;
+        message?: string;
+        data?: {
+          booking_code?: string;
+          reference_code?: string;
+          booking_reference?: string;
+          id?: number | string;
+        };
+      }>({
+        ...(numericRoomId !== undefined ? { room_id: numericRoomId } : {}),
+        ...(numericOfferId !== undefined ? { offer_id: numericOfferId } : {}),
+        check_in: checkIn,
+        check_out: checkOut,
+        adults,
+        children,
+        number_of_rooms: rooms,
+        total_amount: estTotalNpr,
+        currency: 'NPR',
+        full_name: cleanName,
+        email: cleanEmail,
+        phone: `${countryCode} ${cleanPhone}`.trim(),
+        ...(cleanSubject ? { subject: cleanSubject } : {}),
+        ...(preferences.length ? { concierge_preferences: preferences } : {}),
+        ...(cleanNotes ? { special_requests: cleanNotes } : {}),
       });
-      setEmailStatus(response.ok ? 'sent' : 'fallback');
-    } catch {
-      setEmailStatus('fallback');
+
+      const fallbackHotelRef = apiRes?.data?.id
+        ? `ABH-${checkIn.replace(/-/g, '')}-${String(apiRes.data.id).padStart(4, '0')}`
+        : '';
+      const serverRef =
+        apiRes?.data?.booking_code ||
+        apiRes?.data?.reference_code ||
+        apiRes?.data?.booking_reference ||
+        fallbackHotelRef;
+      if (serverRef) {
+        submission.referenceCode = serverRef;
+      }
+      setEmailStatus('sent');
+      setSubmitted(submission);
+    } catch (err) {
+      if (err instanceof ApiError && err.message) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg('Unable to submit booking request right now. Please try again.');
+      }
     } finally {
       setIsSubmitting(false);
-      setSubmitted(submission);
     }
   };
 
   const formatSummaryText = (s: InquirySubmission) =>
     [
       'Namaste Aishwarya Boutique Hotel Reservations,',
-      `Ref: ${s.referenceCode}`,
+      `Reference No.: ${s.referenceCode}`,
+      'Status: Booking Pending',
       `Guest: ${s.fullName} (${s.countryCode} ${s.phone} | ${s.email})`,
-      `Room: ${s.roomName} × ${s.rooms} room(s)`,
+      `Room / Package: ${lockedCategoryTitle || s.roomName} × ${s.rooms}`,
       `Stay: ${s.checkIn} to ${s.checkOut} (${s.nights} night(s))`,
       `Guests: ${s.adults} Adult(s), ${s.children} Child(ren)`,
-      `Est. Direct Rate: $${s.estimatedTotalUsd} USD / NPR ${s.estimatedTotalNpr.toLocaleString()}`,
+      `Total Price: NPR ${s.estimatedTotalNpr.toLocaleString()}`,
       s.preferences.length ? `Preferences: ${s.preferences.join('; ')}` : '',
       s.specialNotes ? `Notes: ${s.specialNotes}` : '',
     ]
       .filter(Boolean)
       .join('\n');
-
-  const handleCopyBrief = async () => {
-    if (!submitted) return;
-    try {
-      await navigator.clipboard.writeText(formatSummaryText(submitted));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   if (submitted) {
     return (
@@ -286,102 +328,96 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           }`}
         >
           <div className="flex items-center gap-2 font-semibold text-sm">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            {emailStatus === 'sent' ? 'Booking Confirmation Sent' : 'Booking Request Ready'}
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            {emailStatus === 'sent'
+              ? isContact
+                ? 'Inquiry Successfully Sent'
+                : 'Booking Request Successfully Sent'
+              : 'Booking Request Ready'}
           </div>
           <div className="text-xs">
-            Reference ID:{' '}
+            Reference No.:{' '}
             <strong className="font-mono text-sm underline">{submitted.referenceCode}</strong>
           </div>
-          <p className="text-xs opacity-85">
-            {emailStatus === 'sent'
-              ? `Sent to ${HOTEL_BOOKING_EMAIL} for confirmation, with a copy to ${submitted.email}.`
-              : `Email ${HOTEL_BOOKING_EMAIL} (with a copy to ${submitted.email}) or send via WhatsApp below.`}
+          <p className="text-xs opacity-90">
+            {isContact
+              ? 'Inquiry successfully sent. Our team will contact you soon.'
+              : 'Booking request successfully sent. Our team will contact you soon.'}
           </p>
         </div>
 
         <div className="rounded-2xl glass-maroon text-[#FAF5EE] p-5 space-y-2 text-xs sm:text-sm">
           <div className="flex justify-between gap-2">
-            <span className="text-[#EADBC8]/70">Guest</span>
-            <span className="font-medium">{submitted.fullName}</span>
+            <span className="text-[#EADBC8]/70">Reference No.</span>
+            <span className="font-mono font-semibold text-[#F2DFB0]">{submitted.referenceCode}</span>
           </div>
           <div className="flex justify-between gap-2">
-            <span className="text-[#EADBC8]/70">Room</span>
-            <span className="text-[#F2DFB0] font-medium">
-              {submitted.roomName} × {submitted.rooms}
+            <span className="text-[#EADBC8]/70">Guest</span>
+            <span className="font-medium text-right">{submitted.fullName}</span>
+          </div>
+          <div className="flex justify-between gap-2">
+            <span className="text-[#EADBC8]/70">Email</span>
+            <span className="font-medium text-right break-all">{submitted.email}</span>
+          </div>
+          <div className="flex justify-between gap-2">
+            <span className="text-[#EADBC8]/70">Phone / WhatsApp</span>
+            <span className="font-medium text-right">
+              {submitted.countryCode} {submitted.phone}
+            </span>
+          </div>
+          <div className="flex justify-between gap-2">
+            <span className="text-[#EADBC8]/70">Room / Package</span>
+            <span className="text-[#F2DFB0] font-medium text-right">
+              {lockedCategoryTitle || submitted.roomName} × {submitted.rooms}
             </span>
           </div>
           <div className="flex justify-between gap-2">
             <span className="text-[#EADBC8]/70">Dates</span>
-            <span>
-              {submitted.checkIn} → {submitted.checkOut} ({submitted.nights}N)
+            <span className="text-right">
+              {submitted.checkIn} → {submitted.checkOut} ({submitted.nights} Night
+              {submitted.nights > 1 ? 's' : ''})
             </span>
+          </div>
+          <div className="flex justify-between gap-2">
+            <span className="text-[#EADBC8]/70">Guests</span>
+            <span className="text-right">
+              {submitted.adults} Adult{submitted.adults > 1 ? 's' : ''}
+              {submitted.children > 0 ? `, ${submitted.children} Child(ren)` : ''}
+            </span>
+          </div>
+          {submitted.preferences.length > 0 && (
+            <div className="flex justify-between gap-2">
+              <span className="text-[#EADBC8]/70 shrink-0">Preferences</span>
+              <span className="text-right">{submitted.preferences.join(', ')}</span>
+            </div>
+          )}
+          {submitted.specialNotes && (
+            <div className="flex justify-between gap-2">
+              <span className="text-[#EADBC8]/70 shrink-0">Notes</span>
+              <span className="text-right">{submitted.specialNotes}</span>
+            </div>
+          )}
+          <div className="flex justify-between gap-2">
+            <span className="text-[#EADBC8]/70">Status</span>
+            <span className="font-semibold text-amber-300">Booking Pending</span>
           </div>
           <div className="flex justify-between gap-2 pt-2 border-t border-white/10">
             <span className="text-[#EADBC8]/70">Est. Direct Total</span>
             <span className="text-[#F2DFB0] font-bold">
-              ${submitted.estimatedTotalUsd.toLocaleString()} / NPR{' '}
-              {submitted.estimatedTotalNpr.toLocaleString()}
+              NPR {submitted.estimatedTotalNpr.toLocaleString()}
             </span>
           </div>
         </div>
 
-        <div className="space-y-2.5">
-          <a
-            href={`mailto:${HOTEL_BOOKING_EMAIL}?cc=${encodeURIComponent(submitted.email)}&subject=${encodeURIComponent(
-              `Booking Confirmation (${submitted.referenceCode}) - ${submitted.roomName}`
-            )}&body=${encodeURIComponent(formatSummaryText(submitted))}`}
-            className="w-full maroon-gold-btn py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
-          >
-            Send Copy via Email App
-          </a>
-
-          <a
-            href={buildSafeWhatsAppUrl(HOTEL_BRAND.phoneDigits, formatSummaryText(submitted))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full gold-gradient-btn py-3.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Send via WhatsApp ({HOTEL_BRAND.phoneDisplay})
-          </a>
-
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={handleCopyBrief}
-              className={`py-2.5 rounded-xl border text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer ${
-                isDark
-                  ? 'border-[#DFBA6E]/35 text-[#FAF5EE]'
-                  : 'border-[#5E1622]/30 text-[#5E1622] bg-white'
-              }`}
-            >
-              <Copy className="w-4 h-4" />
-              {copied ? 'Copied!' : 'Copy Brief'}
-            </button>
-            <a
-              href={`tel:+${HOTEL_BRAND.phoneDigits}`}
-              className={`py-2.5 rounded-xl border text-xs sm:text-sm inline-flex items-center justify-center gap-2 ${
-                isDark
-                  ? 'border-[#DFBA6E]/35 text-[#FAF5EE]'
-                  : 'border-[#5E1622]/30 text-[#5E1622] bg-white'
-              }`}
-            >
-              <Phone className="w-4 h-4" />
-              Call Front Desk
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setSubmitted(null)}
-            className={`w-full py-2 text-xs font-medium hover:underline cursor-pointer ${
-              isDark ? 'text-[#DFBA6E]' : 'text-[#7A1E2B]'
-            }`}
-          >
-            ← Edit Inquiry Details
-          </button>
-        </div>
+        <a
+          href={buildSafeWhatsAppUrl(HOTEL_BRAND.phoneDigits, formatSummaryText(submitted))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full gold-gradient-btn py-3.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
+        >
+          <MessageCircle className="w-4 h-4" />
+          Send via WhatsApp ({HOTEL_BRAND.phoneDisplay})
+        </a>
       </div>
     );
   }
@@ -414,7 +450,7 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
                 onChange={(e) => setRoomId(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl bg-[#24090F] border border-[#DFBA6E]/30 text-sm text-[#FAF5EE]"
               >
-                {ROOM_CATEGORIES.map((r) => (
+                {roomOptions.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.name} - {formatPriceFromNpr(r.rateNpr, currency, nprToUsdRate)}/night
                   </option>
@@ -691,6 +727,21 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           onChange={(e) => setSpecialNotes(e.target.value)}
           className={`w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none ${inputCls}`}
         />
+      </div>
+
+      <div>
+        <label className="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer select-none">
+          <input
+            type="checkbox"
+            required
+            checked={acceptedTerms}
+            onChange={(e) => setAcceptedTerms(e.target.checked)}
+            className="mt-0.5 w-4 h-4 rounded accent-[#5E1622] cursor-pointer shrink-0"
+          />
+          <span className={isDark ? 'text-[#EADBC8]' : 'text-[#2B1317]/85'}>
+            I accept the <span className="font-semibold text-[#5E1622] dark:text-[#DFBA6E]">Terms and Conditions</span> *
+          </span>
+        </label>
       </div>
 
       {errorMsg && (

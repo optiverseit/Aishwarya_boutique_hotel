@@ -74,12 +74,12 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
                 </button>
               </div>
 
-              <div className="hidden sm:block absolute bottom-9 inset-x-4">
-                <div className="glass-maroon px-4 py-3 rounded-2xl max-w-xl">
+              <div className="hidden sm:flex justify-end absolute bottom-9 inset-x-4 pointer-events-none">
+                <div className="glass-maroon px-4 py-3 rounded-2xl max-w-[240px] w-full pointer-events-auto">
                   <div className="text-[11px] uppercase tracking-[0.16em] text-[#DFBA6E]">
                     {activeFrame.timestamp}
                   </div>
-                  <p className="text-sm sm:text-base text-[#FCF8F2] font-medium mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#FCF8F2] font-medium mt-1 leading-snug">
                     {activeFrame.caption}
                   </p>
                 </div>

@@ -325,6 +325,9 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
           nprToUsdRate={nprToUsdRate}
           lockedCategoryLabel="Selected Offer Package"
           lockedCategoryTitle={`${offer.title} (${recommendedRoom.name})`}
+          offerId={offer.id}
+          offerRateNpr={offer.baseNpr}
+          offerPriceSuffix={offer.priceSuffix}
         />
       )}
     </div>

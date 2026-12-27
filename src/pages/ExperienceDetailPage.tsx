@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, Landmark, MapPin } from 'lucide-react';
 import { Currency, SearchQuery } from '../types/hotel';
 import { NEARBY_LANDMARKS, ROOM_CATEGORIES } from '../data/hotelData';
 import { InlineReservationForm } from '../components/InlineReservationForm';
+import { RichMarkdown } from '../components/RichMarkdown';
 
 interface ExperienceDetailPageProps {
   currency: Currency;
@@ -73,9 +74,13 @@ export const ExperienceDetailPage: React.FC<ExperienceDetailPageProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-3 text-sm sm:text-base text-[#2B1317]/85 leading-relaxed">
-                <p>{item.description}</p>
-                <p>{item.detailedGuide}</p>
+              <div className="space-y-4">
+                <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed text-justify">
+                  {item.description}
+                </p>
+                <div className="pt-3 border-t border-[#C89B45]/25">
+                  <RichMarkdown content={item.detailedGuide} />
+                </div>
               </div>
 
               <div>
