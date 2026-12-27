@@ -82,7 +82,7 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
     );
   }
 
-  if (!offer) {
+  if (!offer || getAvailableOffers([offer]).length === 0) {
     return (
       <div className="pt-32 pb-20 px-5 sm:px-10 bg-[#FAF5EE] text-[#2B1317] min-h-[60vh]">
         <div className="max-w-[960px] mx-auto rounded-3xl glass-ivory p-10 text-center space-y-4 border border-[#C89B45]/40">
@@ -325,6 +325,9 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
           nprToUsdRate={nprToUsdRate}
           lockedCategoryLabel="Selected Offer Package"
           lockedCategoryTitle={`${offer.title} (${recommendedRoom.name})`}
+          offerId={offer.id}
+          offerRateNpr={offer.baseNpr}
+          offerPriceSuffix={offer.priceSuffix}
         />
       )}
     </div>

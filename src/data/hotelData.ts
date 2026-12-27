@@ -391,28 +391,28 @@ export const DINING_EXPERIENCES: DiningExperience[] = [
 export const VIDEO_REELS: VideoReel[] = [
   {
     id: 'reel-sanctuary',
-    title: 'Inside Aishwarya: The Grand Opening Film',
+    title: 'Inside Aishwarya Boutique Hotel',
     subtitle: '42 Boutique Rooms • Pingalasthan, Gaushala',
-    category: 'Brand Film',
+    category: 'Hotel Tour',
     duration: '0:45',
     badge: 'Flagship Showcase',
     description:
-      'Step past the illuminated brick arches of our Pingalasthan entrance into a serene boutique sanctuary created by Aishwarya Investment Group.',
+      'Welcome to Aishwarya Boutique Hotel in Pingalasthan, Gaushala — a clean, peaceful 42-room hotel built by Aishwarya Investment Group.',
     frames: [
       {
-        image: hotelImages.heroExterior,
-        caption: 'Warmly lit brick-and-ivory hotel entrance at dusk in Gaushala',
-        timestamp: 'Arrival',
+        image: hotelImages.bedroomShowcase,
+        caption: 'Traditional Nepali wood and brick reception desk to welcome you',
+        timestamp: 'Reception',
       },
       {
-        image: hotelImages.lobbySanctuary,
-        caption: 'Warm brick-arch lobby & welcoming reception desk',
+        image: hotelImages.lobbyRoom,
+        caption: 'Comfortable seating area with Nepali wood carvings and brick walls',
         timestamp: 'The Lobby',
       },
       {
-        image: roomImages.royal,
-        caption: '42 quiet, comfortable rooms & signature suites',
-        timestamp: 'Suites',
+        image: hotelImages.hotelShowcase,
+        caption: 'Our hotel building in Pingalasthan, Gaushala, Kathmandu',
+        timestamp: 'Hotel Building',
       },
     ],
   },
@@ -424,22 +424,22 @@ export const VIDEO_REELS: VideoReel[] = [
     duration: '0:52',
     badge: 'Virtual Tour',
     description:
-      'Explore acoustic courtyard comfort, carved wood details, travertine baths, and plush maroon-and-gold bedding crafted for restorative sleep.',
+      'See our quiet, clean rooms with comfortable beds, carved wood details, and modern bathrooms for a good night’s sleep.',
     frames: [
       {
-        image: roomImages.royal,
-        caption: 'Aishwarya Royal Corner Suite: signature teak & royal maroon accents',
+        image: hotelImages.brightTwinRoom,
+        caption: 'Bright twin-bed room with plenty of space for work and rest',
+        timestamp: 'Twin Room',
+      },
+      {
+        image: hotelImages.luxuryBedroom,
+        caption: 'Comfortable king-bed suite with Nepali wood and brick details',
         timestamp: 'Royal Suite',
       },
       {
-        image: roomImages.deluxe,
-        caption: 'Executive Twin & Deluxe rooms built for work and rest',
-        timestamp: 'Deluxe & Twin',
-      },
-      {
-        image: roomImages.bathroom,
-        caption: 'Modern marble & rain-shower bathrooms in every room',
-        timestamp: 'Ensuite Bath',
+        image: hotelImages.warmBedroom,
+        caption: 'Warm, quiet room designed for a relaxing stay',
+        timestamp: 'Contemporary Room',
       },
     ],
   },
@@ -451,17 +451,17 @@ export const VIDEO_REELS: VideoReel[] = [
     duration: '0:38',
     badge: 'Dining',
     description:
-      'From comforting Himalayan thalis and pure-vegetarian temple meals to rich North Indian classics and international breakfast spreads.',
+      'Enjoy freshly cooked Nepali thalis, pure vegetarian (no-onion, no-garlic) Sattvic meals, non-veg dishes, and international favorites.',
     frames: [
       {
-        image: diningImages.saffron,
-        caption: 'Intimate maroon-and-brass dining room crafted for relaxed meals',
+        image: diningImages.restaurantInterior,
+        caption: 'Warm, comfortable dining hall for fresh meals with family and friends',
         timestamp: 'Dining Hall',
       },
       {
-        image: hotelImages.rooftopKathmandu,
-        caption: 'Evening tea & rooftop views across Kathmandu',
-        timestamp: 'Terrace Lounge',
+        image: diningImages.livingRoom,
+        caption: 'Relaxed dining and lounge seating at Aishwarya Kitchen',
+        timestamp: 'Dining Lounge',
       },
     ],
   },
@@ -473,23 +473,77 @@ export const VIDEO_REELS: VideoReel[] = [
     duration: '0:40',
     badge: 'Location',
     description:
-      'Wake moments from morning aarti at Pashupatinath Temple while enjoying effortless 5-minute access to Tribhuvan International Airport.',
+      'Stay just a 4–5 minute walk from Pashupatinath Temple and a 5–7 minute drive from Tribhuvan International Airport.',
     frames: [
       {
-        image: hotelImages.rooftopKathmandu,
-        caption: 'Golden temple spires & Himalayan twilight from Pingalasthan',
-        timestamp: 'Sacred Horizon',
+        image: hotelImages.pashupatinathCard,
+        caption: 'Walk 4–5 minutes from our hotel to Pashupatinath Temple',
+        timestamp: 'Pashupatinath',
       },
       {
-        image: hotelImages.heroExterior,
-        caption: 'Your peaceful arrival sanctuary just 1.5 km from TIA Airport',
-        timestamp: 'Effortless Arrival',
+        image: hotelImages.rooftopKathmandu,
+        caption: 'Evening views across Kathmandu, 5–7 minutes from TIA Airport',
+        timestamp: 'City Views',
+      },
+      {
+        image: hotelImages.nepalAirport,
+        caption: '5–7 minute drive to Tribhuvan International Airport (TIA)',
+        timestamp: 'TIA Airport',
       },
     ],
   },
 ];
 
 export const NEARBY_LANDMARKS: LandmarkItem[] = [
+  {
+    id: 'airport-transit-city-views',
+    slug: 'airport-transit-city-views',
+    name: 'Airport Transit & City Views',
+    nepaliName: 'विमानस्थल ट्रान्जिट र काठमाडौँ दृश्य',
+    distance: '~1.5 km to TIA',
+    driveOrWalk: '5–7 min drive',
+    category: 'Transit',
+    image: hotelImages.rooftopKathmandu,
+    description:
+      'Stay 5–7 minutes from Tribhuvan International Airport while enjoying peaceful Kathmandu sunset views and quick access to Boudhanath Stupa and historic squares.',
+    detailedGuide: `# Easy Airport Access & Peaceful Kathmandu Views
+
+Staying at **Aishwarya Boutique Hotel** in Pingalasthan, Gaushala gives you the best of both worlds: a *5-to-7-minute drive* to **Tribhuvan International Airport (TIA)** and calm views over Kathmandu’s temples and hills.
+
+## Smooth Arrivals, Departures & Sightseeing
+
+*Save travel time in the city and spend more time relaxing or exploring.*
+
+1. **Quick Airport Transfers (5–7 Min Drive):** Reach both the Domestic and International terminals easily without sitting in long cross-city traffic.
+2. **Peaceful Sunset Views:** Relax after your flight with golden-hour views across Gaushala, nearby temple rooftops, and the surrounding Kathmandu Valley hills.
+3. **Easy Heritage Trips:** Take short drives to **Boudhanath Stupa (10–12 min)**, **Durbar Marg (15 min)**, and **Patan Durbar Square (20 min)**.
+
+### Why Travelers Love This Location
+
+- **Close to TIA Airport:** About *1.5 km* from the airport gates, ideal for early mountain flights and late-night arrivals.
+- **24/7 Front Desk Help:** Our reception team is open *24 hours a day* to help with check-in, flight timing, and local taxi or car arrangements.
+- **Fresh Dining Anytime:** Enjoy freshly cooked **Nepali, Indian, continental, pure Sattvic, and non-veg meals** at **Aishwarya Kitchen**.
+
+#### Helpful Transit & Sightseeing Notes
+
+*Plan your flight and Kathmandu city tour smoothly from one central base.*
+
+- Share your flight number and arrival time in our booking form so we can coordinate your arrival smoothly.
+- Pair a short morning walk to **Pashupatinath Temple** with an afternoon drive to **Boudhanath Stupa** before your onward flight.
+
+##### Recommended Room for Transit & City Stays
+
+Choose our **Executive Twin & Business** or **Deluxe Heritage Room** for quiet double-glazed windows, comfortable beds, and fast Wi-Fi.
+
+###### 24/7 Front Desk & Travel Help — +977 985-1407219`,
+    bestTimeToVisit: '24/7 Airport Transit • Sunset Views 17:00 – 18:30 PM',
+    conciergeTips: [
+      'Share your flight number in the inquiry form for smooth 24/7 check-in coordination.',
+      'Ask our front desk for reliable local taxi or half-day Kathmandu sightseeing car hire.',
+      'Enjoy a quiet rest before early 6:00 AM Lukla, Pokhara, or international flights.',
+    ],
+    recommendedRoomId: 'executive-twin-business',
+  },
   {
     id: 'pashupatinath',
     slug: 'pashupatinath-temple-sanctuary',
@@ -498,11 +552,39 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     distance: '~400 meters',
     driveOrWalk: '4–5 min walk',
     category: 'Sacred',
-    image: hotelImages.rooftopKathmandu,
+    image: hotelImages.pashupatinathDetail,
     description:
       'UNESCO World Heritage Hindu shrine on the Bagmati River. Ideal for early-morning Darshan, Sandhya Aarti, and spiritual retreats.',
-    detailedGuide:
-      'Staying in Pingalasthan places you within an effortless 4-to-5-minute walk of the sacred Pashupatinath Temple complex. Guests can attend 5:00 AM morning Abhishekam or evening Bagmati Sandhya Aarti on foot and return directly to quiet comfort without navigating taxi congestion.',
+    detailedGuide: `# Temple Visit Just Steps from Our Hotel
+
+Staying at **Aishwarya Boutique Hotel** puts you just a *4-to-5-minute walk* from **Pashupatinath Temple** on the banks of the Bagmati River.
+
+## Morning Darshan & Evening Aarti
+
+*Visit the temple peacefully without morning traffic or taxi delays.*
+
+1. **Morning Prayers (05:00 – 07:30 AM):** Walk from our hotel in Pingalasthan before sunrise to join the morning prayers and temple visit.
+2. **Evening Bagmati Aarti (18:00 – 19:30 PM):** Watch the evening lamp ceremony by the Bagmati River and walk back to the hotel in a few minutes.
+3. **Quiet Rest:** Return directly to a quiet, comfortable room and warm Nepali hospitality.
+
+### Good to Know for Guests
+
+- **Easy Walking Distance:** About *400 meters* along the Gaushala–Pingalasthan road.
+- **Fresh Meals:** Enjoy freshly cooked **pure vegetarian (no-onion, no-garlic)** Sattvic meals, non-veg dishes, or traditional Nepali thalis at **Aishwarya Kitchen**.
+- **Great for Everyone:** Comfortable for families, senior citizens, solo visitors, and international guests.
+
+#### Simple Temple Rules
+
+*Wear modest, respectful clothing when visiting the temple area.*
+
+- Leather items and cameras are not allowed inside the main inner temple yard; ask our front desk if you need help storing items before you go.
+- Non-Hindu visitors can view the main temple roof and golden top clearly from the open terraces across the Bagmati River.
+
+##### Recommended Room for Your Visit
+
+Stay in our **Quiet Courtyard** wing or **Pashupati Family Sanctuary** for a peaceful night's sleep before early morning prayers.
+
+###### Front Desk Support — Open 24/7`,
     bestTimeToVisit: '05:00 – 07:30 AM (Morning Darshan) & 18:00 – 19:30 PM (Bagmati Evening Aarti)',
     conciergeTips: [
       'Ask our front desk for morning shoe-storage & temple gate walking directions.',
@@ -522,8 +604,33 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     image: hotelImages.heroExterior,
     description:
       'Seamless access for domestic and international flyers, late-night arrivals, and stress-free morning departures without city-center gridlock.',
-    detailedGuide:
-      'Avoid 45-minute cross-city Kathmandu traffic jams before early mountain flights or late international arrivals. Aishwarya Boutique Hotel sits just 1.5 km from both Domestic and International terminals.',
+    detailedGuide: `# Quick 5–7 Minute Drive to the Airport
+
+Skip long Kathmandu traffic jams before early morning flights or after late-night arrivals. **Aishwarya Boutique Hotel** is only *~1.5 km* from both the **Domestic** and **International** terminals of Tribhuvan International Airport (TIA).
+
+## Made for Transit, Business & Early Flights
+
+*Rest well between flights with 24/7 front desk help.*
+
+1. **Before You Arrive:** Share your flight number and arrival time in our booking form so our 24/7 team can get your room ready.
+2. **Quiet Sleep Anytime:** Enjoy quiet double-glazed windows, thick curtains, and fast Wi-Fi in all 42 rooms.
+3. **Early Morning Flights:** Easy check-out support for *6:00 AM Lukla, Pokhara, or mountain flights*.
+
+### Why Flyers Choose Us
+
+- **Close to the Terminal:** Just *5–7 minutes* by car depending on road traffic.
+- **Fresh Food:** Freshly cooked Nepali, Indian, continental, **pure Sattvic**, and non-veg meals at Aishwarya Kitchen.
+- **Work Friendly:** Comfortable desks and fast Wi-Fi for business guests.
+
+#### Check-In & Bag Help
+
+*Standard check-in is 2:00 PM NPT and check-out is 12:00 PM NPT, with helpful transit support when needed.*
+
+##### Recommended Room Choice
+
+Choose our **Executive Twin & Business** or **Deluxe Heritage Room** for a quiet rest before or after your flight.
+
+###### 24/7 Pingalasthan Front Desk — +977 985-1407219`,
     bestTimeToVisit: '24/7 Front Desk & Flight-Aligned Transit Coordination',
     conciergeTips: [
       'Share your flight number in our Reservation Inquiry form for arrival coordination.',
@@ -543,8 +650,32 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     image: hotelImages.rooftopKathmandu,
     description:
       'One of the largest spherical stupas in the world and the vibrant heart of Tibetan Buddhist culture in Kathmandu.',
-    detailedGuide:
-      'A short 10-minute ride northeast from Gaushala leads straight to the whitewashed dome and prayer-flag-draped Kora of Boudhanath, ideal for an afternoon kora walk, butter-lamp lighting, and rooftop monastery views.',
+    detailedGuide: `# Famous Buddhist Stupa 10 Minutes Away
+
+A short *10-to-12-minute drive* from Gaushala takes you straight to the large white dome and colorful prayer flags of **Boudhanath Stupa**, a UNESCO World Heritage site.
+
+## Evening Walk & Monastery Views
+
+*Enjoy one of the world’s largest stupas at an easy pace.*
+
+1. **Walk Around the Stupa:** Join locals and visitors walking clockwise around the wide circle and spinning prayer wheels.
+2. **Evening Lamps:** Visit in the late afternoon (*16:00 – 18:30 PM*) when butter lamps are lit and monks chant inside nearby monasteries.
+3. **Local Shops & Cafes:** Browse traditional painting shops, handmade crafts, and rooftop cafes around the plaza.
+
+### Trip Planning Tips
+
+- **Distance from Hotel:** About *3.2 km* via the Chabahil–Boudha road.
+- **Full Day Plan:** Easily visit **Pashupatinath Temple in the morning** and **Boudhanath Stupa in the afternoon**.
+
+#### Respectful Visiting Tips
+
+*Walk clockwise around the stupa and ask before taking photos inside prayer rooms.*
+
+##### Dinner Back at the Hotel
+
+Return to Aishwarya Kitchen for a warm Nepali dinner or evening tea after your visit.
+
+###### Front Desk Car Hire Help Available on Request`,
     bestTimeToVisit: '16:00 – 18:30 PM (Golden Hour Kora & Butter Lamps)',
     conciergeTips: [
       'Pair a morning Pashupatinath walk with an afternoon Boudhanath heritage circuit.',
@@ -563,8 +694,32 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     image: roomImages.family,
     description:
       'Revered Shakti Peeth temple tucked beside the Bagmati forest grove just beyond Pashupatinath.',
-    detailedGuide:
-      'Connected directly via the scenic forested Sleshmantak path behind Pashupatinath, Guhyeshwari Temple is an essential pilgrimage stop for Shakti devotees visiting Kathmandu.',
+    detailedGuide: `# Peaceful Temple Walk Behind Pashupatinath
+
+Following the quiet tree-lined **Sleshmantak** path behind Pashupatinath brings you to **Guhyeshwari Shakti Peeth** (*~950 meters* / *10-minute walk*), one of Nepal's most important Shakti temples.
+
+## Morning Walk Through the Forest Path
+
+*Visit two famous temples in one easy morning walk.*
+
+1. **Start Early:** Begin with a morning visit to **Pashupatinath Temple**, just 4–5 minutes from our hotel.
+2. **Walk the Shaded Path:** Follow the stone steps through the quiet forest path toward the riverside temple.
+3. **Return for Breakfast:** Offer your prayers at Guhyeshwari and walk back to Pingalasthan for a fresh hot breakfast.
+
+### Helpful Information
+
+- **Best Time:** *06:00 – 10:00 AM* is calm, cool, and less crowded.
+- **Pure Veg Meals:** Pure **Sattvic (no-onion, no-garlic)** meals can be prepared on request at our kitchen.
+
+#### Simple Tips
+
+*Carry only what you need and wear easy slip-off shoes for temple yards.*
+
+##### Best Room for Families
+
+Our **Pashupati Family Sanctuary** gives families and groups plenty of space to relax.
+
+###### Walking Directions Available 24/7 at Reception`,
     bestTimeToVisit: '06:00 – 10:00 AM',
     conciergeTips: [
       'Walkable alongside your Pashupatinath Darshan circuit in one serene morning.',
@@ -583,8 +738,32 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     image: hotelImages.lobbySanctuary,
     description:
       'Kathmandu’s premier boulevard for corporate meetings, boutiques, embassies, and Narayanhiti Palace Museum.',
-    detailedGuide:
-      'Stay close to the airport while keeping quick 15-minute access to Kathmandu’s financial, diplomatic, and corporate district along Durbar Marg and Kamaladi.',
+    detailedGuide: `# Central Kathmandu’s Business & Museum Street
+
+Stay close to the airport while still being only a *15-minute drive* (*~4.3 km*) from **Durbar Marg**, Narayanhiti Palace Museum, and central Kathmandu’s main office area.
+
+## Easy Work Access & Quiet Evening Rest
+
+*Get your work done in the city and come back to a peaceful hotel.*
+
+1. **Office & Embassy Access:** Quick drive to offices and banks in Kamaladi, Hattisar, and Durbar Marg.
+2. **Palace Museum:** Visit Narayanhiti Palace Museum to learn about Nepal’s modern royal history.
+3. **Quiet Night’s Sleep:** Leave the busy city noise behind and enjoy fresh food and a calm room at Aishwarya Boutique Hotel.
+
+### Good for Business Guests
+
+- **Fast Wi-Fi:** Reliable internet for online meetings and daily work.
+- **Room Work Desks:** Clean desks and good lighting in Executive and Deluxe rooms.
+
+#### Best Visiting Hours
+
+*10:00 AM – 19:00 PM* for office meetings, museum visits, and shopping.
+
+##### Recommended Business Room
+
+Choose our **Executive Twin & Business** room for work trips or twin beds.
+
+###### Direct Corporate & Group Bookings Welcome`,
     bestTimeToVisit: '10:00 AM – 19:00 PM',
     conciergeTips: [
       'Enjoy quiet business work desks and fiber Wi-Fi back at the hotel.',
@@ -603,8 +782,32 @@ export const NEARBY_LANDMARKS: LandmarkItem[] = [
     image: roomImages.royal,
     description:
       'Masterpiece of ancient Newari brick, stone, and bronze craftsmanship across the Bagmati River.',
-    detailedGuide:
-      'Explore the Krishna Mandir, Golden Temple, and Patan Museum before returning to Aishwarya’s own handcrafted Newari-inspired brick-arch lobby.',
+    detailedGuide: `# Historic Newari Art & Old Palace Square
+
+Located *~5.8 km* (*20-minute drive*) across the Bagmati River, **Patan Durbar Square** is famous for its traditional Newari wood carvings, brick temples, and metal craft.
+
+## Top Places to See in Patan
+
+*A UNESCO World Heritage square full of old temples and local art.*
+
+1. **Krishna Mandir:** See the famous 17th-century stone temple covered in detailed carvings.
+2. **Patan Museum:** Walk through a clean, well-kept museum inside the old royal palace courtyard.
+3. **Golden Temple:** Visit the nearby Buddhist courtyard known for its shiny golden roof and peaceful atmosphere.
+
+### Planning Your Visit
+
+- **Best Hours:** *09:30 AM – 16:30 PM* for museum entry and clear daylight photos.
+- **Traditional Style:** Notice how the warm brick arches in Patan inspired the brick-arch design in Aishwarya Boutique Hotel’s lobby.
+
+#### Travel Help
+
+*Our front desk can help arrange a half-day local taxi or private car on request.*
+
+##### Evening Dinner Back at the Hotel
+
+Enjoy fresh **Nepali & Newari dishes** at Aishwarya Kitchen when you return from Patan.
+
+###### Travel Help — Pingalasthan Front Desk`,
     bestTimeToVisit: '09:30 AM – 16:30 PM',
     conciergeTips: [
       'Ask our concierge for half-day heritage driver arrangements across Patan & Bhaktapur.',

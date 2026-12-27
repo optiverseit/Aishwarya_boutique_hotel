@@ -8,7 +8,6 @@ import {
   Clock,
   Compass,
   Landmark,
-  Loader2,
   MapPin,
   Phone,
   Plane,
@@ -32,7 +31,7 @@ import { RoomAmenitiesList } from '../components/AmenityBadge';
 import { PageCtaBanner } from '../components/PageCtaBanner';
 import { StaySearchBar } from '../components/StaySearchBar';
 import { VideoShowcaseSection } from '../components/VideoShowcaseSection';
-import { hotelImages, roomImages } from '../assets/images';
+import { hotelImages } from '../assets/images';
 
 interface HomePageProps {
   currency: Currency;
@@ -44,21 +43,25 @@ interface HomePageProps {
 
 const HERO_SLIDES = [
   {
-    src: hotelImages.heroExterior,
-    label: 'Aishwarya Kathmandu Hotel',
-    caption: 'Modern boutique comfort & warm Nepali hospitality in Pingalasthan, Gaushala',
+    src: hotelImages.hotelShowcase,
+    label: 'Aishwarya Boutique Hotel',
+    caption: 'Clean, comfortable 42-room hotel in Pingalasthan, Gaushala',
   },
   {
-    src: hotelImages.lobbySanctuary,
-    label: 'Warm & Welcoming Lobby',
-    caption: '24/7 front desk welcome steps from Pashupatinath Temple',
+    src: hotelImages.diningShowcase,
+    label: 'Aishwarya Kitchen & Dining',
+    caption: 'Fresh Nepali, pure vegetarian Sattvic & non-veg meals daily',
   },
   {
-    src: roomImages.royal,
-    label: 'Aishwarya Royal Corner Suite',
-    caption: 'Handcrafted teak elegance, peaceful rest & bespoke comfort',
+    src: hotelImages.bedroomShowcase,
+    label: 'Traditional Nepali Reception',
+    caption: 'Warm 24/7 welcome with classic Nepali wood and brick design',
   },
 ];
+
+let cachedHomeRooms: RoomCategory[] = [];
+let cachedHomeOffers: OfferPackage[] = [];
+let cachedHomeDining: ApiDiningVenue[] = [];
 
 export const HomePage: React.FC<HomePageProps> = ({
   currency,
@@ -69,24 +72,26 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const navigate = useNavigate();
   const [slideIdx, setSlideIdx] = useState(0);
-  const [roomsList, setRoomsList] = useState<RoomCategory[]>([]);
-  const [loadingRooms, setLoadingRooms] = useState<boolean>(true);
-  const [offersList, setOffersList] = useState<OfferPackage[]>([]);
-  const [diningList, setDiningList] = useState<ApiDiningVenue[]>([]);
+  const [roomsList, setRoomsList] = useState<RoomCategory[]>(cachedHomeRooms);
+  const [offersList, setOffersList] = useState<OfferPackage[]>(cachedHomeOffers);
+  const [diningList, setDiningList] = useState<ApiDiningVenue[]>(cachedHomeDining);
 
   useEffect(() => {
     let active = true;
-    setLoadingRooms(true);
     fetchRoomsList().then(({ rooms }) => {
       if (!active) return;
+      cachedHomeRooms = rooms;
       setRoomsList(rooms);
-      setLoadingRooms(false);
     });
     fetchOffersList().then(({ offers }) => {
-      if (active) setOffersList(offers);
+      if (!active) return;
+      cachedHomeOffers = offers;
+      setOffersList(offers);
     });
     fetchDiningList().then(({ venues }) => {
-      if (active) setDiningList(venues);
+      if (!active) return;
+      cachedHomeDining = venues;
+      setDiningList(venues);
     });
     return () => {
       active = false;
@@ -229,38 +234,30 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 2. Signature Rooms & Suites (Clicking ANY Card Opens /rooms/:slug!) */}
-      {(loadingRooms || roomsList.length > 0) && (
-      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[1160px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
-                Suites & <span className="text-[#9C7228]">Comfort Rooms</span>
-              </h2>
-              <p className="text-sm sm:text-base text-[#2B1317]/75 mt-2 max-w-2xl">
-                42 thoughtfully appointed rooms and peaceful courtyard suites crafted for restful sleep, executive comfort, and seamless family stays.
-              </p>
+      {roomsList.length > 0 && (
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
+          <div className="max-w-[1160px] mx-auto">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
+                  Suites & <span className="text-[#9C7228]">Comfort Rooms</span>
+                </h2>
+                <p className="text-sm sm:text-base text-[#2B1317]/75 mt-2 max-w-2xl">
+                  42 thoughtfully appointed rooms and peaceful courtyard suites crafted for restful sleep, executive comfort, and seamless family stays.
+                </p>
+              </div>
+
+              {roomsList.length > 4 && (
+                <Link
+                  to="/rooms"
+                  className="maroon-gold-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 self-start md:self-auto"
+                >
+                  Compare All Rooms
+                  <ArrowUpRight className="w-4 h-4 text-[#DFBA6E]" />
+                </Link>
+              )}
             </div>
 
-            {roomsList.length > 4 && (
-              <Link
-                to="/rooms"
-                className="maroon-gold-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 self-start md:self-auto"
-              >
-                Compare All Rooms
-                <ArrowUpRight className="w-4 h-4 text-[#DFBA6E]" />
-              </Link>
-            )}
-          </div>
-
-          {loadingRooms ? (
-            <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
-              <Loader2 className="w-10 h-10 text-[#5E1622] animate-spin" />
-              <p className="font-editorial text-lg sm:text-xl font-bold text-[#5E1622]">
-                Loading...
-              </p>
-            </div>
-          ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {roomsList.slice(0, 4).map((room) => {
                 return (
@@ -328,27 +325,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {(room.sizeSqM > 0 ||
                           room.maxAdults + room.maxChildren > 0 ||
                           Boolean(room.bedConfig)) && (
-                          <div className="flex flex-wrap gap-2.5 text-xs text-[#5E1622] font-medium">
-                            {room.sizeSqM > 0 && (
-                              <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15">
-                                {room.sizeSqM} m²
-                              </span>
-                            )}
-                            {room.maxAdults + room.maxChildren > 0 && (
-                              <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
-                                <Users className="w-3.5 h-3.5" />
-                                Up to {room.maxAdults + room.maxChildren} Guests
-                                {searchQuery.rooms > 1 ? ' / room' : ''}
-                              </span>
-                            )}
-                            {room.bedConfig && (
-                              <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
-                                <BedDouble className="w-3.5 h-3.5" />
-                                {room.bedConfig.split('+')[0].trim()}
-                              </span>
-                            )}
-                          </div>
-                        )}
+                            <div className="flex flex-wrap gap-2.5 text-xs text-[#5E1622] font-medium">
+                              {room.sizeSqM > 0 && (
+                                <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15">
+                                  {room.sizeSqM} m²
+                                </span>
+                              )}
+                              {room.maxAdults + room.maxChildren > 0 && (
+                                <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
+                                  <Users className="w-3.5 h-3.5" />
+                                  Up to {room.maxAdults + room.maxChildren} Guests
+                                  {searchQuery.rooms > 1 ? ' / room' : ''}
+                                </span>
+                              )}
+                              {room.bedConfig && (
+                                <span className="px-3 py-1.5 rounded-lg bg-[#5E1622]/6 border border-[#5E1622]/15 inline-flex items-center gap-1">
+                                  <BedDouble className="w-3.5 h-3.5" />
+                                  {room.bedConfig.split('+')[0].trim()}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         {room.keyAmenities.length > 0 && (
                           <div className="pt-2 border-t border-[#C89B45]/20">
                             <RoomAmenitiesList amenities={room.keyAmenities} />
@@ -389,9 +386,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 );
               })}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
       )}
 
       {/* 3. Exclusive Offers & Stay Packages (Shown only when active offers are available) */}
@@ -496,7 +492,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 title: 'Pashupatinath Temple Walks',
                 description:
                   'Walk just four minutes from our Pingalasthan hotel for peaceful morning temple visits or the evening Bagmati River Aarti.',
-                image: hotelImages.heroExterior,
+                image: hotelImages.pashupatinathCard,
                 to: '/experiences/pashupatinath-temple-sanctuary',
                 cta: 'View Temple Walk',
                 featured: false,
@@ -511,12 +507,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                 featured: true,
               },
               {
-                title: 'Rooftop Tea & City Views',
+                title: 'Airport Transit & City Views',
                 description:
-                  'Relax on our rooftop terrace above Gaushala with fresh masala tea, pure vegetarian snacks, and sunset views over Kathmandu.',
+                  'Just 5–7 minutes from Tribhuvan International Airport, with peaceful sunset views over Kathmandu and easy access to Boudhanath Stupa and historic squares.',
                 image: hotelImages.rooftopKathmandu,
-                to: '/dining/continental-terrace-lounge',
-                cta: 'Explore Dining & Terrace',
+                to: '/experiences/airport-transit-city-views',
+                cta: 'Explore Details',
                 featured: false,
               },
             ].map((item) => (
@@ -524,8 +520,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={item.title}
                 to={item.to}
                 className={`group rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${item.featured
-                    ? 'relative bg-[#24090F] text-[#FAF5EE] border-2 border-[#DFBA6E]/70 shadow-2xl md:-my-3'
-                    : 'bg-white border border-[#C89B45]/30 text-[#2B1317] shadow-md'
+                  ? 'relative bg-[#24090F] text-[#FAF5EE] border-2 border-[#DFBA6E]/70 shadow-2xl md:-my-3'
+                  : 'bg-white border border-[#C89B45]/30 text-[#2B1317] shadow-md'
                   }`}
               >
                 <div className={item.featured ? 'relative flex-1 flex flex-col justify-end min-h-[420px]' : ''}>

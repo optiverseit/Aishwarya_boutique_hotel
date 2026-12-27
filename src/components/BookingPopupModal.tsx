@@ -13,6 +13,9 @@ interface BookingPopupModalProps {
   nprToUsdRate: number;
   lockedCategoryLabel: string;
   lockedCategoryTitle: string;
+  offerId?: string;
+  offerRateNpr?: number;
+  offerPriceSuffix?: string;
 }
 
 export const BookingPopupModal: React.FC<BookingPopupModalProps> = ({
@@ -25,6 +28,9 @@ export const BookingPopupModal: React.FC<BookingPopupModalProps> = ({
   nprToUsdRate,
   lockedCategoryLabel,
   lockedCategoryTitle,
+  offerId,
+  offerRateNpr,
+  offerPriceSuffix,
 }) => {
   useEffect(() => {
     if (!open) return;
@@ -69,6 +75,9 @@ export const BookingPopupModal: React.FC<BookingPopupModalProps> = ({
             layout="full"
             lockedCategoryLabel={lockedCategoryLabel}
             lockedCategoryTitle={lockedCategoryTitle}
+            offerId={offerId}
+            offerRateNpr={offerRateNpr}
+            offerPriceSuffix={offerPriceSuffix}
           />
         </div>
       </div>
