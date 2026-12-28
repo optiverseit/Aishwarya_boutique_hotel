@@ -21,6 +21,7 @@ import {
   NEARBY_LANDMARKS,
   PRESS_COVERAGE,
 } from '../data/hotelData';
+import { ApiBlogDestination, fetchBlogsList } from '../api/blogsIntegration';
 import { ApiDiningVenue, fetchDiningList } from '../api/diningIntegration';
 import { fetchRoomsList } from '../api/roomsIntegration';
 import { fetchOffersList } from '../api/offersIntegration';
@@ -62,6 +63,7 @@ const HERO_SLIDES = [
 let cachedHomeRooms: RoomCategory[] = [];
 let cachedHomeOffers: OfferPackage[] = [];
 let cachedHomeDining: ApiDiningVenue[] = [];
+let cachedHomeBlogs: ApiBlogDestination[] = [];
 
 export const HomePage: React.FC<HomePageProps> = ({
   currency,
@@ -75,6 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [roomsList, setRoomsList] = useState<RoomCategory[]>(cachedHomeRooms);
   const [offersList, setOffersList] = useState<OfferPackage[]>(cachedHomeOffers);
   const [diningList, setDiningList] = useState<ApiDiningVenue[]>(cachedHomeDining);
+  const [blogsList, setBlogsList] = useState<ApiBlogDestination[]>(cachedHomeBlogs);
 
   useEffect(() => {
     let active = true;
@@ -93,6 +96,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       cachedHomeDining = venues;
       setDiningList(venues);
     });
+    fetchBlogsList().then(({ blogs }) => {
+      if (!active) return;
+      cachedHomeBlogs = blogs;
+      setBlogsList(blogs);
+    });
     return () => {
       active = false;
     };
@@ -102,6 +110,40 @@ export const HomePage: React.FC<HomePageProps> = ({
     formatPriceFromNpr(npr, currency, nprToUsdRate);
 
   const availableOffers = useMemo(() => getAvailableOffers(offersList), [offersList]);
+
+  const nearbyLandmarksToShow = useMemo(() => {
+    const defaultTwo = NEARBY_LANDMARKS.slice(0, 2).map((l) => ({
+      id: l.id,
+      slug: l.slug,
+      name: l.name,
+      category: l.category as string,
+      driveOrWalk: l.driveOrWalk,
+      distance: l.distance,
+    }));
+    const seen = new Set(defaultTwo.map((d) => d.slug));
+    const latestFourBlogs = [...blogsList]
+      .sort((a, b) => {
+        const aTime = Date.parse(a.updatedAt || a.createdAt || '') || 0;
+        const bTime = Date.parse(b.updatedAt || b.createdAt || '') || 0;
+        if (bTime !== aTime) return bTime - aTime;
+        return (Number(b.id) || 0) - (Number(a.id) || 0);
+      })
+      .filter((b) => {
+        if (seen.has(b.slug)) return false;
+        seen.add(b.slug);
+        return true;
+      })
+      .slice(0, 4)
+      .map((b) => ({
+        id: b.id,
+        slug: b.slug,
+        name: b.name,
+        category: b.category,
+        driveOrWalk: b.driveOrWalk,
+        distance: b.distance,
+      }));
+    return [...defaultTwo, ...latestFourBlogs].slice(0, 6);
+  }, [blogsList]);
 
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
@@ -712,20 +754,24 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </Link>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {NEARBY_LANDMARKS.slice(0, 4).map((l) => (
+                {nearbyLandmarksToShow.map((l) => (
                   <Link
                     key={l.id}
                     to={`/kathmandu/${l.slug}`}
                     className="rounded-2xl glass-ivory p-5 hover:-translate-y-1 transition"
                   >
-                    <div className="flex items-center justify-between text-xs text-[#9C7228] font-bold mb-1">
-                      <span>{l.category}</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Landmark className="w-3.5 h-3.5" /> {l.driveOrWalk}
-                      </span>
-                    </div>
+                    {(l.category || l.driveOrWalk) && (
+                      <div className="flex items-center justify-between text-xs text-[#9C7228] font-bold mb-1">
+                        <span>{l.category}</span>
+                        {l.driveOrWalk && (
+                          <span className="inline-flex items-center gap-1">
+                            <Landmark className="w-3.5 h-3.5" /> {l.driveOrWalk}
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <h3 className="font-editorial text-lg font-bold text-[#5E1622] leading-snug">{l.name}</h3>
-                    <p className="text-xs text-[#2B1317]/75 mt-1">{l.distance}</p>
+                    {l.distance && <p className="text-xs text-[#2B1317]/75 mt-1">{l.distance}</p>}
                     <span className="inline-block mt-3 text-[11px] font-bold uppercase tracking-wider text-[#5E1622]">
                       Read Visit Guide →
                     </span>
