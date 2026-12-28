@@ -23,10 +23,10 @@ export const BrandCrest: React.FC<BrandCrestProps> = ({
   const isDarkSurface = variant === 'dark';
 
   const sizeClasses = compact
-    ? 'h-11 sm:h-14'
+    ? 'h-12 sm:h-16'
     : size === 'footer'
     ? 'h-20 sm:h-24'
-    : 'h-12 sm:h-[66px]';
+    : 'h-14 sm:h-[76px]';
 
   return (
     <div className={`inline-flex flex-col items-start select-none ${className}`}>

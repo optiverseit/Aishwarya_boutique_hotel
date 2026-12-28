@@ -581,36 +581,36 @@ export const InlineReservationForm: React.FC<InlineReservationFormProps> = ({
           </div>
 
           <div className="grid grid-cols-3 gap-2">
-            <div>
+            <div className="min-w-0">
               <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Adults</label>
               <select
                 value={adults}
                 onChange={(e) => setAdults(Number(e.target.value))}
-                className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
+                className="w-full min-w-0 px-2 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
               >
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={n}>{n}</option>
                 ))}
               </select>
             </div>
-            <div>
+            <div className="min-w-0">
               <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Children</label>
               <select
                 value={children}
                 onChange={(e) => setChildren(Number(e.target.value))}
-                className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
+                className="w-full min-w-0 px-2 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
               >
                 {[0, 1, 2, 3, 4].map((n) => (
                   <option key={n} value={n}>{n}</option>
                 ))}
               </select>
             </div>
-            <div>
+            <div className="min-w-0">
               <label className="block text-[10px] uppercase text-[#DFBA6E] mb-1">Rooms</label>
               <select
                 value={rooms}
                 onChange={(e) => setRooms(Number(e.target.value))}
-                className="w-full px-2.5 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
+                className="w-full min-w-0 px-2 py-2 rounded-xl bg-[#24090F] border border-white/15 text-sm text-[#FAF5EE]"
               >
                 {[1, 2, 3, 4, 5].map((n) => (
                   <option key={n} value={n}>{n}</option>

@@ -60,8 +60,8 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
 
   return (
     <>
-      <footer className="bg-[#24090F] text-[#FAF5EE] border-t-2 border-[#C89B45]/45 pt-14 sm:pt-16 pb-28 sm:pb-12 px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[1160px] mx-auto">
+      <footer className="bg-[#24090F] text-[#FAF5EE] border-t-2 border-[#C89B45]/45 pt-14 sm:pt-16 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#DFBA6E]/15">
             <div className="md:col-span-5 space-y-4">
               <Link
@@ -123,15 +123,26 @@ export const FooterAndFloatingConcierge: React.FC<FooterAndFloatingConciergeProp
                 Quick Links
               </h3>
               <ul className="space-y-2 text-sm text-[#EADBC8]/85">
-                <li><Link to="/" className="hover:text-[#F2DFB0] transition">Home</Link></li>
-                <li><Link to="/rooms" className="hover:text-[#F2DFB0] transition">Suites & 42 Rooms</Link></li>
-                <li><Link to="/dining" className="hover:text-[#F2DFB0] transition">Aishwarya Kitchen</Link></li>
-                <li><Link to="/offers" className="hover:text-[#F2DFB0] transition">Stay Packages</Link></li>
-                <li><Link to="/experiences" className="hover:text-[#F2DFB0] transition">Guest Experiences</Link></li>
-                <li><Link to="/kathmandu" className="hover:text-[#F2DFB0] transition">Pashupatinath & Map</Link></li>
-                <li><Link to="/gallery" className="hover:text-[#F2DFB0] transition">Gallery & Videos</Link></li>
-                <li><Link to="/about" className="hover:text-[#F2DFB0] transition">About & Press</Link></li>
-                <li><Link to="/contact" className="hover:text-[#F2DFB0] transition">Contact & Direct Booking</Link></li>
+                {[
+                  { to: '/', label: 'Home' },
+                  { to: '/rooms', label: 'Suites & 42 Rooms' },
+                  { to: '/dining', label: 'Aishwarya Kitchen' },
+                  { to: '/offers', label: 'Stay Packages' },
+                  { to: '/experiences', label: 'Guest Experiences' },
+                  { to: '/kathmandu', label: 'Pashupatinath & Map' },
+                  { to: '/gallery', label: 'Gallery & Videos' },
+                  { to: '/about', label: 'About & Press' },
+                  { to: '/contact', label: 'Contact & Direct Booking' },
+                ].map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="inline-block py-0.5 text-[#EADBC8]/85 hover:text-[#DFBA6E] hover:translate-x-1 transition-all duration-200 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-[#DFBA6E] after:transition-all after:duration-200"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 

@@ -155,8 +155,8 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
 
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
-      <div className="pt-28 pb-16 px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[1160px] mx-auto space-y-10">
+      <div className="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto space-y-10">
         {/* Header */}
         <div className="space-y-4">
           <h1 className="text-4xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
@@ -234,7 +234,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
             </h2>
             {roomsList.length > 0 && (
               <>
-                <p className="text-sm text-[#2B1317]/75 max-w-lg mx-auto">
+                <p className="text-sm sm:text-base text-[#2B1317]/80 max-w-lg mx-auto">
                   No single category has {searchQuery.rooms} {searchQuery.rooms === 1 ? 'room' : 'rooms'} fitting{' '}
                   {searchQuery.adults} Adults
                   {searchQuery.children > 0 ? ` and ${searchQuery.children} Children` : ''}. Increase your room count or reset filters.
@@ -332,7 +332,7 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
                       </div>
 
                       {room.description && (
-                        <p className="text-sm text-[#2B1317]/80 leading-relaxed line-clamp-3">{room.description}</p>
+                        <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">{room.description}</p>
                       )}
 
                       {(room.sizeSqM > 0 ||

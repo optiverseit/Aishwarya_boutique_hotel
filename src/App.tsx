@@ -181,7 +181,7 @@ export const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen bg-[#FAF5EE] text-[#2B1317] flex flex-col">
+        <div className="min-h-screen bg-[#FAF5EE] text-[#2B1317] flex flex-col overflow-x-clip">
           <Navbar
             currency={currency}
             onCurrencyChange={handleCurrencyChange}

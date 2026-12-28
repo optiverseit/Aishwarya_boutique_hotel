@@ -33,8 +33,8 @@ export const GalleryVideoPage: React.FC<GalleryVideoPageProps> = ({
         <VideoShowcaseSection onOpenInquiry={onOpenInquiry} />
       </div>
 
-      <section className="py-20 px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[1160px] mx-auto space-y-10">
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <h2 className="text-3xl sm:text-5xl font-editorial font-bold text-[#5E1622]">

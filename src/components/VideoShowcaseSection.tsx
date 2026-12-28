@@ -32,9 +32,9 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
   return (
     <section
       id="video-showcase"
-      className="relative py-20 lg:py-24 px-5 sm:px-8 lg:px-10 bg-gradient-to-b from-[#1A070C] via-[#2E0B13] to-[#1D070C] text-[#FCF8F2] overflow-hidden"
+      className="relative py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#1A070C] via-[#2E0B13] to-[#1D070C] text-[#FCF8F2] overflow-hidden"
     >
-      <div className="max-w-[1160px] mx-auto">
+      <div className="max-w-[1360px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-bold text-[#FCF8F2]">

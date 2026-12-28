@@ -22,8 +22,8 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
   );
 
   return (
-    <div className="pt-28 pb-20 px-5 sm:px-8 lg:px-10 bg-[#FAF5EE] text-[#2B1317]">
-      <div className="max-w-[1160px] mx-auto">
+    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#FAF5EE] text-[#2B1317]">
+      <div className="max-w-[1360px] mx-auto">
         <div className="max-w-2xl mb-10 space-y-3">
           <h1 className="text-4xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
             Reservations &{' '}
@@ -128,7 +128,7 @@ export const ContactInquiryPage: React.FC<ContactInquiryPageProps> = ({
               <h3 className="font-editorial text-2xl font-bold text-[#5E1622]">
                 Directions from Airport & Temple
               </h3>
-              <p className="text-xs sm:text-sm text-[#2B1317]/80 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed">
                 From Tribhuvan International Airport, head north 1.5 km along Airport–Gaushala Ring Road toward Pingalasthan Chowk. From Pashupatinath Temple West Gate, it is a 4-minute walk south toward Pingalasthan.
               </p>
               <div className="rounded-2xl overflow-hidden border border-[#C89B45]/35 h-52 bg-[#F3E8D8]">

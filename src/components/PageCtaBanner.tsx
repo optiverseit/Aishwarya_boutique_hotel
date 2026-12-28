@@ -22,8 +22,8 @@ export const PageCtaBanner: React.FC<PageCtaBannerProps> = ({
   secondaryLabel,
   secondaryTo,
 }) => (
-  <section className="w-full bg-gradient-to-r from-[#2E0B13] via-[#4E121B] to-[#24090F] text-[#FAF5EE] border-t border-[#DFBA6E]/40 py-14 sm:py-16 px-5 sm:px-8 lg:px-10">
-    <div className="max-w-[1160px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+  <section className="w-full bg-gradient-to-r from-[#2E0B13] via-[#4E121B] to-[#24090F] text-[#FAF5EE] border-t border-[#DFBA6E]/40 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1360px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div className="max-w-2xl space-y-2.5">
         <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#DFBA6E]">
           {eyebrow}

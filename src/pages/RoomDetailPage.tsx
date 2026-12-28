@@ -83,7 +83,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#5E1622]">
             No rooms found
           </h1>
-          <p className="text-sm text-[#2B1317]/75">
+          <p className="text-sm sm:text-base text-[#2B1317]/80">
             This room is currently unavailable or could not be loaded from the server.
           </p>
           <Link
@@ -362,7 +362,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({
                 </h2>
                 <ul className="space-y-2">
                   {room.policies.map((p) => (
-                    <li key={p} className="flex items-center gap-2 text-sm text-[#2B1317]/80">
+                    <li key={p} className="flex items-center gap-2 text-sm sm:text-base text-[#2B1317]/85">
                       <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
                       <span>{p}</span>
                     </li>
