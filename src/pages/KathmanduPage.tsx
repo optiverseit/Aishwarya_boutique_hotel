@@ -113,8 +113,8 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
 
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
-      <div className="pt-28 pb-16 px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[1160px] mx-auto space-y-12">
+      <div className="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-4">
               <h1 className="text-4xl sm:text-5xl font-editorial font-bold text-[#5E1622]">
@@ -179,7 +179,7 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
               <h2 className="text-2xl font-editorial font-bold text-[#5E1622]">
                 No destinations found
               </h2>
-              <p className="text-sm text-[#2B1317]/75 max-w-lg mx-auto">
+              <p className="text-sm sm:text-base text-[#2B1317]/80 max-w-lg mx-auto">
                 No Kathmandu guides are currently available in this category.
               </p>
             </div>
@@ -238,7 +238,7 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
                         {item.name}
                       </h2>
                       {item.description && (
-                        <p className="text-sm text-[#2B1317]/80 leading-relaxed line-clamp-3">
+                        <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">
                           {item.description}
                         </p>
                       )}

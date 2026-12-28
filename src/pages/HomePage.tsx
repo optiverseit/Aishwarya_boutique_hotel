@@ -148,7 +148,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
       {/* 1. Hero Sanctuary (Plum-Maroon & Gold Glass over Dusk Architectural Photo + 3D) */}
-      <section className="relative min-h-[100dvh] lg:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-8 lg:px-10 overflow-hidden bg-[#24090F] text-[#FAF5EE]">
+      <section className="relative min-h-[100dvh] lg:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#24090F] text-[#FAF5EE]">
         <div className="absolute inset-0 z-0 overflow-hidden">
           {HERO_SLIDES.map((slide, idx) => (
             <img
@@ -163,47 +163,47 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="absolute inset-0 bg-gradient-to-r from-[#24090F]/92 via-[#24090F]/45 to-transparent" />
         </div>
 
-        <div className="max-w-[1160px] mx-auto w-full relative z-10 my-auto pt-4 pb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-[1360px] mx-auto w-full relative z-10 my-auto pt-4 pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="lg:col-span-8"
+              className="lg:col-span-7"
             >
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-editorial font-extrabold leading-[1.08] tracking-tight text-[#FAF5EE] mb-5">
+              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-editorial font-extrabold leading-[1.08] tracking-tight text-[#FAF5EE] mb-5">
                 Stay with Comfort{' '}
-                <span className="block gold-shimmer-text text-[28px] sm:text-4xl lg:text-[42px] font-extrabold mt-1.5">
+                <span className="block gold-shimmer-text text-[30px] sm:text-[40px] lg:text-[48px] font-extrabold mt-1.5">
                   Experience the Difference.
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-[15px] text-[#EADBC8]/95 max-w-2xl leading-relaxed mb-7">
+              <p className="text-base sm:text-[17px] text-[#EADBC8]/95 max-w-2xl leading-relaxed mb-7">
                 Welcome to{' '}
                 <strong className="text-white font-semibold">Aishwarya Boutique Hotel Pvt. Ltd.</strong>, a modern Nepali hospitality venture by{' '}
                 <strong className="text-[#F2DFB0] font-semibold">Aishwarya Investment Group</strong>, built on honest service, quiet comfort, and dependable care for Nepali &amp; international guests, families, and individual travelers in Kathmandu.
               </p>
 
-              <div className="flex flex-col items-start gap-2.5 text-xs sm:text-sm">
+              <div className="flex flex-col items-start gap-2.5 text-sm sm:text-[15px]">
                 <Link
                   to="/experiences/pashupatinath-temple-sanctuary"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/40 border border-[#DFBA6E]/35 backdrop-blur-md text-[#FAF5EE] hover:border-[#DFBA6E] transition"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-black/40 border border-[#DFBA6E]/35 backdrop-blur-md text-[#FAF5EE] hover:border-[#DFBA6E] transition"
                 >
                   <MapPin className="w-4 h-4 text-[#DFBA6E]" />
                   <span>4–5 Min Walk to Pashupatinath</span>
                 </Link>
                 <Link
                   to="/experiences/tribhuvan-international-airport-gateway"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/40 border border-[#DFBA6E]/35 backdrop-blur-md text-[#FAF5EE] hover:border-[#DFBA6E] transition"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-black/40 border border-[#DFBA6E]/35 backdrop-blur-md text-[#FAF5EE] hover:border-[#DFBA6E] transition"
                 >
                   <Plane className="w-4 h-4 text-[#DFBA6E]" />
                   <span>5–7 Min Drive to Tribhuvan International Airport</span>
                 </Link>
               </div>
-              <div className="inline-grid grid-cols-2 gap-3 text-xs sm:text-sm mt-4">
+              <div className="inline-grid grid-cols-2 gap-3 max-w-full text-sm sm:text-[15px] mt-5">
                 <Link
                   to="/rooms"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#DFBA6E] to-[#C89B3C] text-[#28090F] hover:brightness-110 transition font-semibold shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DFBA6E] to-[#C89B3C] text-[#28090F] hover:brightness-110 transition font-semibold shadow-sm"
                 >
                   <BedDouble className="w-4 h-4 shrink-0" />
                   <span>Explore Rooms</span>
@@ -211,7 +211,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <a
                   href="tel:+9779851407219"
                   aria-label="Call +977 985-1407219"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#5E1622]/85 border border-[#DFBA6E]/45 text-[#F2DFB0] hover:brightness-110 transition font-semibold"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#5E1622]/85 border border-[#DFBA6E]/45 text-[#F2DFB0] hover:brightness-110 transition font-semibold"
                 >
                   <Phone className="w-4 h-4 text-[#DFBA6E] shrink-0" />
                   <span>Call</span>
@@ -220,9 +220,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             </motion.div>
 
             {/* Editorial Preview Card */}
-            <div className="hidden lg:block lg:col-span-4">
-              <div className="glass-maroon rounded-3xl p-5 space-y-4">
-                <div className="overflow-hidden rounded-2xl aspect-[16/10] border border-[#DFBA6E]/30">
+            <div className="hidden lg:block lg:col-span-5">
+              <div className="glass-maroon rounded-3xl p-5 space-y-3.5 max-w-[550px] ml-auto w-full">
+                <div className="overflow-hidden rounded-2xl h-[365px] xl:h-[405px] border border-[#DFBA6E]/30">
                   <img
                     src={HERO_SLIDES[slideIdx].src}
                     alt={HERO_SLIDES[slideIdx].label}
@@ -233,7 +233,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="font-editorial text-xl text-[#FAF5EE]">
                     {HERO_SLIDES[slideIdx].label}
                   </p>
-                  <p className="text-xs text-[#EADBC8]/85 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#EADBC8]/85 mt-1 leading-relaxed">
                     {HERO_SLIDES[slideIdx].caption}
                   </p>
                 </div>
@@ -254,7 +254,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        <div className="max-w-[1160px] mx-auto w-full relative z-10">
+        <div className="max-w-[1360px] mx-auto w-full relative z-10">
           <StaySearchBar
             searchQuery={searchQuery}
             onSearchChange={onSearchChange}
@@ -277,8 +277,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 2. Signature Rooms & Suites (Clicking ANY Card Opens /rooms/:slug!) */}
       {roomsList.length > 0 && (
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
-          <div className="max-w-[1160px] mx-auto">
+        <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[1360px] mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
@@ -360,7 +360,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                       <div className="p-6 space-y-4">
                         {room.description && (
-                          <p className="text-sm text-[#2B1317]/80 leading-relaxed line-clamp-3">
+                          <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">
                             {room.description}
                           </p>
                         )}
@@ -434,8 +434,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 3. Exclusive Offers & Stay Packages (Shown only when active offers are available) */}
       {availableOffers.length > 0 && (
-        <section className="py-16 lg:py-20 px-5 sm:px-8 lg:px-10 bg-[#F3E8D8]/65 border-y border-[#C89B45]/25">
-          <div className="max-w-[1160px] mx-auto">
+        <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#F3E8D8]/65 border-y border-[#C89B45]/25">
+          <div className="max-w-[1360px] mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
@@ -499,7 +499,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           </span>
                         </div>
                       </div>
-                      <p className="text-xs text-[#2B1317]/80 leading-relaxed line-clamp-3">
+                      <p className="text-sm sm:text-[15px] text-[#2B1317]/85 leading-relaxed line-clamp-3">
                         {offer.summary}
                       </p>
                     </div>
@@ -517,8 +517,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       )}
 
       {/* 4. Curated Kathmandu Sanctuary Experiences (Just below Offers) */}
-      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10 bg-[#F7EFE4]">
-        <div className="max-w-[1160px] mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#F7EFE4]">
+        <div className="max-w-[1360px] mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
             <span className="text-[11px] uppercase tracking-[0.26em] font-bold text-[#9C7228]">
               Things to Do Nearby
@@ -618,8 +618,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 5. Culinary Cards Preview (Each Card Opens /dining/:slug!) */}
       {diningList.length > 0 && (
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
-          <div className="max-w-[1160px] mx-auto">
+        <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[1360px] mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-editorial font-extrabold text-[#5E1622]">
@@ -663,7 +663,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {d.title}
                       </h3>
                       {d.summary && (
-                        <p className="text-sm text-[#2B1317]/80 mt-2 leading-relaxed line-clamp-3">
+                        <p className="text-sm sm:text-base text-[#2B1317]/85 mt-2 leading-relaxed line-clamp-3">
                           {d.summary}
                         </p>
                       )}
@@ -685,8 +685,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       />
 
       {/* 7. Competitor Trust Matrix */}
-      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-10 bg-[#FAF5EE]">
-        <div className="max-w-[1160px] mx-auto space-y-20">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF5EE]">
+        <div className="max-w-[1360px] mx-auto space-y-20">
           {/* Why Guests Choose Aishwarya Over Competitors & OTAs */}
           <div className="rounded-3xl glass-ivory p-6 sm:p-10 border-2 border-[#C89B45]/40">
             <div className="max-w-3xl mb-8">

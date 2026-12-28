@@ -122,8 +122,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       to={item.to}
       end={item.to === '/'}
       className={({ isActive }) =>
-        `text-xs tracking-[0.12em] uppercase font-bold py-1.5 transition relative whitespace-nowrap ${
-          isActive ? 'text-[#7A1E2B]' : 'text-[#2B1317]/90 hover:text-[#5E1622]'
+        `group text-[13px] tracking-[0.11em] uppercase font-extrabold py-1.5 transition-colors duration-200 relative whitespace-nowrap ${
+          isActive ? 'text-[#7A1E2B]' : 'text-[#2B1317]/90 hover:text-[#7A1E2B]'
         }`
       }
     >
@@ -132,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {item.label}
           <span
             className={`absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#5E1622] to-[#DFBA6E] transition-all duration-300 ${
-              isActive ? 'w-full' : 'w-0'
+              isActive ? 'w-full' : 'w-0 group-hover:w-full'
             }`}
           />
         </>
@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             : 'shadow-[0_2px_10px_rgba(0,0,0,0.06)] lg:shadow-[0_10px_30px_rgba(0,0,0,0.42),0_4px_12px_rgba(0,0,0,0.28)]'
         }`}
       >
-        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-10 py-1.5 sm:py-2">
+        <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2">
           <Link
             to="/"
             onClick={() => {
@@ -176,12 +176,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setServiceMenuOpen((prev) => !prev)}
                 aria-expanded={serviceMenuOpen}
                 aria-haspopup="true"
-                className="text-xs tracking-[0.12em] uppercase font-bold py-1.5 text-[#2B1317]/90 hover:text-[#5E1622] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                className="group relative text-[13px] tracking-[0.11em] uppercase font-extrabold py-1.5 text-[#2B1317]/90 hover:text-[#7A1E2B] transition-colors duration-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
               >
                 <span>Services</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform ${
                     serviceMenuOpen ? 'rotate-180 text-[#7A1E2B]' : ''
+                  }`}
+                />
+                <span
+                  className={`absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#5E1622] to-[#DFBA6E] transition-all duration-300 ${
+                    serviceMenuOpen ? 'w-full' : 'w-0 group-hover:w-full'
                   }`}
                 />
               </button>
@@ -224,7 +229,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setCurrencyOpen((prev) => !prev)}
                 aria-expanded={currencyOpen}
                 aria-label="Select Currency"
-                className="rounded-full bg-[#5E1622]/10 border border-[#5E1622]/25 px-3 py-1.5 text-xs font-bold text-[#5E1622] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#5E1622]/50 transition"
+                className="px-2 py-1.5 text-[13px] font-extrabold text-[#2B1317] hover:text-[#5E1622] inline-flex items-center gap-1.5 cursor-pointer transition"
               >
                 <CurrencyFlag currency={currency} />
                 <span>{currency}</span>
@@ -259,17 +264,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <a
               href={`tel:+${HOTEL_BRAND.phoneDigits}`}
-              className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-[#5E1622] hover:text-[#9C7228] transition px-2 py-1"
-              title="Call Hotel Front Desk"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#5E1622]/10 border border-[#5E1622]/25 px-3 sm:px-5 py-2.5 text-xs sm:text-[15px] font-extrabold text-[#5E1622] hover:bg-gradient-to-r hover:from-[#DFBA6E] hover:to-[#C89B3C] hover:text-[#28090F] hover:border-[#C89B3C] hover:scale-110 transition-all duration-200 whitespace-nowrap"
+              title={`Call ${HOTEL_BRAND.phoneDisplay}`}
             >
-              <Phone className="w-3.5 h-3.5" />
-              <span className="hidden 2xl:inline">{HOTEL_BRAND.phoneDisplay}</span>
+              <Phone className="w-4 h-4" />
+              <span>Call</span>
             </a>
 
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="maroon-gold-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold tracking-wide inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="maroon-gold-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-[15px] font-semibold tracking-wide inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>Book Now</span>
             </button>

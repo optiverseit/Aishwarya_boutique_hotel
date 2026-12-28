@@ -68,7 +68,7 @@ export const DiningDetailPage: React.FC<DiningDetailPageProps> = ({
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#5E1622]">
             No dining venue found
           </h1>
-          <p className="text-sm text-[#2B1317]/75">
+          <p className="text-sm sm:text-base text-[#2B1317]/80">
             This dining venue is currently unavailable or could not be loaded from the server.
           </p>
           <Link
@@ -173,7 +173,7 @@ export const DiningDetailPage: React.FC<DiningDetailPageProps> = ({
                           )}
                         </div>
                         {dish.note && (
-                          <p className="text-xs sm:text-sm text-[#2B1317]/75 mt-1">{dish.note}</p>
+                          <p className="text-sm sm:text-base text-[#2B1317]/80 mt-1">{dish.note}</p>
                         )}
                       </div>
                       {dish.priceNpr > 0 && (

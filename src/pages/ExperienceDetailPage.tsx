@@ -208,7 +208,7 @@ export const ExperienceDetailPage: React.FC<ExperienceDetailPageProps> = ({
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#5E1622]">
             No destination found
           </h1>
-          <p className="text-sm text-[#2B1317]/75">
+          <p className="text-sm sm:text-base text-[#2B1317]/80">
             This Kathmandu guide is currently unavailable or could not be loaded from the server.
           </p>
           <Link

@@ -58,7 +58,7 @@ export const CuratedExperienceDetailPage: React.FC = () => {
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#5E1622]">
             No experiences found
           </h1>
-          <p className="text-sm text-[#2B1317]/75">
+          <p className="text-sm sm:text-base text-[#2B1317]/80">
             This experience is currently unavailable or could not be loaded from the server.
           </p>
           <Link
@@ -175,7 +175,7 @@ export const CuratedExperienceDetailPage: React.FC = () => {
                 {exp.tips.map((tip) => (
                   <div
                     key={tip}
-                    className="flex items-start gap-2.5 p-3 rounded-xl bg-[#5E1622]/5 border border-[#5E1622]/15 text-xs sm:text-sm text-[#2B1317]/85"
+                    className="flex items-start gap-2.5 p-3 rounded-xl bg-[#5E1622]/5 border border-[#5E1622]/15 text-xs sm:text-sm sm:text-base text-[#2B1317]/85"
                   >
                     <Compass className="w-4 h-4 text-[#9C7228] shrink-0 mt-0.5" />
                     <span>{tip}</span>

@@ -309,7 +309,7 @@ export const ThreeSanctuaryExplorer: React.FC = () => {
       className="relative py-20 lg:py-24 px-5 sm:px-8 lg:px-10 overflow-hidden bg-gradient-to-b from-[#2A0910] via-[#3A0D16] to-[#24090F] text-[#FCF8F2]"
     >
       <div className="absolute inset-0 bg-architectural-grid opacity-55 pointer-events-none" />
-      <div className="max-w-[1160px] mx-auto relative z-10">
+      <div className="max-w-[1360px] mx-auto relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-editorial font-bold text-[#FCF8F2]">

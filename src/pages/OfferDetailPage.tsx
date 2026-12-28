@@ -89,7 +89,7 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
           <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#5E1622]">
             No offers found
           </h1>
-          <p className="text-sm text-[#2B1317]/75">
+          <p className="text-sm sm:text-base text-[#2B1317]/80">
             This offer is currently unavailable or has expired.
           </p>
           <Link
@@ -227,7 +227,7 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
                         <div className="font-editorial text-xl font-bold text-[#5E1622]">
                           {item.step}
                         </div>
-                        <p className="text-sm text-[#2B1317]/80 mt-1">{item.detail}</p>
+                        <p className="text-sm sm:text-base text-[#2B1317]/85 mt-1">{item.detail}</p>
                       </div>
                     ))}
                   </div>
