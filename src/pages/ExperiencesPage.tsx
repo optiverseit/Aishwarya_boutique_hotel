@@ -10,6 +10,7 @@ import {
 } from '../api/experiencesIntegration';
 import { buildQuickRequestWhatsAppUrl } from '../utils/security';
 import { PageCtaBanner } from '../components/PageCtaBanner';
+import { stripHtmlTags } from '../components/RichTextContent';
 
 interface ExperiencesPageProps {
   onOpenInquiry?: () => void;
@@ -148,7 +149,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ onOpenInquiry 
                       </h2>
                       {exp.summary && (
                         <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">
-                          {exp.summary}
+                          {stripHtmlTags(exp.summary)}
                         </p>
                       )}
                       {exp.highlights.length > 0 && (

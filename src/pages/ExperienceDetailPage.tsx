@@ -11,6 +11,7 @@ import {
 import { fetchRoomsList } from '../api/roomsIntegration';
 import { InlineReservationForm } from '../components/InlineReservationForm';
 import { RichMarkdown } from '../components/RichMarkdown';
+import { RichTextContent } from '../components/RichTextContent';
 
 interface ExperienceDetailPageProps {
   currency: Currency;
@@ -296,13 +297,21 @@ export const ExperienceDetailPage: React.FC<ExperienceDetailPageProps> = ({
               {(item.description || item.detailedGuide) && (
                 <div className="space-y-4">
                   {item.description && (
-                    <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed text-justify">
-                      {item.description}
-                    </p>
+                    <RichTextContent
+                      content={item.description}
+                      className="text-sm sm:text-base"
+                    />
                   )}
                   {item.detailedGuide && (
                     <div className={item.description ? 'pt-3 border-t border-[#C89B45]/25' : ''}>
-                      <RichMarkdown content={item.detailedGuide} />
+                      {/<[a-z][\s\S]*>/i.test(item.detailedGuide) ? (
+                        <RichTextContent
+                          content={item.detailedGuide}
+                          className="text-sm sm:text-base"
+                        />
+                      ) : (
+                        <RichMarkdown content={item.detailedGuide} />
+                      )}
                     </div>
                   )}
                 </div>

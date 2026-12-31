@@ -16,6 +16,7 @@ import { validateDateRange } from '../utils/security';
 import { formatPriceFromNpr } from '../utils/currency';
 import { BookingPopupModal } from '../components/BookingPopupModal';
 import { RoomAmenitiesList } from '../components/AmenityBadge';
+import { RichTextContent } from '../components/RichTextContent';
 
 interface RoomDetailPageProps {
   currency: Currency;
@@ -305,8 +306,8 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({
             )}
 
             {room.description && (
-              <div className="space-y-5 text-sm sm:text-base text-[#2B1317]/85 leading-relaxed text-justify">
-                <div className="space-y-2">
+              <div className="space-y-4 text-sm sm:text-base text-[#2B1317]/85 leading-relaxed">
+                <div className="space-y-2.5">
                   <h3 className="text-lg sm:text-xl font-editorial font-bold text-[#5E1622] text-left">
                     Room Overview
                   </h3>
@@ -314,9 +315,9 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({
                     <strong className="text-[#5E1622]">{room.name}</strong>
                     {room.sizeSqM > 0 ? ` (${room.sizeSqM} m²)` : ''} offers{' '}
                     <em>peaceful, comfortable accommodation</em> in{' '}
-                    <strong className="text-[#5E1622]">Pingalasthan, Gaushala</strong>.{' '}
-                    {room.description}
+                    <strong className="text-[#5E1622]">Pingalasthan, Gaushala</strong>.
                   </p>
+                  <RichTextContent content={room.description} />
                 </div>
               </div>
             )}

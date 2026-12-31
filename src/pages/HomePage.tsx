@@ -28,6 +28,7 @@ import { fetchOffersList } from '../api/offersIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
 import { getAvailableOffers } from '../utils/offers';
 import { buildQuickRequestWhatsAppUrl } from '../utils/security';
+import { stripHtmlTags } from '../components/RichTextContent';
 import { RoomAmenitiesList } from '../components/AmenityBadge';
 import { PageCtaBanner } from '../components/PageCtaBanner';
 import { StaySearchBar } from '../components/StaySearchBar';
@@ -361,7 +362,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <div className="p-6 space-y-4">
                         {room.description && (
                           <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">
-                            {room.description}
+                            {stripHtmlTags(room.description)}
                           </p>
                         )}
                         {(room.sizeSqM > 0 ||
@@ -500,7 +501,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         </div>
                       </div>
                       <p className="text-sm sm:text-[15px] text-[#2B1317]/85 leading-relaxed line-clamp-3">
-                        {offer.summary}
+                        {stripHtmlTags(offer.summary)}
                       </p>
                     </div>
                   </div>
@@ -599,7 +600,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       className={`text-xs sm:text-sm leading-relaxed ${item.featured ? 'text-[#EADBC8]/90' : 'text-[#2B1317]/75'
                         }`}
                     >
-                      {item.description}
+                      {stripHtmlTags(item.description)}
                     </p>
                     <div
                       className={`pt-2 text-[11px] uppercase tracking-[0.18em] font-bold inline-flex items-center gap-1.5 ${item.featured ? 'text-[#DFBA6E]' : 'text-[#5E1622] group-hover:text-[#9C7228]'
@@ -664,7 +665,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </h3>
                       {d.summary && (
                         <p className="text-sm sm:text-base text-[#2B1317]/85 mt-2 leading-relaxed line-clamp-3">
-                          {d.summary}
+                          {stripHtmlTags(d.summary)}
                         </p>
                       )}
                     </div>

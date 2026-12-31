@@ -11,6 +11,7 @@ import { fetchRoomsList } from '../api/roomsIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
 import { getAvailableOffers } from '../utils/offers';
 import { BookingPopupModal } from '../components/BookingPopupModal';
+import { RichTextContent } from '../components/RichTextContent';
 
 interface OfferDetailPageProps {
   currency: Currency;
@@ -188,9 +189,10 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
                   </div>
                 )}
                 {offer.summary && (
-                  <p className="text-base text-[#2B1317]/85 mt-2 leading-relaxed whitespace-pre-line text-justify">
-                    {offer.summary}
-                  </p>
+                  <RichTextContent
+                    content={offer.summary}
+                    className="text-base mt-2"
+                  />
                 )}
               </div>
 

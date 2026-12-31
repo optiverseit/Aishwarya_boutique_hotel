@@ -6,6 +6,7 @@ import { fetchOffersList } from '../api/offersIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
 import { getAvailableOffers } from '../utils/offers';
 import { PageCtaBanner } from '../components/PageCtaBanner';
+import { stripHtmlTags } from '../components/RichTextContent';
 
 interface OffersPageProps {
   currency: Currency;
@@ -174,7 +175,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                       )}
                       {offer.summary && (
                         <p className="text-sm sm:text-[15px] text-[#2B1317]/85 leading-relaxed line-clamp-3">
-                          {offer.summary}
+                          {stripHtmlTags(offer.summary)}
                         </p>
                       )}
                     </div>

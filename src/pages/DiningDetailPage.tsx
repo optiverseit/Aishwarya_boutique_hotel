@@ -8,6 +8,7 @@ import {
   fetchDiningList,
 } from '../api/diningIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
+import { RichTextContent } from '../components/RichTextContent';
 
 interface DiningDetailPageProps {
   currency: Currency;
@@ -137,16 +138,18 @@ export const DiningDetailPage: React.FC<DiningDetailPageProps> = ({
             )}
 
             {exp.summary && (
-              <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed text-justify">
-                {exp.summary}
-              </p>
+              <RichTextContent
+                content={exp.summary}
+                className="text-sm sm:text-base"
+              />
             )}
 
             {exp.story && (
               <div className="pt-2 border-t border-[#C89B45]/25">
-                <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed whitespace-pre-line text-justify">
-                  {exp.story}
-                </p>
+                <RichTextContent
+                  content={exp.story}
+                  className="text-sm sm:text-base"
+                />
               </div>
             )}
 
