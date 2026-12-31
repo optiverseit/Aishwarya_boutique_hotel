@@ -9,6 +9,7 @@ import {
   fetchBlogsList,
 } from '../api/blogsIntegration';
 import { PageCtaBanner } from '../components/PageCtaBanner';
+import { stripHtmlTags } from '../components/RichTextContent';
 
 interface KathmanduPageProps {
   onOpenInquiry?: () => void;
@@ -239,7 +240,7 @@ export const KathmanduPage: React.FC<KathmanduPageProps> = ({ onOpenInquiry }) =
                       </h2>
                       {item.description && (
                         <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">
-                          {item.description}
+                          {stripHtmlTags(item.description)}
                         </p>
                       )}
                     </div>

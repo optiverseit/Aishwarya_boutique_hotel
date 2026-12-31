@@ -157,3 +157,86 @@
     linear-gradient(to bottom, rgba(200, 155, 69, 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+.rich-text-content {
+  color: rgba(43, 19, 23, 0.85);
+  line-height: 1.75;
+}
+
+.rich-text-content h1,
+.rich-text-content h2,
+.rich-text-content h3,
+.rich-text-content h4,
+.rich-text-content h5,
+.rich-text-content h6 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  color: #5E1622;
+  line-height: 1.25;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+  text-align: left;
+}
+
+.rich-text-content h1:first-child,
+.rich-text-content h2:first-child,
+.rich-text-content h3:first-child,
+.rich-text-content h4:first-child {
+  margin-top: 0;
+}
+
+.rich-text-content h1 { font-size: 1.75rem; }
+.rich-text-content h2 { font-size: 1.5rem; }
+.rich-text-content h3 { font-size: 1.3rem; }
+.rich-text-content h4 { font-size: 1.15rem; }
+.rich-text-content h5 { font-size: 1.05rem; }
+.rich-text-content h6 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.rich-text-content p {
+  margin-bottom: 0.75rem;
+}
+
+.rich-text-content p:last-child {
+  margin-bottom: 0;
+}
+
+.rich-text-content strong,
+.rich-text-content b {
+  font-weight: 700;
+  color: #5E1622;
+}
+
+.rich-text-content em,
+.rich-text-content i {
+  font-style: italic;
+}
+
+.rich-text-content u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rich-text-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.65rem 0 0.9rem;
+}
+
+.rich-text-content ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.65rem 0 0.9rem;
+}
+
+.rich-text-content li {
+  margin-bottom: 0.35rem;
+  padding-left: 0.25rem;
+}
+
+.rich-text-content blockquote {
+  border-left: 3px solid #C89B45;
+  padding-left: 1rem;
+  margin: 0.85rem 0;
+  color: #5E1622;
+  font-style: italic;
+}

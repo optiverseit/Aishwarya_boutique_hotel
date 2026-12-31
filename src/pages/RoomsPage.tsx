@@ -14,6 +14,7 @@ import { formatPriceFromNpr } from '../utils/currency';
 import { RoomAmenitiesList } from '../components/AmenityBadge';
 import { PageCtaBanner } from '../components/PageCtaBanner';
 import { StaySearchBar } from '../components/StaySearchBar';
+import { stripHtmlTags } from '../components/RichTextContent';
 
 interface RoomsPageProps {
   currency: Currency;
@@ -332,7 +333,9 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({
                       </div>
 
                       {room.description && (
-                        <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">{room.description}</p>
+                        <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">
+                          {stripHtmlTags(room.description)}
+                        </p>
                       )}
 
                       {(room.sizeSqM > 0 ||

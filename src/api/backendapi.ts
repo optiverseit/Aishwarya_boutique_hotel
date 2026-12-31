@@ -204,6 +204,15 @@ export const API_ENDPOINTS = {
     status: (id: number | string) => `/cms/blogs/${id}/status`,
     delete: (id: number | string) => `/cms/blogs/${id}`,
   },
+  galleries: {
+    index: '/galleries',
+    show: (idOrSlug: number | string) => `/galleries/${encodeURIComponent(String(idOrSlug))}`,
+    cmsIndex: '/cms/galleries',
+    store: '/cms/galleries',
+    update: (id: number | string) => `/cms/galleries/${id}`,
+    status: (id: number | string) => `/cms/galleries/${id}/status`,
+    delete: (id: number | string) => `/cms/galleries/${id}`,
+  },
   roles: {
     cmsIndex: '/roles/cms',
     activeRole: '/roles/active-role',
@@ -382,6 +391,26 @@ export const blogsApi = {
     apiRequest<T>(API_ENDPOINTS.blogs.delete(id), { method: 'DELETE' }),
 };
 
+export const galleriesApi = {
+  index: <T = unknown>(params?: QueryParams) =>
+    apiRequest<T>(API_ENDPOINTS.galleries.index, { method: 'GET', params }),
+  show: <T = unknown>(idOrSlug: number | string) =>
+    apiRequest<T>(API_ENDPOINTS.galleries.show(idOrSlug), { method: 'GET' }),
+  cmsIndex: <T = unknown>(params?: QueryParams) =>
+    apiRequest<T>(API_ENDPOINTS.galleries.cmsIndex, { method: 'GET', params }),
+  store: <T = unknown>(data: Payload) =>
+    apiRequest<T>(API_ENDPOINTS.galleries.store, { method: 'POST', body: data }),
+  update: <T = unknown>(
+    id: number | string,
+    data: Payload,
+    method: 'PUT' | 'POST' = data instanceof FormData ? 'POST' : 'PUT'
+  ) => apiRequest<T>(API_ENDPOINTS.galleries.update(id), { method, body: data }),
+  changeStatus: <T = unknown>(id: number | string, data?: Payload) =>
+    apiRequest<T>(API_ENDPOINTS.galleries.status(id), { method: 'PATCH', body: data }),
+  delete: <T = unknown>(id: number | string) =>
+    apiRequest<T>(API_ENDPOINTS.galleries.delete(id), { method: 'DELETE' }),
+};
+
 export const rolesApi = {
   cmsIndex: <T = unknown>(params?: QueryParams) =>
     apiRequest<T>(API_ENDPOINTS.roles.cmsIndex, { method: 'GET', params }),
@@ -409,6 +438,7 @@ export const backendApi = {
   bookings: bookingsApi,
   dining: diningApi,
   blogs: blogsApi,
+  galleries: galleriesApi,
   roles: rolesApi,
 };
 

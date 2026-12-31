@@ -8,6 +8,7 @@ import {
   fetchDiningList,
 } from '../api/diningIntegration';
 import { PageCtaBanner } from '../components/PageCtaBanner';
+import { stripHtmlTags } from '../components/RichTextContent';
 
 interface DiningPageProps {
   onOpenInquiry?: () => void;
@@ -170,7 +171,7 @@ export const DiningPage: React.FC<DiningPageProps> = ({ onOpenInquiry }) => {
                       )}
                       {exp.summary && (
                         <p className="text-sm sm:text-base text-[#2B1317]/85 leading-relaxed line-clamp-3">
-                          {exp.summary}
+                          {stripHtmlTags(exp.summary)}
                         </p>
                       )}
                       {(exp.hours || exp.seating) && (
