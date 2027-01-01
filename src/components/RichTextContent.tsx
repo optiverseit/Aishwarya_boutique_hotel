@@ -81,7 +81,17 @@ function sanitizeAndNormalizeQuillHtml(rawHtml: string): string {
     Array.from(node.children).forEach((child) => {
       const tag = child.tagName.toLowerCase();
       if (!ALLOWED_TAGS.has(tag)) {
-        if (tag === 'script' || tag === 'style' || tag === 'iframe' || tag === 'object') {
+        if (
+          tag === 'script' ||
+          tag === 'style' ||
+          tag === 'iframe' ||
+          tag === 'object' ||
+          tag === 'embed' ||
+          tag === 'svg' ||
+          tag === 'math' ||
+          tag === 'template' ||
+          tag === 'noscript'
+        ) {
           child.remove();
         } else {
           const textNode = doc.createTextNode(child.textContent || '');
@@ -97,8 +107,14 @@ function sanitizeAndNormalizeQuillHtml(rawHtml: string): string {
           return;
         }
         if (tag === 'a' && (name === 'href' || name === 'target' || name === 'rel')) {
-          if (name === 'href' && /^\s*javascript:/i.test(attr.value)) {
-            child.removeAttribute('href');
+          if (name === 'href') {
+            const normalizedHref = attr.value.replace(/[\u0000-\u0020\u007F]+/g, '').trim();
+            const isSafeHref =
+              /^(https?:|mailto:|tel:)/i.test(normalizedHref) ||
+              /^(\/|\.\.?\/|#)/.test(normalizedHref);
+            if (!isSafeHref) {
+              child.removeAttribute('href');
+            }
           }
           return;
         }

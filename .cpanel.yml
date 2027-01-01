@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export HOME_DIR=${HOME:-/home1/aishwar1}
+    - if [ -f .env.production ]; then /bin/cp -f .env.production $HOME_DIR/.env.production; fi
+    - if [ -f env.production ]; then /bin/cp -f env.production $HOME_DIR/.env.production; fi
+    - for DEPLOYPATH in $HOME_DIR/public_html $HOME_DIR/aishwaryaboutiquehotel.com $HOME_DIR/aishwaryaboutiquehotel.com.np; do if [ -d "$DEPLOYPATH" ]; then /bin/cp -f dist/.htaccess $DEPLOYPATH/.htaccess && /bin/cp -Rf dist/* $DEPLOYPATH/ && /bin/cp -f dist/.htaccess $DEPLOYPATH/.htaccess && /bin/rm -rf $DEPLOYPATH/cgi-bin && /bin/rm -f $DEPLOYPATH/.env.production $DEPLOYPATH/env.production; fi; done
