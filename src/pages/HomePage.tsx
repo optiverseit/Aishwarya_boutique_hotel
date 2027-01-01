@@ -149,7 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="bg-[#FAF5EE] text-[#2B1317]">
       {/* 1. Hero Sanctuary (Plum-Maroon & Gold Glass over Dusk Architectural Photo + 3D) */}
-      <section className="relative min-h-[100dvh] lg:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#24090F] text-[#FAF5EE]">
+      <section className="relative min-h-[100dvh] lg:min-h-[92vh] flex flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#24090F] text-[#FAF5EE]">
         <div className="absolute inset-0 z-0 overflow-hidden">
           {HERO_SLIDES.map((slide, idx) => (
             <img
@@ -164,7 +164,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="absolute inset-0 bg-gradient-to-r from-[#24090F]/92 via-[#24090F]/45 to-transparent" />
         </div>
 
-        <div className="max-w-[1360px] mx-auto w-full relative z-10 my-auto pt-4 pb-8">
+        <div className="max-w-[1360px] mx-auto w-full relative z-10 my-auto py-2 lg:py-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <motion.div
               initial={{ opacity: 0, y: 22 }}
@@ -222,8 +222,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Editorial Preview Card */}
             <div className="hidden lg:block lg:col-span-5">
-              <div className="glass-maroon rounded-3xl p-5 space-y-3.5 max-w-[550px] ml-auto w-full">
-                <div className="overflow-hidden rounded-2xl h-[365px] xl:h-[405px] border border-[#DFBA6E]/30">
+              <div className="glass-maroon rounded-3xl p-4 space-y-3 max-w-[540px] ml-auto w-full">
+                <div className="overflow-hidden rounded-2xl h-[345px] xl:h-[380px] border border-[#DFBA6E]/30">
                   <img
                     src={HERO_SLIDES[slideIdx].src}
                     alt={HERO_SLIDES[slideIdx].label}
