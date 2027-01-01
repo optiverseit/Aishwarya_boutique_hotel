@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/</loc>
+    <loc>https://aishwaryaboutiquehotel.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/about</loc>
+    <loc>https://aishwaryaboutiquehotel.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/rooms</loc>
+    <loc>https://aishwaryaboutiquehotel.com/rooms</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/dining</loc>
+    <loc>https://aishwaryaboutiquehotel.com/dining</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/offers</loc>
+    <loc>https://aishwaryaboutiquehotel.com/offers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/experiences</loc>
+    <loc>https://aishwaryaboutiquehotel.com/experiences</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/kathmandu</loc>
+    <loc>https://aishwaryaboutiquehotel.com/kathmandu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/gallery</loc>
+    <loc>https://aishwaryaboutiquehotel.com/gallery</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aishwaryaboutiquehotel.vercel.app/contact</loc>
+    <loc>https://aishwaryaboutiquehotel.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

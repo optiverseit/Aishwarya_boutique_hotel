@@ -30,7 +30,9 @@ export function getCurrencySessionCookie(): Currency {
 export function setCurrencySessionCookie(currency: Currency): void {
   if (typeof document === 'undefined') return;
   try {
-    document.cookie = `${CURRENCY_COOKIE_NAME}=${currency}; path=/; SameSite=Lax`;
+    const secureFlag =
+      typeof window !== 'undefined' && window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${CURRENCY_COOKIE_NAME}=${currency}; path=/; SameSite=Lax${secureFlag}`;
   } catch {
     // Ignore restricted cookie environments
   }
