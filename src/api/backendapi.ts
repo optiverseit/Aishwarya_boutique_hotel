@@ -27,7 +27,7 @@ const AUTH_TOKEN_STORAGE_KEY = 'abh_auth_token';
 
 export function getAuthToken(): string | null {
   try {
-    return localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+    return sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
   } catch {
     return null;
   }
@@ -35,7 +35,7 @@ export function getAuthToken(): string | null {
 
 export function setAuthToken(token: string): void {
   try {
-    localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+    sessionStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
   } catch {
     // Ignore storage quota / privacy mode errors
   }
@@ -43,6 +43,7 @@ export function setAuthToken(token: string): void {
 
 export function clearAuthToken(): void {
   try {
+    sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
     localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
   } catch {
     // Ignore storage errors
