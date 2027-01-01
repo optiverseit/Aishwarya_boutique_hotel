@@ -135,17 +135,36 @@ export function generateReferenceCode(): string {
 }
 
 let lastSubmissionTimestamp = 0;
+const SUBMISSION_COOLDOWN_KEY = 'abh_last_inquiry_ts';
 
 /**
- * Simple client-side flood guard preventing accidental double-submits or spam loops.
+ * Client-side flood guard preventing accidental double-submits or spam loops,
+ * persisted across page reloads via sessionStorage.
  */
 export function canSubmitInquiry(): { allowed: boolean; waitSeconds: number } {
   const now = Date.now();
-  const elapsed = now - lastSubmissionTimestamp;
   const cooldownMs = 5000;
+  let lastTs = lastSubmissionTimestamp;
+
+  try {
+    const stored = Number(sessionStorage.getItem(SUBMISSION_COOLDOWN_KEY) || '0');
+    if (Number.isFinite(stored) && stored > lastTs) {
+      lastTs = stored;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+
+  const elapsed = now - lastTs;
   if (elapsed < cooldownMs) {
     return { allowed: false, waitSeconds: Math.ceil((cooldownMs - elapsed) / 1000) };
   }
+
   lastSubmissionTimestamp = now;
+  try {
+    sessionStorage.setItem(SUBMISSION_COOLDOWN_KEY, String(now));
+  } catch {
+    // Ignore storage access errors
+  }
   return { allowed: true, waitSeconds: 0 };
 }
