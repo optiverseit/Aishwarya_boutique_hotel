@@ -11,7 +11,8 @@ import { fetchRoomsList } from '../api/roomsIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
 import { getAvailableOffers } from '../utils/offers';
 import { BookingPopupModal } from '../components/BookingPopupModal';
-import { RichTextContent } from '../components/RichTextContent';
+import { updatePageSeo } from '../utils/seo';
+import { RichTextContent, stripHtmlTags } from '../components/RichTextContent';
 
 interface OfferDetailPageProps {
   currency: Currency;
@@ -69,6 +70,33 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({
     if (!offer) return [];
     return selectAppropriateOffers(getAvailableOffers(allOffers), offer, 2);
   }, [allOffers, offer]);
+
+  useEffect(() => {
+    if (!offer) return;
+    const desc = stripHtmlTags(offer.summary || offer.targetAudience || '').slice(0, 160);
+    updatePageSeo({
+      title: `${offer.title} | Stay Packages — Aishwarya Boutique Hotel`,
+      description:
+        desc ||
+        `${offer.title} direct stay package at Aishwarya Boutique Hotel, Kathmandu.`,
+      path: `/offers/${offer.slug}`,
+      image: offer.image,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Stay Packages', path: '/offers' },
+        { name: offer.title, path: `/offers/${offer.slug}` },
+      ],
+      schema: {
+        '@type': 'Offer',
+        name: offer.title,
+        description: desc,
+        image: offer.image,
+        priceCurrency: 'NPR',
+        price: offer.baseNpr || undefined,
+        availability: 'https://schema.org/InStock',
+      },
+    });
+  }, [offer]);
 
   if (loading) {
     return (

@@ -16,7 +16,8 @@ import { validateDateRange } from '../utils/security';
 import { formatPriceFromNpr } from '../utils/currency';
 import { BookingPopupModal } from '../components/BookingPopupModal';
 import { RoomAmenitiesList } from '../components/AmenityBadge';
-import { RichTextContent } from '../components/RichTextContent';
+import { updatePageSeo } from '../utils/seo';
+import { RichTextContent, stripHtmlTags } from '../components/RichTextContent';
 
 interface RoomDetailPageProps {
   currency: Currency;
@@ -63,6 +64,35 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({
       active = false;
     };
   }, [slug]);
+
+  useEffect(() => {
+    if (!room) return;
+    const desc = stripHtmlTags(room.description || room.tagline || '').slice(0, 160);
+    const primaryImage = room.images?.[0]?.url;
+    updatePageSeo({
+      title: `${room.name} | Aishwarya Boutique Hotel Kathmandu`,
+      description:
+        desc ||
+        `${room.name} at Aishwarya Boutique Hotel, Pingalasthan, Gaushala, Kathmandu — minutes from Pashupatinath Temple and Tribhuvan International Airport.`,
+      path: `/rooms/${room.slug}`,
+      image: primaryImage,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Rooms & Suites', path: '/rooms' },
+        { name: room.name, path: `/rooms/${room.slug}` },
+      ],
+      schema: {
+        '@type': 'HotelRoom',
+        name: room.name,
+        description: desc,
+        image: primaryImage,
+        occupancy: {
+          '@type': 'QuantitativeValue',
+          maxValue: (room.maxAdults || 2) + (room.maxChildren || 0),
+        },
+      },
+    });
+  }, [room]);
 
   if (loading) {
     return (

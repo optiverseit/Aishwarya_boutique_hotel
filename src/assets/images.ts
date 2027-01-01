@@ -16,7 +16,7 @@ import luxuryBedroomImg from './hotel/Luxary_Hotel_Bed-room.jpg';
 import pashupatinathCardImg from './hotel/Pashupatinath-Temple-Walks.jpg';
 import pashupatinathDetailImg from './hotel/Walks- Pashupatinath-Temple.jpeg';
 import rooftopKathmanduImg from './hotel/rooftop-kathmandu.jpg';
-import trustedHotelImg from './Our-Teams-and-partners.png';
+import trustedHotelImg from './Our-Teams-and-partners.webp';
 import warmBedroomImg from './hotel/Warm-Contemporary-Hotel-Bedroom.jpg';
 import aishwaryaLogoImg from './logo/Aishwarya-Boutique-Hotel-Logo.png';
 import roomDeluxeImg from './rooms/room-deluxe.jpg';

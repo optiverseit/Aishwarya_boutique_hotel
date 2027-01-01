@@ -18,9 +18,16 @@ Options -Indexes
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Serve dynamic, domain-aware robots.txt and sitemap.xml via PHP
+  # Serve dynamic, domain-aware robots.txt, sitemap.xml, and llms.txt via PHP
   RewriteRule ^robots\.txt$ robots.php [L]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^llms\.txt$ llms.php [L]
+
+  # Prerender section & dynamic detail routes for search & social bots (WhatsApp, Facebook, LinkedIn, Googlebot, AI bots)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Pinterest|SkypeUriPreview|Googlebot|bingbot|Applebot|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|ClaudeBot) [NC]
+  RewriteRule ^(rooms|dining|offers|experiences|kathmandu|gallery|about|contact)(?:/([^/]+))?/?$ seo-prerender.php?section=$1&slug=$2 [L,QSA]
 
   # Do not rewrite existing files or directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]

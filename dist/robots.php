@@ -16,6 +16,15 @@ if (!in_array($host, $allowedHosts, true)) {
     $host = 'aishwaryaboutiquehotel.com';
 }
 
+echo "# Robots & AI Search Crawler Policy for {$host}\n";
 echo "User-agent: *\n";
-echo "Allow: /\n\n";
+echo "Allow: /\n";
+echo "Disallow: /login\n\n";
+
+foreach (['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended'] as $bot) {
+    echo "User-agent: {$bot}\n";
+    echo "Allow: /\n\n";
+}
+
 echo "Sitemap: https://{$host}/sitemap.xml\n";
+echo "# AI / GEO Summary: https://{$host}/llms.txt\n";

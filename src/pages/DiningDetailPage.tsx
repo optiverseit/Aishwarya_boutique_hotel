@@ -8,7 +8,8 @@ import {
   fetchDiningList,
 } from '../api/diningIntegration';
 import { formatPriceFromNpr } from '../utils/currency';
-import { RichTextContent } from '../components/RichTextContent';
+import { updatePageSeo } from '../utils/seo';
+import { RichTextContent, stripHtmlTags } from '../components/RichTextContent';
 
 interface DiningDetailPageProps {
   currency: Currency;
@@ -48,6 +49,30 @@ export const DiningDetailPage: React.FC<DiningDetailPageProps> = ({
       active = false;
     };
   }, [slug]);
+
+  useEffect(() => {
+    if (!exp) return;
+    const desc = stripHtmlTags(exp.summary || exp.subtitle || exp.story || '').slice(0, 160);
+    updatePageSeo({
+      title: `${exp.title} | Aishwarya Kitchen Kathmandu`,
+      description:
+        desc ||
+        `${exp.title} at Aishwarya Kitchen, Aishwarya Boutique Hotel in Pingalasthan, Gaushala, Kathmandu.`,
+      path: `/dining/${exp.slug}`,
+      image: exp.image,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Aishwarya Kitchen', path: '/dining' },
+        { name: exp.title, path: `/dining/${exp.slug}` },
+      ],
+      schema: {
+        '@type': 'MenuItem',
+        name: exp.title,
+        description: desc,
+        image: exp.image,
+      },
+    });
+  }, [exp]);
 
   if (loading) {
     return (

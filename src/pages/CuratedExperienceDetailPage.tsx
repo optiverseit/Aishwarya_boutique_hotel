@@ -6,7 +6,8 @@ import {
   fetchExperienceDetail,
   fetchExperiencesList,
 } from '../api/experiencesIntegration';
-import { RichTextContent } from '../components/RichTextContent';
+import { updatePageSeo } from '../utils/seo';
+import { RichTextContent, stripHtmlTags } from '../components/RichTextContent';
 
 export const CuratedExperienceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -38,6 +39,30 @@ export const CuratedExperienceDetailPage: React.FC = () => {
       active = false;
     };
   }, [slug]);
+
+  useEffect(() => {
+    if (!exp) return;
+    const desc = stripHtmlTags(exp.summary || exp.story || '').slice(0, 160);
+    updatePageSeo({
+      title: `${exp.title} | Guest Experiences — Aishwarya Boutique Hotel`,
+      description:
+        desc ||
+        `${exp.title} curated guest experience at Aishwarya Boutique Hotel, Kathmandu.`,
+      path: `/experiences/${exp.slug}`,
+      image: exp.image,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Experiences', path: '/experiences' },
+        { name: exp.title, path: `/experiences/${exp.slug}` },
+      ],
+      schema: {
+        '@type': 'TouristAttraction',
+        name: exp.title,
+        description: desc,
+        image: exp.image,
+      },
+    });
+  }, [exp]);
 
   if (loading) {
     return (
