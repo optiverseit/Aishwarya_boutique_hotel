@@ -1,4 +1,5 @@
 import { HOTEL_BRAND } from '../data/hotelData';
+import { updateHotelAggregateRating } from './seo';
 
 export interface GoogleBusinessRatingData {
   rating: number;
@@ -158,6 +159,7 @@ export async function fetchGoogleBusinessRating(
       if (cached) {
         const parsed = JSON.parse(cached) as GoogleBusinessRatingData & { ts: number };
         if (Date.now() - parsed.ts < GBP_CACHE_TTL_MS && typeof parsed.rating === 'number') {
+          updateHotelAggregateRating(parsed.rating, parsed.reviewCount);
           return {
             rating: parsed.rating,
             reviewCount: parsed.reviewCount,
@@ -177,6 +179,7 @@ export async function fetchGoogleBusinessRating(
       : await fetchFromPlacesApi(apiKey!.trim(), placeId, fallback.gbpUrl);
 
     if (liveData) {
+      updateHotelAggregateRating(liveData.rating, liveData.reviewCount);
       try {
         sessionStorage.setItem(
           GBP_CACHE_KEY,

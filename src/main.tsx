@@ -14,9 +14,10 @@ if (typeof window !== 'undefined' && window.location.origin) {
   const ld = document.getElementById('hotel-jsonld');
   if (ld) {
     try {
-      const data = JSON.parse(ld.textContent || '{}') as Record<string, unknown>;
-      data.url = `${origin}/`;
-      ld.textContent = JSON.stringify(data);
+      const raw = ld.textContent || '{}';
+      const updated = raw.replace(/https:\/\/aishwaryaboutiquehotel\.com\b/g, origin);
+      JSON.parse(updated);
+      ld.textContent = updated;
     } catch {
       // Ignore malformed JSON-LD
     }

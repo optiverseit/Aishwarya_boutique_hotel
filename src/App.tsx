@@ -12,6 +12,7 @@ import {
 } from './utils/currency';
 import { Navbar } from './components/Navbar';
 import { FooterAndFloatingConcierge } from './components/FooterAndFloatingConcierge';
+import { SeoRouteSync } from './components/SeoRouteSync';
 import { ReservationInquiryDrawer } from './components/ReservationInquiryDrawer';
 import { HomePage } from './pages/HomePage';
 import { RoomsPage } from './pages/RoomsPage';
@@ -181,6 +182,7 @@ export const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
+        <SeoRouteSync />
         <div className="min-h-screen bg-[#FAF5EE] text-[#2B1317] flex flex-col overflow-x-clip">
           <Navbar
             currency={currency}

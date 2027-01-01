@@ -14,6 +14,10 @@
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://aishwaryaboutiquehotel.com/" />
+    <link rel="alternate" hreflang="en" href="https://aishwaryaboutiquehotel.com/" />
+    <link rel="alternate" hreflang="ne" href="https://aishwaryaboutiquehotel.com/?lang=ne" />
+    <link rel="alternate" hreflang="x-default" href="https://aishwaryaboutiquehotel.com/" />
+    <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -28,14 +32,15 @@
     <meta property="og:url" content="https://aishwaryaboutiquehotel.com/" />
     <meta property="og:site_name" content="Aishwarya Boutique Hotel Pvt. Ltd." />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content="/assets/Hotel-aishwarya-boutique-hotel-Bpi4bOtl.jpg" />
+    <meta property="og:image" content="https://aishwaryaboutiquehotel.com/og-hotel.jpg" />
+    <meta property="og:image:alt" content="Aishwarya Boutique Hotel Pvt. Ltd. exterior in Pingalasthan, Gaushala, Kathmandu" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aishwarya Boutique Hotel Pvt. Ltd. | Kathmandu Sanctuary" />
     <meta
       name="twitter:description"
       content="42 boutique rooms in Pingalasthan, Gaushala, Kathmandu—4-5 min walk to Pashupatinath Temple and 5-7 min drive to Tribhuvan International Airport."
     />
-    <meta name="twitter:image" content="/assets/Hotel-aishwarya-boutique-hotel-Bpi4bOtl.jpg" />
+    <meta name="twitter:image" content="https://aishwaryaboutiquehotel.com/og-hotel.jpg" />
     <meta name="theme-color" content="#5E1622" />
     <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -48,41 +53,116 @@
     <script type="application/ld+json" id="hotel-jsonld">
       {
         "@context": "https://schema.org",
-        "@type": "Hotel",
-        "name": "Aishwarya Boutique Hotel Pvt. Ltd.",
-        "alternateName": "ऐश्वर्य बुटिक होटल",
-        "url": "https://aishwaryaboutiquehotel.com/",
-        "description": "42-room modern boutique hotel located in Pingalasthan, Gaushala, Kathmandu near Pashupatinath Temple and Tribhuvan International Airport, featuring Aishwarya Kitchen veg, Sattvic and non-veg dining.",
-        "checkinTime": "14:00",
-        "checkoutTime": "12:00",
-        "amenityFeature": [
-          { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "24/7 Front Desk & Airport Transfer Coordination", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Aishwarya Kitchen (Veg, Sattvic & Non-Veg Dining)", "value": true }
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Pingalasthan, Gaushala",
-          "addressLocality": "Kathmandu",
-          "addressRegion": "Bagmati Province",
-          "postalCode": "44600",
-          "addressCountry": "NP"
-        },
-        "telephone": ["+977-985-1407219", "+977-981-9160172", "01-5928359", "01-5928339"],
-        "email": "aishwaryaboutiquehotel@gmail.com",
-        "vatID": "623620856",
-        "openingHours": "Mo-Su 00:00-23:59",
-        "numberOfRooms": 42,
-        "sameAs": [
-          "https://www.facebook.com/p/Aishwarya-Boutique-Hotel-61591696476488/"
+        "@graph": [
+          {
+            "@type": "Hotel",
+            "@id": "https://aishwaryaboutiquehotel.com/#hotel",
+            "name": "Aishwarya Boutique Hotel Pvt. Ltd.",
+            "alternateName": "ऐश्वर्य बुटिक होटल",
+            "url": "https://aishwaryaboutiquehotel.com/",
+            "image": "https://aishwaryaboutiquehotel.com/og-hotel.jpg",
+            "logo": "https://aishwaryaboutiquehotel.com/favicon.png",
+            "description": "42-room modern boutique hotel located in Pingalasthan, Gaushala, Kathmandu near Pashupatinath Temple and Tribhuvan International Airport, featuring Aishwarya Kitchen veg, Sattvic and non-veg dining.",
+            "priceRange": "$$",
+            "checkinTime": "14:00",
+            "checkoutTime": "12:00",
+            "currenciesAccepted": "NPR, USD",
+            "paymentAccepted": "Cash, Card, Mobile Banking",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 27.7069,
+              "longitude": 85.3465
+            },
+            "hasMap": "https://maps.app.goo.gl/PgM7qSrqYXenyt797",
+            "amenityFeature": [
+              { "@type": "LocationFeatureSpecification", "name": "Free High-Speed Wi-Fi", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "24/7 Front Desk & Airport Transfer Coordination", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Aishwarya Kitchen (Veg, Sattvic & Non-Veg Dining)", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Walking Distance to Pashupatinath Temple", "value": true }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Pingalasthan, Gaushala",
+              "addressLocality": "Kathmandu",
+              "addressRegion": "Bagmati Province",
+              "postalCode": "44600",
+              "addressCountry": "NP"
+            },
+            "telephone": ["+977-985-1407219", "+977-981-9160172", "01-5928359", "01-5928339"],
+            "email": "aishwaryaboutiquehotel@gmail.com",
+            "vatID": "623620856",
+            "openingHours": "Mo-Su 00:00-23:59",
+            "numberOfRooms": 42,
+            "sameAs": [
+              "https://aishwaryaboutiquehotel.com/",
+              "https://aishwaryaboutiquehotel.com.np/",
+              "https://www.facebook.com/p/Aishwarya-Boutique-Hotel-61591696476488/"
+            ],
+            "potentialAction": {
+              "@type": "ReserveAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://aishwaryaboutiquehotel.com/contact"
+              },
+              "result": {
+                "@type": "LodgingReservation",
+                "name": "Direct Room Reservation Inquiry"
+              }
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aishwaryaboutiquehotel.com/#website",
+            "url": "https://aishwaryaboutiquehotel.com/",
+            "name": "Aishwarya Boutique Hotel Pvt. Ltd.",
+            "publisher": { "@id": "https://aishwaryaboutiquehotel.com/#hotel" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://aishwaryaboutiquehotel.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How far is Aishwarya Boutique Hotel from Pashupatinath Temple?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Aishwarya Boutique Hotel in Pingalasthan, Gaushala, Kathmandu is a 4 to 5 minute walk from Pashupatinath Temple."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How far is Aishwarya Boutique Hotel from Tribhuvan International Airport (Kathmandu Airport)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The hotel is a 5 to 7 minute drive from Tribhuvan International Airport (TIA), with 24/7 front desk and airport transfer coordination available."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the check-in and check-out times at Aishwarya Boutique Hotel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check-in is 2:00 PM Nepal Time (14:00) and check-out is 12:00 PM Nepal Time (12:00), with a 24/7 open front desk."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Aishwarya Boutique Hotel serve pure vegetarian and Sattvic food?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Aishwarya Kitchen serves pure vegetarian, Sattvic (no onion/garlic options for pilgrims), Nepali, Indian, and international non-veg cuisine."
+                }
+              }
+            ]
+          }
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-Dg_Zxa22.js"></script>
+    <script type="module" crossorigin src="/assets/index-CE9ujCM1.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
     <link rel="modulepreload" crossorigin href="/assets/motion-SJKAL4d3.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-C-ZU_KGO.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DJOAV0Ca.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-ChHLIa7k.css">
   </head>
   <body class="bg-[#FAF5EE] text-[#2B1317] antialiased selection:bg-[#C89B45]/30 selection:text-[#4E121B]">
     <div id="root"></div>

@@ -11,7 +11,8 @@ import {
 import { fetchRoomsList } from '../api/roomsIntegration';
 import { InlineReservationForm } from '../components/InlineReservationForm';
 import { RichMarkdown } from '../components/RichMarkdown';
-import { RichTextContent } from '../components/RichTextContent';
+import { updatePageSeo } from '../utils/seo';
+import { RichTextContent, stripHtmlTags } from '../components/RichTextContent';
 
 interface ExperienceDetailPageProps {
   currency: Currency;
@@ -93,6 +94,31 @@ export const ExperienceDetailPage: React.FC<ExperienceDetailPageProps> = ({
     }
     return apiBlog;
   }, [staticMatch, apiBlog]);
+
+  useEffect(() => {
+    if (!item) return;
+    const desc = stripHtmlTags(item.description || item.detailedGuide || '').slice(0, 160);
+    updatePageSeo({
+      title: `${item.name} | Kathmandu Travel Guide — Aishwarya Boutique Hotel`,
+      description:
+        desc ||
+        `Explore ${item.name} near Aishwarya Boutique Hotel in Pingalasthan, Gaushala, Kathmandu.`,
+      path: `/kathmandu/${item.slug}`,
+      image: item.image,
+      type: 'article',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Kathmandu Guide', path: '/kathmandu' },
+        { name: item.name, path: `/kathmandu/${item.slug}` },
+      ],
+      schema: {
+        '@type': 'Article',
+        headline: item.name,
+        description: desc,
+        image: item.image,
+      },
+    });
+  }, [item]);
 
   const recommendedRoom: RoomCategory | null = useMemo(() => {
     if (!item) return null;
